@@ -1,0 +1,412 @@
+{
+ "updated": "2026-12-25T21:44:44+00:00",
+ "list": {
+  "name": "26th FIS points list 2026/27"
+ },
+ "points": {
+  "DH": {
+   "official": 142.97,
+   "rank": 868,
+   "projected": 142.97,
+   "why": "0 scoring results this season. The list can only improve after 2, so 2 more are needed."
+  },
+  "SL": {
+   "official": 55.39,
+   "rank": 890,
+   "projected": 55.39,
+   "why": "2 scoring results this season. The list can only improve after 3, so 1 more is needed.",
+   "penalty": 41.65
+  },
+  "GS": {
+   "official": 55.8,
+   "rank": 950,
+   "projected": 55.8,
+   "why": "1 scoring result this season. The list can only improve after 3, so 2 more are needed.",
+   "penalty": 34.55
+  },
+  "SG": {
+   "official": 125.0,
+   "rank": 1099,
+   "projected": 125.0,
+   "why": "0 scoring results this season. The list can only improve after 2, so 2 more are needed."
+  }
+ },
+ "schedule": [
+  {
+   "date": "2027-01-14",
+   "event": "Bates Carnival",
+   "disc": "GS",
+   "place": "Sunday River, Newry, Maine"
+  },
+  {
+   "date": "2027-01-15",
+   "event": "Bates Carnival",
+   "disc": "SL",
+   "place": "Sunday River, Newry, Maine"
+  },
+  {
+   "date": "2027-01-22",
+   "event": "Saint Michael's Carnival",
+   "disc": "GS",
+   "place": "Smugglers' Notch, Jeffersonville, Vt."
+  },
+  {
+   "date": "2027-01-23",
+   "event": "Saint Michael's Carnival",
+   "disc": "SL",
+   "place": "Smugglers' Notch, Jeffersonville, Vt."
+  },
+  {
+   "date": "2027-01-29",
+   "event": "Dartmouth Carnival",
+   "disc": "GS",
+   "place": "Dartmouth Skiway, Lyme, N.H."
+  },
+  {
+   "date": "2027-01-30",
+   "event": "Dartmouth Carnival",
+   "disc": "SL",
+   "place": "Dartmouth Skiway, Lyme, N.H."
+  },
+  {
+   "date": "2027-02-05",
+   "event": "UVM Carnival",
+   "disc": "GS",
+   "place": "Stowe Mountain, Stowe, Vt."
+  },
+  {
+   "date": "2027-02-06",
+   "event": "UVM Carnival",
+   "disc": "SL",
+   "place": "Stowe Mountain, Stowe, Vt."
+  },
+  {
+   "date": "2027-02-19",
+   "event": "Middlebury Carnival",
+   "disc": "SL",
+   "place": "Middlebury Snowbowl, Hancock, Vt.",
+   "note": "UVM's site lists this a day earlier; Bates and Middlebury agree on this date."
+  },
+  {
+   "date": "2027-02-20",
+   "event": "Middlebury Carnival",
+   "disc": "GS",
+   "place": "Middlebury Snowbowl, Hancock, Vt.",
+   "note": "UVM's site lists this a day earlier; Bates and Middlebury agree on this date."
+  },
+  {
+   "date": "2027-02-28",
+   "event": "Colby Carnival / EISA Championships",
+   "disc": "GS",
+   "place": "Sugarloaf, Carrabassett Valley, Maine"
+  },
+  {
+   "date": "2027-03-01",
+   "event": "Colby Carnival / EISA Championships",
+   "disc": "SL",
+   "place": "Sugarloaf, Carrabassett Valley, Maine"
+  }
+ ],
+ "results": [
+  {
+   "id": "135925",
+   "date": "2026-12-22",
+   "place": "Sunday River Resort",
+   "disc": "SL",
+   "pos": "40",
+   "points": 78.48,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=135925",
+   "of": 67,
+   "behind": "+4.56",
+   "penalty": 40.67
+  },
+  {
+   "id": "135924",
+   "date": "2026-12-21",
+   "place": "Sunday River Resort",
+   "disc": "SL",
+   "pos": "DNF1",
+   "points": null,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=135924",
+   "of": 53,
+   "behind": null,
+   "penalty": 39.9
+  },
+  {
+   "id": "133452",
+   "date": "2026-12-20",
+   "place": "Sugarloaf",
+   "disc": "GS",
+   "pos": "24",
+   "points": 63.57,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=133452",
+   "of": 66,
+   "behind": "+2.50",
+   "penalty": 37.82
+  },
+  {
+   "id": "133453",
+   "date": "2026-12-19",
+   "place": "Sugarloaf",
+   "disc": "GS",
+   "pos": "DSQ1",
+   "points": null,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=133453",
+   "of": 62,
+   "behind": null,
+   "penalty": 31.91
+  },
+  {
+   "id": "133450",
+   "date": "2026-12-13",
+   "place": "Sugarloaf",
+   "disc": "SL",
+   "pos": "DNF1",
+   "points": null,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=133450",
+   "of": 37,
+   "behind": null,
+   "penalty": 48.38
+  },
+  {
+   "id": "133449",
+   "date": "2026-12-12",
+   "place": "Sugarloaf",
+   "disc": "SL",
+   "pos": "19",
+   "points": 64.57,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=133449",
+   "of": 52,
+   "behind": "+2.06",
+   "penalty": 46.97
+  },
+  {
+   "id": "129357",
+   "date": "2026-04-07",
+   "place": "Waterville Valley Resort",
+   "disc": "SL",
+   "pos": "DNF1",
+   "points": null,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=129357",
+   "of": 41,
+   "behind": null,
+   "penalty": 32.32
+  },
+  {
+   "id": "129356",
+   "date": "2026-04-06",
+   "place": "Waterville Valley Resort",
+   "disc": "SL",
+   "pos": "18",
+   "points": 58.4,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=129356",
+   "of": 49,
+   "behind": "+3.01",
+   "penalty": 31.21
+  },
+  {
+   "id": "129354",
+   "date": "2026-04-04",
+   "place": "Waterville Valley Resort",
+   "disc": "GS",
+   "pos": "30",
+   "points": 69.11,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=129354",
+   "of": 75,
+   "behind": "+4.37",
+   "penalty": 31.79
+  },
+  {
+   "id": "130847",
+   "date": "2026-03-29",
+   "place": "Burke Mountain",
+   "disc": "SL",
+   "pos": "29",
+   "points": 70.47,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=130847",
+   "of": 54,
+   "behind": "+5.58",
+   "penalty": 31.0
+  },
+  {
+   "id": "130844",
+   "date": "2026-03-29",
+   "place": "Burke Mountain",
+   "disc": "SL",
+   "pos": "DNF1",
+   "points": null,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=130844",
+   "of": 45,
+   "behind": null,
+   "penalty": 32.13
+  },
+  {
+   "id": "128455",
+   "date": "2026-03-24",
+   "place": "Attitash Mountain Resort",
+   "disc": "SL",
+   "pos": "2",
+   "points": 55.82,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=128455",
+   "of": 76,
+   "behind": "+0.95",
+   "penalty": 48.8
+  },
+  {
+   "id": "128453",
+   "date": "2026-03-23",
+   "place": "Attitash Mountain Resort",
+   "disc": "SL",
+   "pos": "4",
+   "points": 53.18,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=128453",
+   "of": 79,
+   "behind": "+0.72",
+   "penalty": 48.01
+  },
+  {
+   "id": "128451",
+   "date": "2026-03-22",
+   "place": "Attitash Mountain Resort",
+   "disc": "GS",
+   "pos": "30",
+   "points": 67.8,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=128451",
+   "of": 80,
+   "behind": "+3.22",
+   "penalty": 42.31
+  },
+  {
+   "id": "129625",
+   "date": "2026-03-20",
+   "place": "Whiteface Mountain",
+   "disc": "SL",
+   "pos": "31",
+   "points": 82.26,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=129625",
+   "of": 40,
+   "behind": "+6.04",
+   "penalty": 31.71
+  },
+  {
+   "id": "129624",
+   "date": "2026-03-20",
+   "place": "Whiteface Mountain",
+   "disc": "SL",
+   "pos": "34",
+   "points": 93.28,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=129624",
+   "of": 37,
+   "behind": "+7.17",
+   "penalty": 32.51
+  },
+  {
+   "id": "129622",
+   "date": "2026-03-19",
+   "place": "Whiteface Mountain",
+   "disc": "GS",
+   "pos": "35",
+   "points": 79.21,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=129622",
+   "of": 46,
+   "behind": "+6.01",
+   "penalty": 28.94
+  },
+  {
+   "id": "129623",
+   "date": "2026-03-18",
+   "place": "Whiteface Mountain",
+   "disc": "GS",
+   "pos": "DNF2",
+   "points": null,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=129623",
+   "of": 56,
+   "behind": null,
+   "penalty": 30.26
+  },
+  {
+   "id": "128754",
+   "date": "2026-03-02",
+   "place": "Berkshire East Mountain Resort",
+   "disc": "SL",
+   "pos": "18",
+   "points": 73.69,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=128754",
+   "of": 79,
+   "behind": "+3.38",
+   "penalty": 47.83
+  },
+  {
+   "id": "128756",
+   "date": "2026-03-01",
+   "place": "Berkshire East Mountain Resort",
+   "disc": "SL",
+   "pos": "DNF1",
+   "points": null,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=128756",
+   "of": 70,
+   "behind": null,
+   "penalty": 47.18
+  },
+  {
+   "id": "128294",
+   "date": "2026-02-21",
+   "place": "Middlebury College Snow Bowl",
+   "disc": "SL",
+   "pos": "DSQ1",
+   "points": null,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=128294",
+   "of": 54,
+   "behind": null,
+   "penalty": 26.51
+  },
+  {
+   "id": "128296",
+   "date": "2026-02-20",
+   "place": "Middlebury College Snow Bowl",
+   "disc": "GS",
+   "pos": "DNF1",
+   "points": null,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=128296",
+   "of": 51,
+   "behind": null,
+   "penalty": 31.48
+  },
+  {
+   "id": "129859",
+   "date": "2026-02-14",
+   "place": "Jiminy Peak Mountain Resort",
+   "disc": "SL",
+   "pos": "43",
+   "points": 76.14,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=129859",
+   "of": 48,
+   "behind": "+6.24",
+   "penalty": 28.13
+  },
+  {
+   "id": "129858",
+   "date": "2026-02-13",
+   "place": "Jiminy Peak Mountain Resort",
+   "disc": "GS",
+   "pos": "41",
+   "points": 68.8,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=129858",
+   "of": 50,
+   "behind": "+3.56",
+   "penalty": 29.58
+  },
+  {
+   "id": "130278",
+   "date": "2026-02-08",
+   "place": "Saskadena Six Ski Area",
+   "disc": "SL",
+   "pos": "16",
+   "points": 57.18,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=130278",
+   "of": 41,
+   "behind": "+2.68",
+   "penalty": 36.33
+  }
+ ]
+}
