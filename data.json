@@ -1,112 +1,3515 @@
 {
- "updated": "2026-12-25T21:44:44+00:00",
+ "updated": "2026-12-25T22:12:21+00:00",
  "list": {
   "name": "26th FIS points list 2026/27"
  },
  "points": {
   "DH": {
    "official": 142.97,
-   "rank": 868,
-   "projected": 142.97,
-   "why": "0 scoring results this season. The list can only improve after 2, so 2 more are needed."
+   "rank": 868
   },
   "SL": {
    "official": 55.39,
    "rank": 890,
    "projected": 55.39,
+   "scores": [
+    64.57,
+    78.48
+   ],
+   "needed": [
+    {
+     "races": 1,
+     "average": 23.0
+    },
+    {
+     "races": 2,
+     "average": 50.7
+    },
+    {
+     "races": 3,
+     "average": 55.3
+    }
+   ],
    "why": "2 scoring results this season. The list can only improve after 3, so 1 more is needed.",
-   "penalty": 41.65
+   "penalty": 41.65,
+   "form": {
+    "starts": 24,
+    "scored": 15
+   },
+   "outlook": {
+    "final": [
+     55.4,
+     55.4,
+     55.4
+    ],
+    "chance": 0.011,
+    "rank": 891,
+    "races": 6
+   }
   },
   "GS": {
    "official": 55.8,
    "rank": 950,
    "projected": 55.8,
+   "scores": [
+    63.57
+   ],
+   "needed": [
+    {
+     "races": 2,
+     "average": 51.8
+    },
+    {
+     "races": 3,
+     "average": 55.7
+    }
+   ],
    "why": "1 scoring result this season. The list can only improve after 3, so 2 more are needed.",
-   "penalty": 34.55
+   "penalty": 34.55,
+   "form": {
+    "starts": 16,
+    "scored": 10
+   },
+   "outlook": {
+    "final": [
+     55.8,
+     55.8,
+     55.8
+    ],
+    "chance": 0.025,
+    "rank": 950,
+    "races": 6
+   }
   },
   "SG": {
    "official": 125.0,
-   "rank": 1099,
-   "projected": 125.0,
-   "why": "0 scoring results this season. The list can only improve after 2, so 2 more are needed."
+   "rank": 1099
   }
  },
+ "live": [],
  "schedule": [
   {
    "date": "2027-01-14",
    "event": "Bates Carnival",
    "disc": "GS",
-   "place": "Sunday River, Newry, Maine"
+   "place": "Sunday River, Newry, Maine",
+   "codex": "0914",
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133490",
+   "forecast": {
+    "finish": 0.61,
+    "place": [
+     17,
+     38,
+     52
+    ],
+    "points": [
+     59.9,
+     79.4,
+     99.6
+    ],
+    "penalty": 33.1,
+    "beat": 0.036,
+    "gap": 0.02252,
+    "groups": [
+     {
+      "place": "6–10",
+      "chance": 0.016,
+      "points": 51.8
+     },
+     {
+      "place": "11–15",
+      "chance": 0.027,
+      "points": 57.7
+     },
+     {
+      "place": "16–20",
+      "chance": 0.032,
+      "points": 61.5
+     },
+     {
+      "place": "21–30",
+      "chance": 0.112,
+      "points": 69.2
+     },
+     {
+      "place": "31–45",
+      "chance": 0.242,
+      "points": 79.8
+     }
+    ],
+    "improved": 0.0
+   },
+   "field": {
+    "real": false,
+    "size": 95,
+    "seed": 57
+   }
   },
   {
    "date": "2027-01-15",
    "event": "Bates Carnival",
    "disc": "SL",
-   "place": "Sunday River, Newry, Maine"
+   "place": "Sunday River, Newry, Maine",
+   "codex": "0935",
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133492",
+   "forecast": {
+    "finish": 0.57,
+    "place": [
+     15,
+     30,
+     39
+    ],
+    "points": [
+     59.3,
+     76.3,
+     92.3
+    ],
+    "penalty": 34.3,
+    "beat": 0.035,
+    "gap": 0.02891,
+    "groups": [
+     {
+      "place": "6–10",
+      "chance": 0.022,
+      "points": 53.0
+     },
+     {
+      "place": "11–15",
+      "chance": 0.036,
+      "points": 59.5
+     },
+     {
+      "place": "16–20",
+      "chance": 0.05,
+      "points": 64.2
+     },
+     {
+      "place": "21–30",
+      "chance": 0.195,
+      "points": 72.2
+     },
+     {
+      "place": "31–45",
+      "chance": 0.262,
+      "points": 85.0
+     }
+    ],
+    "improved": 0.0
+   },
+   "field": {
+    "real": false,
+    "size": 94,
+    "seed": 51
+   }
   },
   {
    "date": "2027-01-22",
    "event": "Saint Michael's Carnival",
    "disc": "GS",
-   "place": "Smugglers' Notch, Jeffersonville, Vt."
+   "place": "Smugglers' Notch, Jeffersonville, Vt.",
+   "codex": "1038",
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133414",
+   "forecast": {
+    "finish": 0.61,
+    "place": [
+     16,
+     39,
+     53
+    ],
+    "points": [
+     59.1,
+     79.8,
+     99.3
+    ],
+    "penalty": 33.1,
+    "beat": 0.041,
+    "gap": 0.02247,
+    "groups": [
+     {
+      "place": "1–5",
+      "chance": 0.009,
+      "points": 44.9
+     },
+     {
+      "place": "6–10",
+      "chance": 0.019,
+      "points": 52.1
+     },
+     {
+      "place": "11–15",
+      "chance": 0.029,
+      "points": 57.5
+     },
+     {
+      "place": "16–20",
+      "chance": 0.039,
+      "points": 62.7
+     },
+     {
+      "place": "21–30",
+      "chance": 0.095,
+      "points": 68.7
+     },
+     {
+      "place": "31–45",
+      "chance": 0.233,
+      "points": 79.8
+     }
+    ],
+    "improved": 0.001
+   },
+   "field": {
+    "real": false,
+    "size": 100,
+    "seed": 56
+   }
   },
   {
    "date": "2027-01-23",
    "event": "Saint Michael's Carnival",
    "disc": "SL",
-   "place": "Smugglers' Notch, Jeffersonville, Vt."
+   "place": "Smugglers' Notch, Jeffersonville, Vt.",
+   "codex": "1062",
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133416",
+   "forecast": {
+    "finish": 0.56,
+    "place": [
+     17,
+     30,
+     39
+    ],
+    "points": [
+     60.4,
+     75.9,
+     91.8
+    ],
+    "penalty": 34.3,
+    "beat": 0.024,
+    "gap": 0.02891,
+    "groups": [
+     {
+      "place": "6–10",
+      "chance": 0.014,
+      "points": 53.1
+     },
+     {
+      "place": "11–15",
+      "chance": 0.027,
+      "points": 59.0
+     },
+     {
+      "place": "16–20",
+      "chance": 0.045,
+      "points": 63.3
+     },
+     {
+      "place": "21–30",
+      "chance": 0.194,
+      "points": 71.2
+     },
+     {
+      "place": "31–45",
+      "chance": 0.266,
+      "points": 83.9
+     }
+    ],
+    "improved": 0.0
+   },
+   "field": {
+    "real": false,
+    "size": 97,
+    "seed": 51
+   }
   },
   {
    "date": "2027-01-29",
    "event": "Dartmouth Carnival",
    "disc": "GS",
-   "place": "Dartmouth Skiway, Lyme, N.H."
+   "place": "Dartmouth Skiway, Lyme, N.H.",
+   "codex": "1160",
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=132599",
+   "forecast": {
+    "finish": 0.61,
+    "place": [
+     18,
+     38,
+     51
+    ],
+    "points": [
+     60.9,
+     80.0,
+     98.0
+    ],
+    "penalty": 33.1,
+    "beat": 0.03,
+    "gap": 0.02251,
+    "groups": [
+     {
+      "place": "6–10",
+      "chance": 0.015,
+      "points": 52.6
+     },
+     {
+      "place": "11–15",
+      "chance": 0.028,
+      "points": 57.5
+     },
+     {
+      "place": "16–20",
+      "chance": 0.031,
+      "points": 62.1
+     },
+     {
+      "place": "21–30",
+      "chance": 0.102,
+      "points": 68.9
+     },
+     {
+      "place": "31–45",
+      "chance": 0.258,
+      "points": 80.2
+     }
+    ],
+    "improved": 0.004
+   },
+   "field": {
+    "real": false,
+    "size": 95,
+    "seed": 57
+   }
   },
   {
    "date": "2027-01-30",
    "event": "Dartmouth Carnival",
    "disc": "SL",
-   "place": "Dartmouth Skiway, Lyme, N.H."
+   "place": "Dartmouth Skiway, Lyme, N.H.",
+   "codex": "1200",
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=132602",
+   "forecast": {
+    "finish": 0.58,
+    "place": [
+     16,
+     29,
+     39
+    ],
+    "points": [
+     60.1,
+     75.4,
+     91.6
+    ],
+    "penalty": 33.3,
+    "beat": 0.028,
+    "gap": 0.03029,
+    "groups": [
+     {
+      "place": "6–10",
+      "chance": 0.013,
+      "points": 52.9
+     },
+     {
+      "place": "11–15",
+      "chance": 0.033,
+      "points": 58.6
+     },
+     {
+      "place": "16–20",
+      "chance": 0.061,
+      "points": 64.0
+     },
+     {
+      "place": "21–30",
+      "chance": 0.207,
+      "points": 71.3
+     },
+     {
+      "place": "31–45",
+      "chance": 0.259,
+      "points": 83.5
+     }
+    ],
+    "improved": 0.002
+   },
+   "field": {
+    "real": false,
+    "size": 96,
+    "seed": 49
+   }
   },
   {
    "date": "2027-02-05",
    "event": "UVM Carnival",
    "disc": "GS",
-   "place": "Stowe Mountain, Stowe, Vt."
+   "place": "Stowe Mountain, Stowe, Vt.",
+   "codex": "1291",
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133169",
+   "forecast": {
+    "finish": 0.61,
+    "place": [
+     18,
+     39,
+     52
+    ],
+    "points": [
+     61.3,
+     80.0,
+     99.8
+    ],
+    "penalty": 33.1,
+    "beat": 0.029,
+    "gap": 0.02245,
+    "groups": [
+     {
+      "place": "6–10",
+      "chance": 0.014,
+      "points": 53.1
+     },
+     {
+      "place": "11–15",
+      "chance": 0.027,
+      "points": 57.9
+     },
+     {
+      "place": "16–20",
+      "chance": 0.03,
+      "points": 62.6
+     },
+     {
+      "place": "21–30",
+      "chance": 0.105,
+      "points": 68.9
+     },
+     {
+      "place": "31–45",
+      "chance": 0.241,
+      "points": 79.9
+     }
+    ],
+    "improved": 0.009
+   },
+   "field": {
+    "real": false,
+    "size": 95,
+    "seed": 57
+   }
   },
   {
    "date": "2027-02-06",
    "event": "UVM Carnival",
    "disc": "SL",
-   "place": "Stowe Mountain, Stowe, Vt."
+   "place": "Stowe Mountain, Stowe, Vt.",
+   "codex": "1315",
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133171",
+   "forecast": {
+    "finish": 0.57,
+    "place": [
+     17,
+     30,
+     39
+    ],
+    "points": [
+     59.9,
+     75.6,
+     92.1
+    ],
+    "penalty": 33.4,
+    "beat": 0.03,
+    "gap": 0.03014,
+    "groups": [
+     {
+      "place": "6–10",
+      "chance": 0.011,
+      "points": 54.1
+     },
+     {
+      "place": "11–15",
+      "chance": 0.027,
+      "points": 56.5
+     },
+     {
+      "place": "16–20",
+      "chance": 0.054,
+      "points": 64.2
+     },
+     {
+      "place": "21–30",
+      "chance": 0.199,
+      "points": 71.3
+     },
+     {
+      "place": "31–45",
+      "chance": 0.265,
+      "points": 83.3
+     }
+    ],
+    "improved": 0.004
+   },
+   "field": {
+    "real": false,
+    "size": 94,
+    "seed": 52
+   }
   },
   {
    "date": "2027-02-19",
    "event": "Middlebury Carnival",
    "disc": "SL",
    "place": "Middlebury Snowbowl, Hancock, Vt.",
-   "note": "UVM's site lists this a day earlier; Bates and Middlebury agree on this date."
+   "note": "UVM's site lists this a day earlier; Bates, Middlebury and FIS agree on this date.",
+   "codex": "1478",
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133032",
+   "forecast": {
+    "finish": 0.57,
+    "place": [
+     16,
+     30,
+     39
+    ],
+    "points": [
+     59.8,
+     76.5,
+     92.3
+    ],
+    "penalty": 33.2,
+    "beat": 0.027,
+    "gap": 0.03041,
+    "groups": [
+     {
+      "place": "6–10",
+      "chance": 0.016,
+      "points": 52.0
+     },
+     {
+      "place": "11–15",
+      "chance": 0.03,
+      "points": 57.2
+     },
+     {
+      "place": "16–20",
+      "chance": 0.047,
+      "points": 62.9
+     },
+     {
+      "place": "21–30",
+      "chance": 0.195,
+      "points": 71.5
+     },
+     {
+      "place": "31–45",
+      "chance": 0.272,
+      "points": 83.8
+     }
+    ],
+    "improved": 0.008
+   },
+   "field": {
+    "real": false,
+    "size": 90,
+    "seed": 54
+   }
   },
   {
    "date": "2027-02-20",
    "event": "Middlebury Carnival",
    "disc": "GS",
    "place": "Middlebury Snowbowl, Hancock, Vt.",
-   "note": "UVM's site lists this a day earlier; Bates and Middlebury agree on this date."
+   "note": "UVM's site lists this a day earlier; Bates, Middlebury and FIS agree on this date.",
+   "codex": "1482",
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133033",
+   "forecast": {
+    "finish": 0.61,
+    "place": [
+     15,
+     36,
+     49
+    ],
+    "points": [
+     59.1,
+     79.3,
+     99.2
+    ],
+    "penalty": 33.3,
+    "beat": 0.041,
+    "gap": 0.02227,
+    "groups": [
+     {
+      "place": "1–5",
+      "chance": 0.01,
+      "points": 43.1
+     },
+     {
+      "place": "6–10",
+      "chance": 0.021,
+      "points": 53.4
+     },
+     {
+      "place": "11–15",
+      "chance": 0.032,
+      "points": 58.3
+     },
+     {
+      "place": "16–20",
+      "chance": 0.039,
+      "points": 62.6
+     },
+     {
+      "place": "21–30",
+      "chance": 0.117,
+      "points": 69.2
+     },
+     {
+      "place": "31–45",
+      "chance": 0.26,
+      "points": 82.3
+     }
+    ],
+    "improved": 0.015
+   },
+   "field": {
+    "real": false,
+    "size": 89,
+    "seed": 55
+   }
   },
   {
    "date": "2027-02-28",
    "event": "Colby Carnival / EISA Championships",
    "disc": "GS",
-   "place": "Sugarloaf, Carrabassett Valley, Maine"
+   "place": "Sugarloaf, Carrabassett Valley, Maine",
+   "codex": "1628",
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133473",
+   "forecast": {
+    "finish": 0.62,
+    "place": [
+     16,
+     37,
+     49
+    ],
+    "points": [
+     60.2,
+     80.0,
+     99.4
+    ],
+    "penalty": 33.2,
+    "beat": 0.038,
+    "gap": 0.0224,
+    "groups": [
+     {
+      "place": "1–5",
+      "chance": 0.009,
+      "points": 43.9
+     },
+     {
+      "place": "6–10",
+      "chance": 0.02,
+      "points": 51.2
+     },
+     {
+      "place": "11–15",
+      "chance": 0.03,
+      "points": 58.3
+     },
+     {
+      "place": "16–20",
+      "chance": 0.04,
+      "points": 64.8
+     },
+     {
+      "place": "21–30",
+      "chance": 0.113,
+      "points": 69.7
+     },
+     {
+      "place": "31–45",
+      "chance": 0.275,
+      "points": 82.1
+     }
+    ],
+    "improved": 0.025
+   },
+   "field": {
+    "real": false,
+    "size": 89,
+    "seed": 55
+   }
   },
   {
    "date": "2027-03-01",
    "event": "Colby Carnival / EISA Championships",
    "disc": "SL",
-   "place": "Sugarloaf, Carrabassett Valley, Maine"
+   "place": "Sugarloaf, Carrabassett Valley, Maine",
+   "codex": "1656",
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133482",
+   "forecast": {
+    "finish": 0.58,
+    "place": [
+     17,
+     30,
+     39
+    ],
+    "points": [
+     60.0,
+     76.5,
+     92.6
+    ],
+    "penalty": 33.2,
+    "beat": 0.029,
+    "gap": 0.03035,
+    "groups": [
+     {
+      "place": "6–10",
+      "chance": 0.015,
+      "points": 52.7
+     },
+     {
+      "place": "11–15",
+      "chance": 0.031,
+      "points": 57.8
+     },
+     {
+      "place": "16–20",
+      "chance": 0.05,
+      "points": 62.7
+     },
+     {
+      "place": "21–30",
+      "chance": 0.195,
+      "points": 71.7
+     },
+     {
+      "place": "31–45",
+      "chance": 0.289,
+      "points": 84.0
+     }
+    ],
+    "improved": 0.011
+   },
+   "field": {
+    "real": false,
+    "size": 90,
+    "seed": 54
+   }
   }
  ],
+ "extras": [
+  {
+   "date": "2027-01-01",
+   "event": "Proctor",
+   "disc": "SL",
+   "place": "Proctor Ski Area",
+   "codex": "0780",
+   "level": "Junior race",
+   "other": true,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133270"
+  },
+  {
+   "date": "2027-01-03",
+   "event": "Burke Mountain",
+   "disc": "GS",
+   "place": "Burke Mountain",
+   "codex": "2408",
+   "level": "Entry League",
+   "other": true,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=135947"
+  },
+  {
+   "date": "2027-01-03",
+   "event": "Burke Mountain",
+   "disc": "GS",
+   "place": "Burke Mountain",
+   "codex": "2409",
+   "level": "Entry League",
+   "other": true,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=135948"
+  },
+  {
+   "date": "2027-01-04",
+   "event": "Stowe",
+   "disc": "GS",
+   "place": "Stowe Mountain Resort / Spruce Peak",
+   "codex": "0796",
+   "level": "NorAm Cup",
+   "other": true,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=132534"
+  },
+  {
+   "date": "2027-01-05",
+   "event": "Stowe",
+   "disc": "GS",
+   "place": "Stowe Mountain Resort / Spruce Peak",
+   "codex": "0808",
+   "level": "NorAm Cup",
+   "other": true,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=132535"
+  },
+  {
+   "date": "2027-01-06",
+   "event": "Stowe",
+   "disc": "SL",
+   "place": "Stowe Mountain Resort / Spruce Peak",
+   "codex": "0819",
+   "level": "NorAm Cup",
+   "other": true,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=132536"
+  },
+  {
+   "date": "2027-01-07",
+   "event": "Waterville Valley",
+   "disc": "GS",
+   "place": "Waterville Valley Resort",
+   "codex": "0824",
+   "level": "FIS Challenge League",
+   "other": false,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133534",
+   "forecast": {
+    "finish": 0.61,
+    "place": [
+     11,
+     29,
+     46
+    ],
+    "points": [
+     69.9,
+     89.9,
+     109.7
+    ],
+    "penalty": 48.0,
+    "beat": 0.007,
+    "gap": 0.00772,
+    "groups": [
+     {
+      "place": "1–5",
+      "chance": 0.018,
+      "points": 58.7
+     },
+     {
+      "place": "6–10",
+      "chance": 0.039,
+      "points": 68.4
+     },
+     {
+      "place": "11–15",
+      "chance": 0.056,
+      "points": 73.9
+     },
+     {
+      "place": "16–20",
+      "chance": 0.064,
+      "points": 78.1
+     },
+     {
+      "place": "21–30",
+      "chance": 0.159,
+      "points": 86.3
+     },
+     {
+      "place": "31–45",
+      "chance": 0.207,
+      "points": 97.6
+     }
+    ]
+   },
+   "field": {
+    "real": false,
+    "size": 97,
+    "seed": 42
+   }
+  },
+  {
+   "date": "2027-01-07",
+   "event": "Gore Mountain",
+   "disc": "GS",
+   "place": "Gore Mountain Ski Area",
+   "codex": "0827",
+   "level": "Entry League",
+   "other": true,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133228"
+  },
+  {
+   "date": "2027-01-07",
+   "event": "Stowe",
+   "disc": "SL",
+   "place": "Stowe Mountain Resort / Spruce Peak",
+   "codex": "0834",
+   "level": "NorAm Cup",
+   "other": true,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=132537"
+  },
+  {
+   "date": "2027-01-08",
+   "event": "Waterville Valley",
+   "disc": "GS",
+   "place": "Waterville Valley Resort",
+   "codex": "0838",
+   "level": "FIS Challenge League",
+   "other": false,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133535",
+   "forecast": {
+    "finish": 0.63,
+    "place": [
+     9,
+     28,
+     46
+    ],
+    "points": [
+     68.1,
+     89.7,
+     109.1
+    ],
+    "penalty": 48.0,
+    "beat": 0.012,
+    "gap": 0.00772,
+    "groups": [
+     {
+      "place": "1–5",
+      "chance": 0.022,
+      "points": 56.1
+     },
+     {
+      "place": "6–10",
+      "chance": 0.051,
+      "points": 67.1
+     },
+     {
+      "place": "11–15",
+      "chance": 0.059,
+      "points": 74.3
+     },
+     {
+      "place": "16–20",
+      "chance": 0.067,
+      "points": 81.2
+     },
+     {
+      "place": "21–30",
+      "chance": 0.147,
+      "points": 87.0
+     },
+     {
+      "place": "31–45",
+      "chance": 0.218,
+      "points": 97.6
+     }
+    ]
+   },
+   "field": {
+    "real": false,
+    "size": 97,
+    "seed": 42
+   }
+  },
+  {
+   "date": "2027-01-08",
+   "event": "Gore Mountain",
+   "disc": "GS",
+   "place": "Gore Mountain Ski Area",
+   "codex": "0843",
+   "level": "Entry League",
+   "other": true,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133231"
+  },
+  {
+   "date": "2027-01-09",
+   "event": "Burke Mountain",
+   "disc": "SL",
+   "place": "Burke Mountain",
+   "codex": "0862",
+   "level": "NorAm Cup",
+   "other": true,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=132556"
+  },
+  {
+   "date": "2027-01-10",
+   "event": "Okemo",
+   "disc": "SL",
+   "place": "Okemo Mountain Resort",
+   "codex": "0874",
+   "level": "College race",
+   "other": false,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133251",
+   "forecast": {
+    "finish": 0.58,
+    "place": [
+     11,
+     26,
+     41
+    ],
+    "points": [
+     59.2,
+     74.6,
+     90.7
+    ],
+    "penalty": 37.8,
+    "beat": 0.028,
+    "gap": 0.02411,
+    "groups": [
+     {
+      "place": "1–5",
+      "chance": 0.014,
+      "points": 48.6
+     },
+     {
+      "place": "6–10",
+      "chance": 0.034,
+      "points": 56.4
+     },
+     {
+      "place": "11–15",
+      "chance": 0.055,
+      "points": 62.3
+     },
+     {
+      "place": "16–20",
+      "chance": 0.082,
+      "points": 66.9
+     },
+     {
+      "place": "21–30",
+      "chance": 0.181,
+      "points": 73.8
+     },
+     {
+      "place": "31–45",
+      "chance": 0.191,
+      "points": 83.5
+     }
+    ]
+   },
+   "field": {
+    "real": false,
+    "size": 112,
+    "seed": 42
+   }
+  },
+  {
+   "date": "2027-01-11",
+   "event": "Okemo",
+   "disc": "GS",
+   "place": "Okemo Mountain Resort",
+   "codex": "0881",
+   "level": "College race",
+   "other": false,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133253",
+   "forecast": {
+    "finish": 0.63,
+    "place": [
+     11,
+     28,
+     45
+    ],
+    "points": [
+     58.8,
+     77.5,
+     96.3
+    ],
+    "penalty": 36.1,
+    "beat": 0.04,
+    "gap": 0.01946,
+    "groups": [
+     {
+      "place": "1–5",
+      "chance": 0.024,
+      "points": 47.0
+     },
+     {
+      "place": "6–10",
+      "chance": 0.037,
+      "points": 57.0
+     },
+     {
+      "place": "11–15",
+      "chance": 0.052,
+      "points": 61.8
+     },
+     {
+      "place": "16–20",
+      "chance": 0.068,
+      "points": 67.1
+     },
+     {
+      "place": "21–30",
+      "chance": 0.168,
+      "points": 74.3
+     },
+     {
+      "place": "31–45",
+      "chance": 0.221,
+      "points": 85.7
+     }
+    ]
+   },
+   "field": {
+    "real": false,
+    "size": 97,
+    "seed": 42
+   }
+  },
+  {
+   "date": "2027-01-13",
+   "event": "West Mountain",
+   "disc": "GS",
+   "place": "West Mountain",
+   "codex": "0900",
+   "level": "FIS Challenge League",
+   "other": false,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133544",
+   "forecast": {
+    "finish": 0.62,
+    "place": [
+     11,
+     28,
+     46
+    ],
+    "points": [
+     70.7,
+     89.3,
+     109.4
+    ],
+    "penalty": 48.0,
+    "beat": 0.007,
+    "gap": 0.00772,
+    "groups": [
+     {
+      "place": "1–5",
+      "chance": 0.017,
+      "points": 59.2
+     },
+     {
+      "place": "6–10",
+      "chance": 0.04,
+      "points": 69.1
+     },
+     {
+      "place": "11–15",
+      "chance": 0.063,
+      "points": 75.5
+     },
+     {
+      "place": "16–20",
+      "chance": 0.07,
+      "points": 80.4
+     },
+     {
+      "place": "21–30",
+      "chance": 0.159,
+      "points": 86.8
+     },
+     {
+      "place": "31–45",
+      "chance": 0.211,
+      "points": 98.0
+     }
+    ]
+   },
+   "field": {
+    "real": false,
+    "size": 97,
+    "seed": 42
+   }
+  },
+  {
+   "date": "2027-01-13",
+   "event": "Sunday River",
+   "disc": "GS",
+   "place": "Sunday River Resort",
+   "codex": "0902",
+   "level": "FIS race",
+   "other": false,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=132571",
+   "forecast": {
+    "finish": 0.62,
+    "place": [
+     11,
+     28,
+     46
+    ],
+    "points": [
+     59.8,
+     77.0,
+     96.4
+    ],
+    "penalty": 36.1,
+    "beat": 0.037,
+    "gap": 0.01954,
+    "groups": [
+     {
+      "place": "1–5",
+      "chance": 0.017,
+      "points": 47.4
+     },
+     {
+      "place": "6–10",
+      "chance": 0.04,
+      "points": 57.6
+     },
+     {
+      "place": "11–15",
+      "chance": 0.063,
+      "points": 63.2
+     },
+     {
+      "place": "16–20",
+      "chance": 0.07,
+      "points": 68.1
+     },
+     {
+      "place": "21–30",
+      "chance": 0.159,
+      "points": 74.5
+     },
+     {
+      "place": "31–45",
+      "chance": 0.211,
+      "points": 85.6
+     }
+    ]
+   },
+   "field": {
+    "real": false,
+    "size": 97,
+    "seed": 42
+   }
+  },
+  {
+   "date": "2027-01-16",
+   "event": "Proctor",
+   "disc": "SL",
+   "place": "Proctor Ski Area",
+   "codex": "0946",
+   "level": "College race",
+   "other": false,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133273",
+   "forecast": {
+    "finish": 0.58,
+    "place": [
+     11,
+     27,
+     42
+    ],
+    "points": [
+     59.9,
+     75.5,
+     91.2
+    ],
+    "penalty": 37.9,
+    "beat": 0.031,
+    "gap": 0.02403,
+    "groups": [
+     {
+      "place": "1–5",
+      "chance": 0.014,
+      "points": 47.8
+     },
+     {
+      "place": "6–10",
+      "chance": 0.038,
+      "points": 57.2
+     },
+     {
+      "place": "11–15",
+      "chance": 0.052,
+      "points": 62.5
+     },
+     {
+      "place": "16–20",
+      "chance": 0.071,
+      "points": 67.0
+     },
+     {
+      "place": "21–30",
+      "chance": 0.171,
+      "points": 73.8
+     },
+     {
+      "place": "31–45",
+      "chance": 0.208,
+      "points": 84.9
+     }
+    ]
+   },
+   "field": {
+    "real": false,
+    "size": 112,
+    "seed": 42
+   }
+  },
+  {
+   "date": "2027-01-24",
+   "event": "Stowe",
+   "disc": "GS",
+   "place": "Stowe Mountain Resort / Spruce Peak",
+   "codex": "1075",
+   "level": "Junior race",
+   "other": true,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133161"
+  },
+  {
+   "date": "2027-01-24",
+   "event": "Mittersill Cannon Mountain",
+   "disc": "SL",
+   "place": "Mittersill Cannon Mountain",
+   "codex": "1087",
+   "level": "Junior race",
+   "other": true,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133006"
+  },
+  {
+   "date": "2027-01-24",
+   "event": "Whiteface Mountain",
+   "disc": "SL",
+   "place": "Whiteface Mountain",
+   "codex": "1090",
+   "level": "College race",
+   "other": false,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133238",
+   "forecast": {
+    "finish": 0.59,
+    "place": [
+     11,
+     26,
+     41
+    ],
+    "points": [
+     58.9,
+     74.4,
+     90.2
+    ],
+    "penalty": 37.8,
+    "beat": 0.034,
+    "gap": 0.0241,
+    "groups": [
+     {
+      "place": "1–5",
+      "chance": 0.014,
+      "points": 48.9
+     },
+     {
+      "place": "6–10",
+      "chance": 0.038,
+      "points": 56.5
+     },
+     {
+      "place": "11–15",
+      "chance": 0.067,
+      "points": 62.5
+     },
+     {
+      "place": "16–20",
+      "chance": 0.073,
+      "points": 66.4
+     },
+     {
+      "place": "21–30",
+      "chance": 0.18,
+      "points": 74.2
+     },
+     {
+      "place": "31–45",
+      "chance": 0.193,
+      "points": 83.5
+     }
+    ]
+   },
+   "field": {
+    "real": false,
+    "size": 112,
+    "seed": 42
+   }
+  },
+  {
+   "date": "2027-01-25",
+   "event": "Stowe",
+   "disc": "SL",
+   "place": "Stowe Mountain Resort / Spruce Peak",
+   "codex": "1104",
+   "level": "Junior race",
+   "other": true,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133164"
+  },
+  {
+   "date": "2027-01-26",
+   "event": "Stowe",
+   "disc": "SL",
+   "place": "Stowe Mountain Resort / Spruce Peak",
+   "codex": "1121",
+   "level": "Junior race",
+   "other": true,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133165"
+  },
+  {
+   "date": "2027-01-31",
+   "event": "Attitash",
+   "disc": "GS",
+   "place": "Attitash Mountain Resort",
+   "codex": "1208",
+   "level": "College race",
+   "other": false,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133035",
+   "forecast": {
+    "finish": 0.63,
+    "place": [
+     10,
+     28,
+     45
+    ],
+    "points": [
+     58.3,
+     77.3,
+     96.6
+    ],
+    "penalty": 36.1,
+    "beat": 0.048,
+    "gap": 0.01948,
+    "groups": [
+     {
+      "place": "1–5",
+      "chance": 0.024,
+      "points": 46.7
+     },
+     {
+      "place": "6–10",
+      "chance": 0.043,
+      "points": 56.8
+     },
+     {
+      "place": "11–15",
+      "chance": 0.055,
+      "points": 62.5
+     },
+     {
+      "place": "16–20",
+      "chance": 0.074,
+      "points": 67.9
+     },
+     {
+      "place": "21–30",
+      "chance": 0.154,
+      "points": 75.2
+     },
+     {
+      "place": "31–45",
+      "chance": 0.216,
+      "points": 86.2
+     }
+    ]
+   },
+   "field": {
+    "real": false,
+    "size": 97,
+    "seed": 42
+   }
+  },
+  {
+   "date": "2027-02-07",
+   "event": "West Mountain",
+   "disc": "GS",
+   "place": "West Mountain",
+   "codex": "1333",
+   "level": "College race",
+   "other": false,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133549",
+   "forecast": {
+    "finish": 0.62,
+    "place": [
+     11,
+     28,
+     46
+    ],
+    "points": [
+     58.8,
+     76.9,
+     96.9
+    ],
+    "penalty": 36.1,
+    "beat": 0.041,
+    "gap": 0.01951,
+    "groups": [
+     {
+      "place": "1–5",
+      "chance": 0.021,
+      "points": 45.7
+     },
+     {
+      "place": "6–10",
+      "chance": 0.038,
+      "points": 56.3
+     },
+     {
+      "place": "11–15",
+      "chance": 0.059,
+      "points": 62.0
+     },
+     {
+      "place": "16–20",
+      "chance": 0.071,
+      "points": 68.4
+     },
+     {
+      "place": "21–30",
+      "chance": 0.161,
+      "points": 74.3
+     },
+     {
+      "place": "31–45",
+      "chance": 0.207,
+      "points": 86.3
+     }
+    ]
+   },
+   "field": {
+    "real": false,
+    "size": 97,
+    "seed": 42
+   }
+  },
+  {
+   "date": "2027-02-07",
+   "event": "Proctor",
+   "disc": "SL",
+   "place": "Proctor Ski Area",
+   "codex": "1341",
+   "level": "FIS Challenge League",
+   "other": false,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133276",
+   "forecast": {
+    "finish": 0.57,
+    "place": [
+     11,
+     27,
+     42
+    ],
+    "points": [
+     69.2,
+     85.3,
+     102.5
+    ],
+    "penalty": 48.0,
+    "beat": 0.005,
+    "gap": 0.01012,
+    "groups": [
+     {
+      "place": "1–5",
+      "chance": 0.013,
+      "points": 57.3
+     },
+     {
+      "place": "6–10",
+      "chance": 0.036,
+      "points": 65.9
+     },
+     {
+      "place": "11–15",
+      "chance": 0.059,
+      "points": 73.2
+     },
+     {
+      "place": "16–20",
+      "chance": 0.075,
+      "points": 76.9
+     },
+     {
+      "place": "21–30",
+      "chance": 0.168,
+      "points": 84.4
+     },
+     {
+      "place": "31–45",
+      "chance": 0.198,
+      "points": 94.2
+     }
+    ]
+   },
+   "field": {
+    "real": false,
+    "size": 112,
+    "seed": 42
+   }
+  },
+  {
+   "date": "2027-02-07",
+   "event": "Proctor",
+   "disc": "SL",
+   "place": "Proctor Ski Area",
+   "codex": "1342",
+   "level": "FIS Challenge League",
+   "other": false,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133275",
+   "forecast": {
+    "finish": 0.57,
+    "place": [
+     11,
+     27,
+     42
+    ],
+    "points": [
+     69.2,
+     85.3,
+     102.5
+    ],
+    "penalty": 48.0,
+    "beat": 0.005,
+    "gap": 0.01012,
+    "groups": [
+     {
+      "place": "1–5",
+      "chance": 0.013,
+      "points": 57.3
+     },
+     {
+      "place": "6–10",
+      "chance": 0.036,
+      "points": 65.9
+     },
+     {
+      "place": "11–15",
+      "chance": 0.059,
+      "points": 73.2
+     },
+     {
+      "place": "16–20",
+      "chance": 0.075,
+      "points": 76.9
+     },
+     {
+      "place": "21–30",
+      "chance": 0.168,
+      "points": 84.4
+     },
+     {
+      "place": "31–45",
+      "chance": 0.198,
+      "points": 94.2
+     }
+    ]
+   },
+   "field": {
+    "real": false,
+    "size": 112,
+    "seed": 42
+   }
+  },
+  {
+   "date": "2027-02-09",
+   "event": "Whiteface Mountain",
+   "disc": "GS",
+   "place": "Whiteface Mountain",
+   "codex": "1330",
+   "level": "NorAm Cup",
+   "other": true,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133502"
+  },
+  {
+   "date": "2027-02-10",
+   "event": "Mittersill Cannon Mountain",
+   "disc": "SL",
+   "place": "Mittersill Cannon Mountain",
+   "codex": "1374",
+   "level": "Junior race",
+   "other": true,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133007"
+  },
+  {
+   "date": "2027-02-11",
+   "event": "Mittersill Cannon Mountain",
+   "disc": "SL",
+   "place": "Mittersill Cannon Mountain",
+   "codex": "1386",
+   "level": "Junior race",
+   "other": true,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133008"
+  },
+  {
+   "date": "2027-02-13",
+   "event": "Mittersill Cannon Mountain",
+   "disc": "GS",
+   "place": "Mittersill Cannon Mountain",
+   "codex": "1405",
+   "level": "College race",
+   "other": false,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133009",
+   "forecast": {
+    "finish": 0.64,
+    "place": [
+     11,
+     29,
+     46
+    ],
+    "points": [
+     59.8,
+     77.9,
+     97.1
+    ],
+    "penalty": 36.3,
+    "beat": 0.034,
+    "gap": 0.01936,
+    "groups": [
+     {
+      "place": "1–5",
+      "chance": 0.019,
+      "points": 45.8
+     },
+     {
+      "place": "6–10",
+      "chance": 0.04,
+      "points": 57.3
+     },
+     {
+      "place": "11–15",
+      "chance": 0.055,
+      "points": 63.2
+     },
+     {
+      "place": "16–20",
+      "chance": 0.066,
+      "points": 67.8
+     },
+     {
+      "place": "21–30",
+      "chance": 0.17,
+      "points": 75.1
+     },
+     {
+      "place": "31–45",
+      "chance": 0.213,
+      "points": 85.6
+     }
+    ]
+   },
+   "field": {
+    "real": false,
+    "size": 97,
+    "seed": 42
+   }
+  },
+  {
+   "date": "2027-02-14",
+   "event": "Mittersill Cannon Mountain",
+   "disc": "SL",
+   "place": "Mittersill Cannon Mountain",
+   "codex": "1422",
+   "level": "College race",
+   "other": false,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133011",
+   "forecast": {
+    "finish": 0.57,
+    "place": [
+     11,
+     26,
+     41
+    ],
+    "points": [
+     59.3,
+     74.8,
+     92.6
+    ],
+    "penalty": 37.7,
+    "beat": 0.031,
+    "gap": 0.02417,
+    "groups": [
+     {
+      "place": "1–5",
+      "chance": 0.015,
+      "points": 48.3
+     },
+     {
+      "place": "6–10",
+      "chance": 0.037,
+      "points": 57.5
+     },
+     {
+      "place": "11–15",
+      "chance": 0.065,
+      "points": 62.3
+     },
+     {
+      "place": "16–20",
+      "chance": 0.071,
+      "points": 67.4
+     },
+     {
+      "place": "21–30",
+      "chance": 0.165,
+      "points": 74.3
+     },
+     {
+      "place": "31–45",
+      "chance": 0.189,
+      "points": 84.5
+     }
+    ]
+   },
+   "field": {
+    "real": false,
+    "size": 112,
+    "seed": 42
+   }
+  },
+  {
+   "date": "2027-02-21",
+   "event": "Saskadena Six",
+   "disc": "SL",
+   "place": "Saskadena Six Ski Area",
+   "codex": "1518",
+   "level": "FIS race",
+   "other": false,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133826",
+   "forecast": {
+    "finish": 0.58,
+    "place": [
+     12,
+     27,
+     42
+    ],
+    "points": [
+     59.8,
+     75.3,
+     91.8
+    ],
+    "penalty": 37.8,
+    "beat": 0.026,
+    "gap": 0.0241,
+    "groups": [
+     {
+      "place": "1–5",
+      "chance": 0.013,
+      "points": 49.1
+     },
+     {
+      "place": "6–10",
+      "chance": 0.033,
+      "points": 57.0
+     },
+     {
+      "place": "11–15",
+      "chance": 0.054,
+      "points": 62.9
+     },
+     {
+      "place": "16–20",
+      "chance": 0.069,
+      "points": 67.6
+     },
+     {
+      "place": "21–30",
+      "chance": 0.189,
+      "points": 73.5
+     },
+     {
+      "place": "31–45",
+      "chance": 0.192,
+      "points": 84.8
+     }
+    ]
+   },
+   "field": {
+    "real": false,
+    "size": 112,
+    "seed": 42
+   }
+  },
+  {
+   "date": "2027-02-26",
+   "event": "West Mountain",
+   "disc": "GS",
+   "place": "West Mountain",
+   "codex": "1578",
+   "level": "FIS Challenge League",
+   "other": false,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133553",
+   "forecast": {
+    "finish": 0.62,
+    "place": [
+     10,
+     28,
+     45
+    ],
+    "points": [
+     68.8,
+     89.1,
+     110.1
+    ],
+    "penalty": 48.0,
+    "beat": 0.011,
+    "gap": 0.00772,
+    "groups": [
+     {
+      "place": "1–5",
+      "chance": 0.023,
+      "points": 58.3
+     },
+     {
+      "place": "6–10",
+      "chance": 0.04,
+      "points": 68.0
+     },
+     {
+      "place": "11–15",
+      "chance": 0.05,
+      "points": 74.3
+     },
+     {
+      "place": "16–20",
+      "chance": 0.072,
+      "points": 80.0
+     },
+     {
+      "place": "21–30",
+      "chance": 0.162,
+      "points": 86.6
+     },
+     {
+      "place": "31–45",
+      "chance": 0.21,
+      "points": 98.3
+     }
+    ]
+   },
+   "field": {
+    "real": false,
+    "size": 97,
+    "seed": 42
+   }
+  },
+  {
+   "date": "2027-02-27",
+   "event": "West Mountain",
+   "disc": "GS",
+   "place": "West Mountain",
+   "codex": "1602",
+   "level": "FIS Challenge League",
+   "other": false,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133554",
+   "forecast": {
+    "finish": 0.61,
+    "place": [
+     11,
+     30,
+     46
+    ],
+    "points": [
+     70.7,
+     90.7,
+     111.4
+    ],
+    "penalty": 48.0,
+    "beat": 0.008,
+    "gap": 0.00772,
+    "groups": [
+     {
+      "place": "1–5",
+      "chance": 0.017,
+      "points": 58.7
+     },
+     {
+      "place": "6–10",
+      "chance": 0.04,
+      "points": 67.8
+     },
+     {
+      "place": "11–15",
+      "chance": 0.056,
+      "points": 74.4
+     },
+     {
+      "place": "16–20",
+      "chance": 0.062,
+      "points": 79.9
+     },
+     {
+      "place": "21–30",
+      "chance": 0.142,
+      "points": 87.1
+     },
+     {
+      "place": "31–45",
+      "chance": 0.229,
+      "points": 97.9
+     }
+    ]
+   },
+   "field": {
+    "real": false,
+    "size": 97,
+    "seed": 42
+   }
+  },
+  {
+   "date": "2027-03-03",
+   "event": "Stowe",
+   "disc": "GS",
+   "place": "Stowe Mountain Resort / Spruce Peak",
+   "codex": "1670",
+   "level": "FIS race",
+   "other": false,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133175",
+   "forecast": {
+    "finish": 0.62,
+    "place": [
+     10,
+     28,
+     45
+    ],
+    "points": [
+     57.1,
+     77.2,
+     96.5
+    ],
+    "penalty": 36.1,
+    "beat": 0.049,
+    "gap": 0.01947,
+    "groups": [
+     {
+      "place": "1–5",
+      "chance": 0.02,
+      "points": 47.9
+     },
+     {
+      "place": "6–10",
+      "chance": 0.042,
+      "points": 55.9
+     },
+     {
+      "place": "11–15",
+      "chance": 0.06,
+      "points": 61.7
+     },
+     {
+      "place": "16–20",
+      "chance": 0.07,
+      "points": 67.7
+     },
+     {
+      "place": "21–30",
+      "chance": 0.15,
+      "points": 74.4
+     },
+     {
+      "place": "31–45",
+      "chance": 0.213,
+      "points": 85.6
+     }
+    ]
+   },
+   "field": {
+    "real": false,
+    "size": 97,
+    "seed": 42
+   }
+  },
+  {
+   "date": "2027-03-04",
+   "event": "Stowe",
+   "disc": "SL",
+   "place": "Stowe Mountain Resort / Spruce Peak",
+   "codex": "1688",
+   "level": "FIS race",
+   "other": false,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133176",
+   "forecast": {
+    "finish": 0.59,
+    "place": [
+     12,
+     28,
+     42
+    ],
+    "points": [
+     59.7,
+     75.7,
+     90.7
+    ],
+    "penalty": 37.7,
+    "beat": 0.03,
+    "gap": 0.0242,
+    "groups": [
+     {
+      "place": "1–5",
+      "chance": 0.013,
+      "points": 47.5
+     },
+     {
+      "place": "6–10",
+      "chance": 0.033,
+      "points": 55.7
+     },
+     {
+      "place": "11–15",
+      "chance": 0.052,
+      "points": 62.2
+     },
+     {
+      "place": "16–20",
+      "chance": 0.072,
+      "points": 67.4
+     },
+     {
+      "place": "21–30",
+      "chance": 0.174,
+      "points": 74.1
+     },
+     {
+      "place": "31–45",
+      "chance": 0.213,
+      "points": 84.4
+     }
+    ]
+   },
+   "field": {
+    "real": false,
+    "size": 112,
+    "seed": 42
+   }
+  },
+  {
+   "date": "2027-03-04",
+   "event": "Pats Peak",
+   "disc": "SL",
+   "place": "Pats Peak",
+   "codex": "1690",
+   "level": "FIS Challenge League",
+   "other": false,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133265",
+   "forecast": {
+    "finish": 0.59,
+    "place": [
+     12,
+     28,
+     42
+    ],
+    "points": [
+     69.1,
+     86.3,
+     102.8
+    ],
+    "penalty": 48.0,
+    "beat": 0.006,
+    "gap": 0.01012,
+    "groups": [
+     {
+      "place": "1–5",
+      "chance": 0.013,
+      "points": 57.5
+     },
+     {
+      "place": "6–10",
+      "chance": 0.033,
+      "points": 65.7
+     },
+     {
+      "place": "11–15",
+      "chance": 0.052,
+      "points": 72.7
+     },
+     {
+      "place": "16–20",
+      "chance": 0.072,
+      "points": 77.6
+     },
+     {
+      "place": "21–30",
+      "chance": 0.174,
+      "points": 84.2
+     },
+     {
+      "place": "31–45",
+      "chance": 0.213,
+      "points": 94.7
+     }
+    ]
+   },
+   "field": {
+    "real": false,
+    "size": 112,
+    "seed": 42
+   }
+  },
+  {
+   "date": "2027-03-05",
+   "event": "Stowe",
+   "disc": "SL",
+   "place": "Stowe Mountain Resort / Spruce Peak",
+   "codex": "1707",
+   "level": "Entry League",
+   "other": true,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133178"
+  },
+  {
+   "date": "2027-03-05",
+   "event": "Pats Peak",
+   "disc": "SL",
+   "place": "Pats Peak",
+   "codex": "1708",
+   "level": "FIS Challenge League",
+   "other": false,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133266",
+   "forecast": {
+    "finish": 0.58,
+    "place": [
+     12,
+     27,
+     42
+    ],
+    "points": [
+     69.4,
+     85.9,
+     102.7
+    ],
+    "penalty": 48.0,
+    "beat": 0.007,
+    "gap": 0.01012,
+    "groups": [
+     {
+      "place": "1–5",
+      "chance": 0.012,
+      "points": 55.1
+     },
+     {
+      "place": "6–10",
+      "chance": 0.033,
+      "points": 67.1
+     },
+     {
+      "place": "11–15",
+      "chance": 0.055,
+      "points": 72.1
+     },
+     {
+      "place": "16–20",
+      "chance": 0.072,
+      "points": 77.3
+     },
+     {
+      "place": "21–30",
+      "chance": 0.186,
+      "points": 84.5
+     },
+     {
+      "place": "31–45",
+      "chance": 0.205,
+      "points": 95.1
+     }
+    ]
+   },
+   "field": {
+    "real": false,
+    "size": 112,
+    "seed": 42
+   }
+  },
+  {
+   "date": "2027-03-05",
+   "event": "Stowe",
+   "disc": "SL",
+   "place": "Stowe Mountain Resort / Spruce Peak",
+   "codex": "1710",
+   "level": "Entry League",
+   "other": true,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133177"
+  },
+  {
+   "date": "2027-03-06",
+   "event": "Stowe",
+   "disc": "SL",
+   "place": "Stowe Mountain Resort / Spruce Peak",
+   "codex": "1717",
+   "level": "Junior race",
+   "other": true,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133179"
+  },
+  {
+   "date": "2027-03-12",
+   "event": "Jiminy Peak",
+   "disc": "GS",
+   "place": "Jiminy Peak Mountain Resort",
+   "codex": "1797",
+   "level": "FIS Challenge League",
+   "other": false,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=132604",
+   "forecast": {
+    "finish": 0.61,
+    "place": [
+     10,
+     28,
+     46
+    ],
+    "points": [
+     69.2,
+     89.3,
+     110.8
+    ],
+    "penalty": 48.0,
+    "beat": 0.011,
+    "gap": 0.00772,
+    "groups": [
+     {
+      "place": "1–5",
+      "chance": 0.023,
+      "points": 57.9
+     },
+     {
+      "place": "6–10",
+      "chance": 0.042,
+      "points": 68.1
+     },
+     {
+      "place": "11–15",
+      "chance": 0.053,
+      "points": 75.6
+     },
+     {
+      "place": "16–20",
+      "chance": 0.068,
+      "points": 79.3
+     },
+     {
+      "place": "21–30",
+      "chance": 0.159,
+      "points": 86.8
+     },
+     {
+      "place": "31–45",
+      "chance": 0.2,
+      "points": 98.2
+     }
+    ]
+   },
+   "field": {
+    "real": false,
+    "size": 97,
+    "seed": 42
+   }
+  },
+  {
+   "date": "2027-03-13",
+   "event": "Sugarloaf",
+   "disc": "GS",
+   "place": "Sugarloaf",
+   "codex": "1809",
+   "level": "FIS race",
+   "other": false,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133486",
+   "forecast": {
+    "finish": 0.62,
+    "place": [
+     10,
+     28,
+     45
+    ],
+    "points": [
+     57.9,
+     77.1,
+     96.2
+    ],
+    "penalty": 36.1,
+    "beat": 0.045,
+    "gap": 0.01949,
+    "groups": [
+     {
+      "place": "1–5",
+      "chance": 0.021,
+      "points": 46.4
+     },
+     {
+      "place": "6–10",
+      "chance": 0.041,
+      "points": 56.7
+     },
+     {
+      "place": "11–15",
+      "chance": 0.063,
+      "points": 61.7
+     },
+     {
+      "place": "16–20",
+      "chance": 0.061,
+      "points": 68.7
+     },
+     {
+      "place": "21–30",
+      "chance": 0.16,
+      "points": 74.2
+     },
+     {
+      "place": "31–45",
+      "chance": 0.208,
+      "points": 85.5
+     }
+    ]
+   },
+   "field": {
+    "real": false,
+    "size": 97,
+    "seed": 42
+   }
+  },
+  {
+   "date": "2027-03-13",
+   "event": "Jiminy Peak",
+   "disc": "GS",
+   "place": "Jiminy Peak Mountain Resort",
+   "codex": "1815",
+   "level": "FIS Challenge League",
+   "other": false,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=132605",
+   "forecast": {
+    "finish": 0.62,
+    "place": [
+     10,
+     28,
+     45
+    ],
+    "points": [
+     68.8,
+     89.2,
+     109.1
+    ],
+    "penalty": 48.0,
+    "beat": 0.01,
+    "gap": 0.00772,
+    "groups": [
+     {
+      "place": "1–5",
+      "chance": 0.021,
+      "points": 57.9
+     },
+     {
+      "place": "6–10",
+      "chance": 0.041,
+      "points": 68.9
+     },
+     {
+      "place": "11–15",
+      "chance": 0.063,
+      "points": 73.4
+     },
+     {
+      "place": "16–20",
+      "chance": 0.061,
+      "points": 81.4
+     },
+     {
+      "place": "21–30",
+      "chance": 0.16,
+      "points": 85.5
+     },
+     {
+      "place": "31–45",
+      "chance": 0.208,
+      "points": 97.2
+     }
+    ]
+   },
+   "field": {
+    "real": false,
+    "size": 97,
+    "seed": 42
+   }
+  },
+  {
+   "date": "2027-03-14",
+   "event": "Sugarloaf",
+   "disc": "GS",
+   "place": "Sugarloaf",
+   "codex": "1835",
+   "level": "FIS race",
+   "other": false,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133487",
+   "forecast": {
+    "finish": 0.62,
+    "place": [
+     10,
+     29,
+     45
+    ],
+    "points": [
+     58.4,
+     77.5,
+     96.3
+    ],
+    "penalty": 36.0,
+    "beat": 0.045,
+    "gap": 0.01958,
+    "groups": [
+     {
+      "place": "1–5",
+      "chance": 0.021,
+      "points": 47.2
+     },
+     {
+      "place": "6–10",
+      "chance": 0.042,
+      "points": 56.8
+     },
+     {
+      "place": "11–15",
+      "chance": 0.061,
+      "points": 62.6
+     },
+     {
+      "place": "16–20",
+      "chance": 0.062,
+      "points": 68.3
+     },
+     {
+      "place": "21–30",
+      "chance": 0.154,
+      "points": 75.2
+     },
+     {
+      "place": "31–45",
+      "chance": 0.216,
+      "points": 85.9
+     }
+    ]
+   },
+   "field": {
+    "real": false,
+    "size": 97,
+    "seed": 42
+   }
+  },
+  {
+   "date": "2027-03-15",
+   "event": "Sugarloaf",
+   "disc": "SL",
+   "place": "Sugarloaf",
+   "codex": "1857",
+   "level": "FIS race",
+   "other": false,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133488",
+   "forecast": {
+    "finish": 0.57,
+    "place": [
+     12,
+     28,
+     42
+    ],
+    "points": [
+     59.9,
+     75.9,
+     92.0
+    ],
+    "penalty": 37.8,
+    "beat": 0.03,
+    "gap": 0.02414,
+    "groups": [
+     {
+      "place": "1–5",
+      "chance": 0.012,
+      "points": 48.2
+     },
+     {
+      "place": "6–10",
+      "chance": 0.033,
+      "points": 55.9
+     },
+     {
+      "place": "11–15",
+      "chance": 0.047,
+      "points": 62.0
+     },
+     {
+      "place": "16–20",
+      "chance": 0.069,
+      "points": 67.4
+     },
+     {
+      "place": "21–30",
+      "chance": 0.187,
+      "points": 74.6
+     },
+     {
+      "place": "31–45",
+      "chance": 0.201,
+      "points": 84.5
+     }
+    ]
+   },
+   "field": {
+    "real": false,
+    "size": 112,
+    "seed": 42
+   }
+  },
+  {
+   "date": "2027-03-15",
+   "event": "Sugarloaf",
+   "disc": "SL",
+   "place": "Sugarloaf",
+   "codex": "1858",
+   "level": "FIS race",
+   "other": false,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133489",
+   "forecast": {
+    "finish": 0.57,
+    "place": [
+     12,
+     28,
+     42
+    ],
+    "points": [
+     59.9,
+     75.9,
+     92.0
+    ],
+    "penalty": 37.8,
+    "beat": 0.03,
+    "gap": 0.02414,
+    "groups": [
+     {
+      "place": "1–5",
+      "chance": 0.012,
+      "points": 48.2
+     },
+     {
+      "place": "6–10",
+      "chance": 0.033,
+      "points": 55.9
+     },
+     {
+      "place": "11–15",
+      "chance": 0.047,
+      "points": 62.0
+     },
+     {
+      "place": "16–20",
+      "chance": 0.069,
+      "points": 67.4
+     },
+     {
+      "place": "21–30",
+      "chance": 0.187,
+      "points": 74.6
+     },
+     {
+      "place": "31–45",
+      "chance": 0.201,
+      "points": 84.5
+     }
+    ]
+   },
+   "field": {
+    "real": false,
+    "size": 112,
+    "seed": 42
+   }
+  },
+  {
+   "date": "2027-03-19",
+   "event": "Burke Mountain",
+   "disc": "GS",
+   "place": "Burke Mountain",
+   "codex": "1902",
+   "level": "FIS race",
+   "other": false,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133180",
+   "forecast": {
+    "finish": 0.62,
+    "place": [
+     10,
+     28,
+     46
+    ],
+    "points": [
+     58.3,
+     77.4,
+     97.6
+    ],
+    "penalty": 36.1,
+    "beat": 0.043,
+    "gap": 0.01952,
+    "groups": [
+     {
+      "place": "1–5",
+      "chance": 0.022,
+      "points": 47.9
+     },
+     {
+      "place": "6–10",
+      "chance": 0.044,
+      "points": 57.7
+     },
+     {
+      "place": "11–15",
+      "chance": 0.059,
+      "points": 63.3
+     },
+     {
+      "place": "16–20",
+      "chance": 0.069,
+      "points": 66.9
+     },
+     {
+      "place": "21–30",
+      "chance": 0.153,
+      "points": 74.7
+     },
+     {
+      "place": "31–45",
+      "chance": 0.202,
+      "points": 85.9
+     }
+    ]
+   },
+   "field": {
+    "real": false,
+    "size": 97,
+    "seed": 42
+   }
+  },
+  {
+   "date": "2027-03-19",
+   "event": "Gore Mountain",
+   "disc": "GS",
+   "place": "Gore Mountain Ski Area",
+   "codex": "1904",
+   "level": "Entry League",
+   "other": true,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133305"
+  },
+  {
+   "date": "2027-03-20",
+   "event": "Gore Mountain",
+   "disc": "GS",
+   "place": "Gore Mountain Ski Area",
+   "codex": "1920",
+   "level": "Entry League",
+   "other": true,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133306"
+  },
+  {
+   "date": "2027-03-20",
+   "event": "Burke Mountain",
+   "disc": "GS",
+   "place": "Burke Mountain",
+   "codex": "1921",
+   "level": "FIS race",
+   "other": false,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133181",
+   "forecast": {
+    "finish": 0.62,
+    "place": [
+     11,
+     29,
+     45
+    ],
+    "points": [
+     58.9,
+     77.8,
+     96.7
+    ],
+    "penalty": 36.0,
+    "beat": 0.041,
+    "gap": 0.0196,
+    "groups": [
+     {
+      "place": "1–5",
+      "chance": 0.022,
+      "points": 49.1
+     },
+     {
+      "place": "6–10",
+      "chance": 0.038,
+      "points": 57.0
+     },
+     {
+      "place": "11–15",
+      "chance": 0.052,
+      "points": 62.3
+     },
+     {
+      "place": "16–20",
+      "chance": 0.069,
+      "points": 68.5
+     },
+     {
+      "place": "21–30",
+      "chance": 0.15,
+      "points": 74.7
+     },
+     {
+      "place": "31–45",
+      "chance": 0.225,
+      "points": 85.5
+     }
+    ]
+   },
+   "field": {
+    "real": false,
+    "size": 97,
+    "seed": 42
+   }
+  },
+  {
+   "date": "2027-03-21",
+   "event": "Gore Mountain",
+   "disc": "SL",
+   "place": "Gore Mountain Ski Area",
+   "codex": "1945",
+   "level": "Entry League",
+   "other": true,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133308"
+  },
+  {
+   "date": "2027-03-21",
+   "event": "Gore Mountain",
+   "disc": "SL",
+   "place": "Gore Mountain Ski Area",
+   "codex": "1948",
+   "level": "Entry League",
+   "other": true,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133307"
+  },
+  {
+   "date": "2027-03-21",
+   "event": "Burke Mountain",
+   "disc": "SL",
+   "place": "Burke Mountain",
+   "codex": "1949",
+   "level": "FIS race",
+   "other": false,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133182",
+   "forecast": {
+    "finish": 0.58,
+    "place": [
+     12,
+     27,
+     41
+    ],
+    "points": [
+     59.3,
+     75.3,
+     91.2
+    ],
+    "penalty": 37.7,
+    "beat": 0.029,
+    "gap": 0.02419,
+    "groups": [
+     {
+      "place": "1–5",
+      "chance": 0.015,
+      "points": 47.9
+     },
+     {
+      "place": "6–10",
+      "chance": 0.033,
+      "points": 57.6
+     },
+     {
+      "place": "11–15",
+      "chance": 0.057,
+      "points": 61.7
+     },
+     {
+      "place": "16–20",
+      "chance": 0.065,
+      "points": 67.7
+     },
+     {
+      "place": "21–30",
+      "chance": 0.194,
+      "points": 74.3
+     },
+     {
+      "place": "31–45",
+      "chance": 0.192,
+      "points": 85.0
+     }
+    ]
+   },
+   "field": {
+    "real": false,
+    "size": 112,
+    "seed": 42
+   }
+  },
+  {
+   "date": "2027-03-28",
+   "event": "Attitash",
+   "disc": "GS",
+   "place": "Attitash Mountain Resort",
+   "codex": "2017",
+   "level": "FIS Challenge League",
+   "other": false,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133037",
+   "forecast": {
+    "finish": 0.61,
+    "place": [
+     11,
+     29,
+     46
+    ],
+    "points": [
+     71.0,
+     89.8,
+     110.8
+    ],
+    "penalty": 48.0,
+    "beat": 0.007,
+    "gap": 0.00772,
+    "groups": [
+     {
+      "place": "1–5",
+      "chance": 0.016,
+      "points": 58.3
+     },
+     {
+      "place": "6–10",
+      "chance": 0.038,
+      "points": 68.8
+     },
+     {
+      "place": "11–15",
+      "chance": 0.057,
+      "points": 74.8
+     },
+     {
+      "place": "16–20",
+      "chance": 0.06,
+      "points": 78.9
+     },
+     {
+      "place": "21–30",
+      "chance": 0.154,
+      "points": 86.7
+     },
+     {
+      "place": "31–45",
+      "chance": 0.219,
+      "points": 98.3
+     }
+    ]
+   },
+   "field": {
+    "real": false,
+    "size": 97,
+    "seed": 42
+   }
+  },
+  {
+   "date": "2027-03-29",
+   "event": "Attitash",
+   "disc": "GS",
+   "place": "Attitash Mountain Resort",
+   "codex": "2030",
+   "level": "FIS Challenge League",
+   "other": false,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133038",
+   "forecast": {
+    "finish": 0.62,
+    "place": [
+     10,
+     28,
+     46
+    ],
+    "points": [
+     69.0,
+     89.8,
+     110.6
+    ],
+    "penalty": 48.0,
+    "beat": 0.009,
+    "gap": 0.00772,
+    "groups": [
+     {
+      "place": "1–5",
+      "chance": 0.022,
+      "points": 58.9
+     },
+     {
+      "place": "6–10",
+      "chance": 0.045,
+      "points": 68.8
+     },
+     {
+      "place": "11–15",
+      "chance": 0.057,
+      "points": 73.6
+     },
+     {
+      "place": "16–20",
+      "chance": 0.063,
+      "points": 79.8
+     },
+     {
+      "place": "21–30",
+      "chance": 0.159,
+      "points": 86.4
+     },
+     {
+      "place": "31–45",
+      "chance": 0.206,
+      "points": 98.2
+     }
+    ]
+   },
+   "field": {
+    "real": false,
+    "size": 97,
+    "seed": 42
+   }
+  },
+  {
+   "date": "2027-03-29",
+   "event": "Mittersill Cannon Mountain",
+   "disc": "GS",
+   "place": "Mittersill Cannon Mountain",
+   "codex": "2036",
+   "level": "Junior race",
+   "other": true,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133013"
+  },
+  {
+   "date": "2027-03-30",
+   "event": "Mittersill Cannon Mountain",
+   "disc": "GS",
+   "place": "Mittersill Cannon Mountain",
+   "codex": "2053",
+   "level": "Junior race",
+   "other": true,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133014"
+  },
+  {
+   "date": "2027-03-30",
+   "event": "Attitash",
+   "disc": "SL",
+   "place": "Attitash Mountain Resort",
+   "codex": "2054",
+   "level": "FIS Challenge League",
+   "other": false,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133039",
+   "forecast": {
+    "finish": 0.59,
+    "place": [
+     11,
+     27,
+     42
+    ],
+    "points": [
+     68.2,
+     85.3,
+     103.6
+    ],
+    "penalty": 48.0,
+    "beat": 0.005,
+    "gap": 0.01012,
+    "groups": [
+     {
+      "place": "1–5",
+      "chance": 0.014,
+      "points": 58.5
+     },
+     {
+      "place": "6–10",
+      "chance": 0.036,
+      "points": 65.6
+     },
+     {
+      "place": "11–15",
+      "chance": 0.06,
+      "points": 73.4
+     },
+     {
+      "place": "16–20",
+      "chance": 0.077,
+      "points": 77.3
+     },
+     {
+      "place": "21–30",
+      "chance": 0.173,
+      "points": 84.0
+     },
+     {
+      "place": "31–45",
+      "chance": 0.201,
+      "points": 95.0
+     }
+    ]
+   },
+   "field": {
+    "real": false,
+    "size": 112,
+    "seed": 42
+   }
+  },
+  {
+   "date": "2027-03-31",
+   "event": "Attitash",
+   "disc": "SL",
+   "place": "Attitash Mountain Resort",
+   "codex": "2067",
+   "level": "FIS Challenge League",
+   "other": false,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133040",
+   "forecast": {
+    "finish": 0.58,
+    "place": [
+     11,
+     27,
+     40
+    ],
+    "points": [
+     68.9,
+     86.0,
+     102.0
+    ],
+    "penalty": 48.0,
+    "beat": 0.008,
+    "gap": 0.01012,
+    "groups": [
+     {
+      "place": "1–5",
+      "chance": 0.019,
+      "points": 57.2
+     },
+     {
+      "place": "6–10",
+      "chance": 0.036,
+      "points": 67.2
+     },
+     {
+      "place": "11–15",
+      "chance": 0.053,
+      "points": 74.4
+     },
+     {
+      "place": "16–20",
+      "chance": 0.069,
+      "points": 77.1
+     },
+     {
+      "place": "21–30",
+      "chance": 0.176,
+      "points": 84.9
+     },
+     {
+      "place": "31–45",
+      "chance": 0.205,
+      "points": 94.6
+     }
+    ]
+   },
+   "field": {
+    "real": false,
+    "size": 112,
+    "seed": 42
+   }
+  },
+  {
+   "date": "2027-03-31",
+   "event": "Mittersill Cannon Mountain",
+   "disc": "GS",
+   "place": "Mittersill Cannon Mountain",
+   "codex": "2069",
+   "level": "FIS race",
+   "other": false,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133015",
+   "forecast": {
+    "finish": 0.62,
+    "place": [
+     10,
+     28,
+     46
+    ],
+    "points": [
+     58.4,
+     76.8,
+     96.7
+    ],
+    "penalty": 36.2,
+    "beat": 0.042,
+    "gap": 0.01943,
+    "groups": [
+     {
+      "place": "1–5",
+      "chance": 0.021,
+      "points": 47.6
+     },
+     {
+      "place": "6–10",
+      "chance": 0.047,
+      "points": 56.9
+     },
+     {
+      "place": "11–15",
+      "chance": 0.057,
+      "points": 61.9
+     },
+     {
+      "place": "16–20",
+      "chance": 0.067,
+      "points": 67.7
+     },
+     {
+      "place": "21–30",
+      "chance": 0.156,
+      "points": 74.9
+     },
+     {
+      "place": "31–45",
+      "chance": 0.205,
+      "points": 85.7
+     }
+    ]
+   },
+   "field": {
+    "real": false,
+    "size": 97,
+    "seed": 42
+   }
+  },
+  {
+   "date": "2027-04-04",
+   "event": "Waterville Valley",
+   "disc": "GS",
+   "place": "Waterville Valley Resort",
+   "codex": "2117",
+   "level": "FIS race",
+   "other": false,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133536",
+   "forecast": {
+    "finish": 0.63,
+    "place": [
+     11,
+     28,
+     46
+    ],
+    "points": [
+     58.7,
+     77.2,
+     96.6
+    ],
+    "penalty": 36.2,
+    "beat": 0.043,
+    "gap": 0.01945,
+    "groups": [
+     {
+      "place": "1–5",
+      "chance": 0.022,
+      "points": 48.9
+     },
+     {
+      "place": "6–10",
+      "chance": 0.04,
+      "points": 56.5
+     },
+     {
+      "place": "11–15",
+      "chance": 0.057,
+      "points": 62.1
+     },
+     {
+      "place": "16–20",
+      "chance": 0.072,
+      "points": 67.7
+     },
+     {
+      "place": "21–30",
+      "chance": 0.157,
+      "points": 74.5
+     },
+     {
+      "place": "31–45",
+      "chance": 0.213,
+      "points": 85.5
+     }
+    ]
+   },
+   "field": {
+    "real": false,
+    "size": 97,
+    "seed": 42
+   }
+  },
+  {
+   "date": "2027-04-05",
+   "event": "Waterville Valley",
+   "disc": "GS",
+   "place": "Waterville Valley Resort",
+   "codex": "2134",
+   "level": "FIS race",
+   "other": false,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133537",
+   "forecast": {
+    "finish": 0.62,
+    "place": [
+     11,
+     28,
+     45
+    ],
+    "points": [
+     58.4,
+     77.2,
+     97.3
+    ],
+    "penalty": 36.1,
+    "beat": 0.045,
+    "gap": 0.01953,
+    "groups": [
+     {
+      "place": "1–5",
+      "chance": 0.023,
+      "points": 46.2
+     },
+     {
+      "place": "6–10",
+      "chance": 0.038,
+      "points": 57.3
+     },
+     {
+      "place": "11–15",
+      "chance": 0.056,
+      "points": 62.0
+     },
+     {
+      "place": "16–20",
+      "chance": 0.069,
+      "points": 67.6
+     },
+     {
+      "place": "21–30",
+      "chance": 0.164,
+      "points": 74.8
+     },
+     {
+      "place": "31–45",
+      "chance": 0.214,
+      "points": 85.8
+     }
+    ]
+   },
+   "field": {
+    "real": false,
+    "size": 97,
+    "seed": 42
+   }
+  },
+  {
+   "date": "2027-04-06",
+   "event": "Waterville Valley",
+   "disc": "SL",
+   "place": "Waterville Valley Resort",
+   "codex": "2154",
+   "level": "FIS race",
+   "other": false,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133538",
+   "forecast": {
+    "finish": 0.58,
+    "place": [
+     12,
+     27,
+     41
+    ],
+    "points": [
+     60.2,
+     75.6,
+     91.2
+    ],
+    "penalty": 37.9,
+    "beat": 0.027,
+    "gap": 0.02397,
+    "groups": [
+     {
+      "place": "1–5",
+      "chance": 0.012,
+      "points": 47.2
+     },
+     {
+      "place": "6–10",
+      "chance": 0.032,
+      "points": 57.0
+     },
+     {
+      "place": "11–15",
+      "chance": 0.049,
+      "points": 63.4
+     },
+     {
+      "place": "16–20",
+      "chance": 0.077,
+      "points": 66.4
+     },
+     {
+      "place": "21–30",
+      "chance": 0.19,
+      "points": 74.2
+     },
+     {
+      "place": "31–45",
+      "chance": 0.199,
+      "points": 84.7
+     }
+    ]
+   },
+   "field": {
+    "real": false,
+    "size": 112,
+    "seed": 42
+   }
+  },
+  {
+   "date": "2027-04-07",
+   "event": "Waterville Valley",
+   "disc": "SL",
+   "place": "Waterville Valley Resort",
+   "codex": "2169",
+   "level": "FIS race",
+   "other": false,
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133539",
+   "forecast": {
+    "finish": 0.57,
+    "place": [
+     11,
+     27,
+     42
+    ],
+    "points": [
+     59.2,
+     75.0,
+     91.3
+    ],
+    "penalty": 37.8,
+    "beat": 0.029,
+    "gap": 0.02407,
+    "groups": [
+     {
+      "place": "1–5",
+      "chance": 0.011,
+      "points": 49.5
+     },
+     {
+      "place": "6–10",
+      "chance": 0.039,
+      "points": 56.5
+     },
+     {
+      "place": "11–15",
+      "chance": 0.059,
+      "points": 62.3
+     },
+     {
+      "place": "16–20",
+      "chance": 0.071,
+      "points": 67.3
+     },
+     {
+      "place": "21–30",
+      "chance": 0.174,
+      "points": 74.2
+     },
+     {
+      "place": "31–45",
+      "chance": 0.192,
+      "points": 84.5
+     }
+    ]
+   },
+   "field": {
+    "real": false,
+    "size": 112,
+    "seed": 42
+   }
+  }
+ ],
+ "extras_checked": "2026-12-25T22:12:21+00:00",
  "results": [
   {
    "id": "135925",
@@ -118,7 +3521,8 @@
    "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=135925",
    "of": 67,
    "behind": "+4.56",
-   "penalty": 40.67
+   "penalty": 40.67,
+   "par": 16.7
   },
   {
    "id": "135924",
@@ -130,7 +3534,8 @@
    "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=135924",
    "of": 53,
    "behind": null,
-   "penalty": 39.9
+   "penalty": 39.9,
+   "par": 14.4
   },
   {
    "id": "133452",
@@ -142,7 +3547,8 @@
    "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=133452",
    "of": 66,
    "behind": "+2.50",
-   "penalty": 37.82
+   "penalty": 37.82,
+   "par": 24.6
   },
   {
    "id": "133453",
@@ -154,7 +3560,8 @@
    "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=133453",
    "of": 62,
    "behind": null,
-   "penalty": 31.91
+   "penalty": 31.91,
+   "par": 25.7
   },
   {
    "id": "133450",
@@ -166,7 +3573,8 @@
    "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=133450",
    "of": 37,
    "behind": null,
-   "penalty": 48.38
+   "penalty": 48.38,
+   "par": -0.3
   },
   {
    "id": "133449",
@@ -178,7 +3586,8 @@
    "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=133449",
    "of": 52,
    "behind": "+2.06",
-   "penalty": 46.97
+   "penalty": 46.97,
+   "par": 10.8
   },
   {
    "id": "129357",
@@ -190,7 +3599,8 @@
    "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=129357",
    "of": 41,
    "behind": null,
-   "penalty": 32.32
+   "penalty": 32.32,
+   "par": 1.7
   },
   {
    "id": "129356",
@@ -202,7 +3612,8 @@
    "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=129356",
    "of": 49,
    "behind": "+3.01",
-   "penalty": 31.21
+   "penalty": 31.21,
+   "par": 10.5
   },
   {
    "id": "129354",
@@ -214,7 +3625,8 @@
    "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=129354",
    "of": 75,
    "behind": "+4.37",
-   "penalty": 31.79
+   "penalty": 31.79,
+   "par": 15.3
   },
   {
    "id": "130847",
@@ -226,7 +3638,8 @@
    "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=130847",
    "of": 54,
    "behind": "+5.58",
-   "penalty": 31.0
+   "penalty": 31.0,
+   "par": 8.0
   },
   {
    "id": "130844",
@@ -238,7 +3651,8 @@
    "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=130844",
    "of": 45,
    "behind": null,
-   "penalty": 32.13
+   "penalty": 32.13,
+   "par": 10.0
   },
   {
    "id": "128455",
@@ -250,7 +3664,8 @@
    "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=128455",
    "of": 76,
    "behind": "+0.95",
-   "penalty": 48.8
+   "penalty": 48.8,
+   "par": 10.5
   },
   {
    "id": "128453",
@@ -262,7 +3677,8 @@
    "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=128453",
    "of": 79,
    "behind": "+0.72",
-   "penalty": 48.01
+   "penalty": 48.01,
+   "par": 2.1
   },
   {
    "id": "128451",
@@ -274,7 +3690,8 @@
    "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=128451",
    "of": 80,
    "behind": "+3.22",
-   "penalty": 42.31
+   "penalty": 42.31,
+   "par": -4.4
   },
   {
    "id": "129625",
@@ -286,7 +3703,8 @@
    "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=129625",
    "of": 40,
    "behind": "+6.04",
-   "penalty": 31.71
+   "penalty": 31.71,
+   "par": 4.4
   },
   {
    "id": "129624",
@@ -298,7 +3716,8 @@
    "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=129624",
    "of": 37,
    "behind": "+7.17",
-   "penalty": 32.51
+   "penalty": 32.51,
+   "par": 5.8
   },
   {
    "id": "129622",
@@ -310,7 +3729,8 @@
    "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=129622",
    "of": 46,
    "behind": "+6.01",
-   "penalty": 28.94
+   "penalty": 28.94,
+   "par": 15.5
   },
   {
    "id": "129623",
@@ -322,7 +3742,8 @@
    "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=129623",
    "of": 56,
    "behind": null,
-   "penalty": 30.26
+   "penalty": 30.26,
+   "par": 13.1
   },
   {
    "id": "128754",
@@ -334,7 +3755,8 @@
    "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=128754",
    "of": 79,
    "behind": "+3.38",
-   "penalty": 47.83
+   "penalty": 47.83,
+   "par": 11.9
   },
   {
    "id": "128756",
@@ -346,7 +3768,8 @@
    "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=128756",
    "of": 70,
    "behind": null,
-   "penalty": 47.18
+   "penalty": 47.18,
+   "par": 5.4
   },
   {
    "id": "128294",
@@ -358,7 +3781,8 @@
    "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=128294",
    "of": 54,
    "behind": null,
-   "penalty": 26.51
+   "penalty": 26.51,
+   "par": 16.3
   },
   {
    "id": "128296",
@@ -370,7 +3794,8 @@
    "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=128296",
    "of": 51,
    "behind": null,
-   "penalty": 31.48
+   "penalty": 31.48,
+   "par": 10.5
   },
   {
    "id": "129859",
@@ -382,7 +3807,8 @@
    "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=129859",
    "of": 48,
    "behind": "+6.24",
-   "penalty": 28.13
+   "penalty": 28.13,
+   "par": 10.5
   },
   {
    "id": "129858",
@@ -394,7 +3820,8 @@
    "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=129858",
    "of": 50,
    "behind": "+3.56",
-   "penalty": 29.58
+   "penalty": 29.58,
+   "par": 14.0
   },
   {
    "id": "130278",
@@ -406,7 +3833,233 @@
    "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=130278",
    "of": 41,
    "behind": "+2.68",
-   "penalty": 36.33
+   "penalty": 36.33,
+   "par": 11.4
+  },
+  {
+   "id": "128620",
+   "date": "2026-02-06",
+   "place": "Stowe Mountain Resort / Spruce Peak",
+   "disc": "SL",
+   "pos": "38",
+   "points": 85.21,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=128620"
+  },
+  {
+   "id": "128618",
+   "date": "2026-02-05",
+   "place": "Stowe Mountain Resort / Spruce Peak",
+   "disc": "GS",
+   "pos": "DNQ2",
+   "points": null,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=128618"
+  },
+  {
+   "id": "129352",
+   "date": "2026-01-31",
+   "place": "Dartmouth Skiway",
+   "disc": "SL",
+   "pos": "38",
+   "points": 91.86,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=129352"
+  },
+  {
+   "id": "129350",
+   "date": "2026-01-30",
+   "place": "Dartmouth Skiway",
+   "disc": "GS",
+   "pos": "22",
+   "points": 48.38,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=129350"
+  },
+  {
+   "id": "129610",
+   "date": "2026-01-23",
+   "place": "Whiteface Mountain",
+   "disc": "SL",
+   "pos": "39",
+   "points": 57.68,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=129610"
+  },
+  {
+   "id": "129608",
+   "date": "2026-01-22",
+   "place": "Whiteface Mountain",
+   "disc": "GS",
+   "pos": "DNF2",
+   "points": null,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=129608"
+  },
+  {
+   "id": "128592",
+   "date": "2026-01-17",
+   "place": "Sugarloaf",
+   "disc": "GS",
+   "pos": "DNQ1",
+   "points": null,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=128592"
+  },
+  {
+   "id": "128594",
+   "date": "2026-01-16",
+   "place": "Sugarloaf",
+   "disc": "SL",
+   "pos": "DNF2",
+   "points": null,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=128594"
+  },
+  {
+   "id": "129628",
+   "date": "2026-01-13",
+   "place": "Sunday River Resort",
+   "disc": "GS",
+   "pos": "11",
+   "points": 49.58,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=129628"
+  },
+  {
+   "id": "129631",
+   "date": "2026-01-12",
+   "place": "Sunday River Resort",
+   "disc": "SL",
+   "pos": "DNF1",
+   "points": null,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=129631"
+  },
+  {
+   "id": "131104",
+   "date": "2026-01-05",
+   "place": "Waterville Valley Resort",
+   "disc": "GS",
+   "pos": "20",
+   "points": 51.22,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=131104"
+  },
+  {
+   "id": "129251",
+   "date": "2026-01-04",
+   "place": "Waterville Valley Resort",
+   "disc": "GS",
+   "pos": "32",
+   "points": 52.22,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=129251"
+  },
+  {
+   "id": "128586",
+   "date": "2026-01-03",
+   "place": "Burke Mountain",
+   "disc": "SL",
+   "pos": "DNF2",
+   "points": null,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=128586"
+  },
+  {
+   "id": "131209",
+   "date": "2026-01-02",
+   "place": "Proctor Ski Area",
+   "disc": "SL",
+   "pos": "17",
+   "points": 55.06,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=131209"
+  },
+  {
+   "id": "128583",
+   "date": "2025-12-22",
+   "place": "Sugarloaf",
+   "disc": "GS",
+   "pos": "16",
+   "points": 49.46,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=128583"
+  },
+  {
+   "id": "128582",
+   "date": "2025-12-21",
+   "place": "Sugarloaf",
+   "disc": "GS",
+   "pos": "30",
+   "points": 66.83,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=128582"
+  },
+  {
+   "id": "129247",
+   "date": "2025-12-07",
+   "place": "Waterville Valley Resort",
+   "disc": "SL",
+   "pos": "DNF2",
+   "points": null,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=129247"
+  },
+  {
+   "id": "129246",
+   "date": "2025-12-06",
+   "place": "Waterville Valley Resort",
+   "disc": "SL",
+   "pos": "DNF2",
+   "points": null,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=129246"
+  },
+  {
+   "id": "125546",
+   "date": "2025-04-06",
+   "place": "Stratton Mountain Resort",
+   "disc": "SL",
+   "pos": "27",
+   "points": 63.42,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=125546"
+  },
+  {
+   "id": "125544",
+   "date": "2025-04-05",
+   "place": "Stratton Mountain Resort",
+   "disc": "SL",
+   "pos": "18",
+   "points": 59.89,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=125544"
+  },
+  {
+   "id": "125607",
+   "date": "2025-03-30",
+   "place": "Waterville Valley",
+   "disc": "SL",
+   "pos": "25",
+   "points": 71.9,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=125607"
+  },
+  {
+   "id": "125605",
+   "date": "2025-03-29",
+   "place": "Waterville Valley",
+   "disc": "SL",
+   "pos": "37",
+   "points": 68.85,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=125605"
+  },
+  {
+   "id": "125604",
+   "date": "2025-03-28",
+   "place": "Waterville Valley",
+   "disc": "GS",
+   "pos": "DNS2",
+   "points": null,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=125604"
+  },
+  {
+   "id": "125603",
+   "date": "2025-03-27",
+   "place": "Waterville Valley",
+   "disc": "GS",
+   "pos": "DNF2",
+   "points": null,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=125603"
+  },
+  {
+   "id": "124886",
+   "date": "2025-03-20",
+   "place": "Sugarloaf",
+   "disc": "SL",
+   "pos": "DNF1",
+   "points": null,
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&competitorid=263517&raceid=124886"
   }
  ]
 }

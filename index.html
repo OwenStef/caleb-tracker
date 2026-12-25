@@ -26,11 +26,19 @@ a{color:var(--red)}
 .pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.8rem}
 .pts div{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:1rem}
 .pts b{display:block;font-size:2rem;line-height:1.2;font-variant-numeric:tabular-nums}
+.bar{height:10px;border-radius:5px;background:var(--rule);position:relative;margin:.5rem 0 .2rem}
+.bar i{position:absolute;top:0;bottom:0;border-radius:5px;background:var(--red);opacity:.4}
+.bar u{position:absolute;top:-3px;bottom:-3px;width:4px;margin-left:-2px;border-radius:2px;background:var(--ink)}
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:1rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.9rem;margin:.6rem 0}
+.stats b{display:block;font-size:1.35rem;line-height:1.25;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+h3{font-size:1rem;margin:1.2rem 0 .3rem}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th,td{text-align:left;padding:.6rem .7rem .6rem 0;border-bottom:1px solid var(--rule);vertical-align:top}
 th{font-size:.8rem;color:var(--muted);font-weight:600}
-td:first-child{white-space:nowrap}
+td:first-child,.num{white-space:nowrap}
 tr.past{color:var(--muted)}
 form{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.8rem}
 label{font-size:.875rem;color:var(--muted)}
@@ -44,13 +52,26 @@ footer{padding-block:2.5rem}
 <header>
 <h1>Caleb Stefanakos</h1>
 <p class="sub">Bates College alpine skiing. Slalom and giant slalom.</p>
-<section class="next" aria-live="polite"><span class="small" id="when">Next race</span><strong id="nx">Loading…</strong><span id="nxp"></span>
+<section class="next" aria-live="polite"><span class="small" id="when">Next race</span><strong id="nx">Loading…</strong><span id="nxp"></span><p id="soon" hidden></p>
 <div class="btns"><a class="btn main" href="https://bullitttiming.com/live">Carnival live timing</a><a class="btn" id="sub" href="#calendar">Add races to my calendar</a></div></section>
+<section class="next" id="live" hidden><span class="small">Live from FIS timing, not yet official</span><div id="livebody"></div></section>
 </header>
 <main>
+<h2>Race forecast</h2>
+<div class="panel"><label>Race<select id="pick"></select></label><p id="fintro"></p>
+<div class="stats" id="fstats"></div>
+<div id="frange"></div>
+<h3>Points by finishing place</h3>
+<div class="scroll"><table><thead><tr><th>Place</th><th>Chance</th><th>Likely points</th><th>Against the list</th></tr></thead><tbody id="fgroups"></tbody></table></div>
+<p id="fgap"></p><div id="ffav"></div>
+<p class="small" id="fsrc"></p></div>
+
 <h2>FIS points</h2>
 <div class="pts" id="pts"></div>
 <p class="small" id="ptsnote"></p>
+
+<h2>What it takes to improve</h2>
+<div class="pts" id="take"></div>
 
 <h2>Estimate points during a race</h2>
 <p class="small">Enter times from live timing to see the race points before FIS posts them.</p>
@@ -64,12 +85,20 @@ footer{padding-block:2.5rem}
 <p class="small">The penalty reflects how strong the field is and is only known after the race. It starts at the average from the last five races Caleb entered in that event.</p>
 
 <h2>Schedule</h2>
-<div class="scroll"><table><thead><tr><th>Date</th><th>Race</th><th>Where</th></tr></thead><tbody id="sched"></tbody></table></div>
-<p class="small">These are Bates team races. Caleb's start is confirmed only when the start list is out. Start times are added when they are posted.</p>
+<div class="scroll"><table><thead><tr><th>Date</th><th>Race</th><th>Where</th><th>Forecast place</th><th>Forecast points</th></tr></thead><tbody id="sched"></tbody></table></div>
+<p class="small">These are Bates team races. Caleb's start is confirmed only when the start list is out. Start times are added when they are posted. Forecasts show the middle outcome if Caleb finishes both runs.</p>
+
+<div id="exwrap" hidden><h2>Possible extra races</h2>
+<p class="small">Every other men's slalom and giant slalom in New England and New York on the FIS calendar for the next 45 days. Caleb could enter the FIS, college and Challenge League ones, so they join the calendar feed, marked unconfirmed, three weeks ahead. The others are listed here only: Caleb hasn't raced a NorAm or Entry League race in the past year, and junior races are for skiers born in 2006 or later.</p>
+<div class="scroll"><table><thead><tr><th>Date</th><th>Race</th><th>Level</th><th>Entry</th></tr></thead><tbody id="extras"></tbody></table></div></div>
 
 <h2>Results</h2>
 <div class="scroll"><table><thead><tr><th>Date</th><th>Race</th><th>Place</th><th>Behind</th><th>FIS points</th></tr></thead><tbody id="res"></tbody></table></div>
 <p class="small">Points include the 8 that FIS adds to college and FIS-level races, because that is the number that counts toward the list.</p>
+
+<h2>How the forecasts work</h2>
+<p>Each race is simulated 3,000 times. Every starter's day is drawn around their official FIS points, with a chance of not finishing, and the FIS formula turns the result into points. Until the start list is out, a field from last season stands in for the real one.</p>
+<p class="small">The model was fitted to the six races Caleb entered in December 2026. In those same races, about 8 in 10 finishers landed inside their forecast range, so expect it to be a little less accurate on new ones. It doesn't know about injuries, snow, course or training form.</p>
 
 <h2>Watch</h2>
 <p>No livestream has been announced for the 2027 carnivals. These are the places one would appear:</p>
@@ -101,8 +130,34 @@ fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
  else $('nx').textContent='No more races scheduled';
  for(const k of ['SL','GS']){const p=d.points[k];if(!p)continue;const c=el('div');c.append(el('span',N[k]),el('b',p.official.toFixed(2)),el('span',p.rank?'World rank '+p.rank:'','small'));
   c.append(el('p',p.projected<p.official?'Estimated next list: '+p.projected.toFixed(2):'No change expected yet','small'),el('p',p.why,'small'));$('pts').append(c)}
+ const fc=d.schedule.concat(d.extras||[]).filter(r=>r.forecast&&r.date>=today).sort((a,b)=>a.date<b.date?-1:1);
+ const pc=x=>x<.01?'under 1%':Math.round(x*100)+'%';
+ const show=nd=>{for(const i of ['fstats','frange','fgroups','ffav'])$(i).replaceChildren();const f=nd.forecast,o=d.points[nd.disc].official,st=(k,v,s)=>{const e=el('div');e.append(el('span',k,'small'),el('b',v),el('span',s||'','small'));return e};
+  $('fintro').textContent=(nd.level&&!nd.entered?'Only if Caleb enters: ':'')+fmt(nd.date,{weekday:'long',month:'long',day:'numeric'})+'. By FIS points, Caleb ranks '+nd.field.seed+' of '+nd.field.size+(nd.field.real?' on the start list.':' in the stand-in field.');
+  $('fstats').append(st('Likely place',f.place[1],'if Caleb finishes'),st('Likely points',f.points[1].toFixed(1),'list figure is '+o.toFixed(2)),st('Finishes both runs',pc(f.finish)),st('Scores better than '+o.toFixed(2),pc(f.beat),'in this race'));
+  const m=Math.max(nd.field.size*.65,f.place[2]+3),bar=el('div',null,'bar'),i=el('i'),u=el('u');i.style.left=f.place[0]/m*100+'%';i.style.width=(f.place[2]-f.place[0])/m*100+'%';u.style.left=f.place[1]/m*100+'%';bar.append(i,u);bar.setAttribute('aria-hidden','true');
+  $('frange').append(bar,el('p','8 times in 10, a finish lands between '+f.place[0]+' and '+f.place[2]+', worth '+f.points[0].toFixed(0)+' to '+f.points[2].toFixed(0)+' points.','small'));
+  for(const g of f.groups){const t=el('tr'),x=o-g.points;t.append(el('td',g.place),el('td',pc(g.chance)),el('td',g.points.toFixed(1)),el('td',Math.abs(x).toFixed(1)+(x>0?' better':' worse')));$('fgroups').append(t)}
+  const w=nd.disc==='SL'?95:120;
+  $('fgap').textContent=f.gap>0?"To beat the current list figure, Caleb needs to finish within about "+(f.gap*w).toFixed(1)+' seconds of the winner, if the winning time is around '+Math.floor(w/60)+':'+String(w%60).padStart(2,'0')+'.':'The expected penalty is too high for this race to beat the current figure.';
+  if(nd.favorites){$('ffav').append(el('h3','Top starters by FIS points'),el('p',nd.favorites.map(x=>x.name+' ('+x.points.toFixed(2)+')').join(', ')))}
+  $('fsrc').textContent=nd.field.real?'Based on the official start list.':'Start list not out yet. This uses the field from a similar recent race, and switches to the real start list if FIS live timing publishes it.'}
+;
+ fc.forEach((r,i)=>{const o=el('option',fmt(r.date,{month:'short',day:'numeric'})+': '+r.event+', '+N[r.disc].toLowerCase()+(r.level&&!r.entered?' (unconfirmed)':''));o.value=i;$('pick').append(o)});
+ if(fc.length){const i=Math.max(0,fc.findIndex(r=>!r.level||r.entered));$('pick').value=i;$('pick').onchange=()=>show(fc[$('pick').value]);show(fc[i])}
+ else $('fintro').textContent='No upcoming race to forecast.';
+ const early=(d.extras||[]).filter(r=>!r.other&&r.date>=today&&(!n||r.date<n.date)&&r.entered!==false);
+ if(early.length){$('soon').hidden=false;$('soon').textContent='Possible before then: '+early.map(r=>r.event+' '+N[r.disc].toLowerCase()+', '+fmt(r.date,{month:'short',day:'numeric'})+(r.entered?' (on the start list)':'')).join('; ')+'.'+(early.some(r=>!r.entered)?" Caleb's entry isn't confirmed unless noted.":'')}
+ for(const e of d.live||[]){$('live').hidden=false;const b=$('livebody');b.append(el('strong',e.event+', '+N[e.disc].toLowerCase()));
+  b.append(el('p',e.points!=null?'Place '+e.place+' of '+e.of+'. About '+e.points.toFixed(2)+' FIS points, with a race penalty of '+e.penalty.toFixed(2)+'.':e.out?'Caleb is out of this race.':'After run 1: place '+e.run1.place+' of '+e.run1.of+'.'));const a=el('a','Open live timing');a.href=e.url;b.append(a)}
+ for(const k of ['SL','GS']){const p=d.points[k],c=el('div');c.append(el('span',N[k]));const ul=el('ul');
+  for(const q of p.needed)ul.append(el('li',q.races===1?'Next result at '+q.average.toFixed(1)+' or better':'Next '+q.races+' results averaging '+q.average.toFixed(1)+' or better'));
+  c.append(el('p','To beat '+p.official.toFixed(2)+', any one of these:','small'),ul);
+  if(p.outlook&&p.outlook.races)c.append(el('p','Chance the figure improves over the next '+p.outlook.races+' carnival races: '+pc(p.outlook.chance)+'.'));
+  if(p.form)c.append(el('p','Caleb scored in '+p.form.scored+' of '+p.form.starts+' starts over the past year.','small'));$('take').append(c)}
+ for(const r of d.extras||[]){if(r.date<today||(day(r.date)-day(today))/864e5>45)continue;$('exwrap').hidden=false;const t=el('tr'),m=el('td'),a=el('a',r.event+', '+N[r.disc].toLowerCase());a.href=r.fis;m.append(a);t.append(el('td',fmt(r.date)),m,el('td',r.level),el('td',r.entered===true?'On the start list':r.entered===false?'Not entered':r.level==='Junior race'?'Too old this season':r.other?'Unlikely':'Not known yet'));$('extras').append(t)}
  $('ptsnote').textContent='Lower is better. Official figures are from the '+d.list.name+'. Estimates are unofficial.';
- for(const r of d.schedule){const t=el('tr',null,r.date<today?'past':'');t.append(el('td',fmt(r.date)+(r.time?', '+r.time:'')));const m=el('td');m.append(r.event+', '+N[r.disc].toLowerCase());if(r.note)m.append(el('p',r.note,'small'));t.append(m,el('td',r.place));$('sched').append(t)}
+ for(const r of d.schedule){const t=el('tr',null,r.date<today?'past':'');t.append(el('td',fmt(r.date)+(r.time?', '+r.time:'')));const m=el('td');m.append(r.event+', '+N[r.disc].toLowerCase());if(r.note)m.append(el('p',r.note,'small'));const f=r.forecast;t.append(m,el('td',r.place),el('td',f?f.place[1]+' ('+f.place[0]+'–'+f.place[2]+')':'–','num'),el('td',f?f.points[1].toFixed(0)+' ('+f.points[0].toFixed(0)+'–'+f.points[2].toFixed(0)+')':'–','num'));$('sched').append(t)}
  for(const r of d.results){const t=el('tr');t.append(el('td',fmt(r.date,{month:'short',day:'numeric',year:'numeric'})));const m=el('td');if(r.url){const a=el('a',r.place+', '+N[r.disc].toLowerCase());a.href=r.url;m.append(a)}else m.append(r.place+', '+N[r.disc].toLowerCase());t.append(m,el('td',/^\d+$/.test(r.pos)?r.pos+(r.of?' of '+r.of:''):r.pos.replace(/^DNF(\d)?$/,(m,n)=>'Did not finish'+(n?' run '+n:'')).replace(/^DSQ(\d)?$/,(m,n)=>'Disqualified'+(n?' run '+n:'')).replace(/^DNS(\d)?$/,(m,n)=>'Did not start'+(n?' run '+n:''))),el('td',r.behind||'–'),el('td',r.points!=null?r.points.toFixed(2)+(r.estimated?' (est.)':''):'–'));$('res').append(t)}
  $('upd').textContent='Last updated '+new Date(d.updated).toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short'})+'.';
  const f=$('calc'),go=()=>{const k=f.d.value,w=secs(f.w.value),c=secs(f.c.value),p=parseFloat(f.p.value);
