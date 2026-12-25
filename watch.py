@@ -45,13 +45,14 @@ def announced(page, base):
 
 
 def links(race, host, found, on_fis):
-    """host: the school running a carnival, else None. on_fis: whether FIS live timing has this race already."""
+    """host: the school running a carnival, if known. on_fis: whether FIS live timing has this race already."""
+    carnival = "level" not in race
     out = [{"name": x["name"], "url": x["url"], "kind": x["kind"], "confirmed": True}
-           for x in found if host and x["date"] == race["date"]]
-    if race.get("codex") and (on_fis or not host):
+           for x in found if carnival and x["date"] == race["date"]]
+    if race.get("codex") and (on_fis or not carnival):
         out.append({"name": "FIS live timing", "url": "https://live.fis-ski.com/al/" + race["codex"], "kind": "timing",
                     "confirmed": on_fis})
-    if host:
+    if carnival:
         maybe = [("video", v) for v in VIDEO.get(host, [])] + [("timing", BULLITT)]
     elif race["level"] == "NAC":
         maybe = [("video", US_NORAM)] if race["nation"] == "USA" else []

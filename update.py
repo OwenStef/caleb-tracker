@@ -600,7 +600,7 @@ def main():
                     if e:
                         live.append(e)
             if r["date"] >= str(today) and not r.get("other"):
-                r["watch"] = watch.links(r["_race"], host(r) if carnival else None, streams, r.get("codex") in feeds)
+                r["watch"] = watch.links(r["_race"], host(r), streams, r.get("codex") in feeds)
             mine.append(r)
         pts = {k: dict(v) for k, v in lists["racers"].get(code, {}).items()}
         counted = res + [{"date": e["date"], "disc": e["disc"], "points": e["points"], "penalty": e["penalty"]}
