@@ -1,0 +1,1141 @@
+{
+ "updated": "2026-12-25T22:44:48+00:00",
+ "list": "26th FIS points list 2026/27",
+ "racers": [
+  {
+   "slug": "stanley-andrie",
+   "name": "Stanley Andrie",
+   "sex": "M",
+   "team": "Bates College",
+   "fis_id": "252290",
+   "points": {
+    "SL": {
+     "official": 59.2,
+     "rank": 1018,
+     "projected": 59.2
+    },
+    "GS": {
+     "official": 67.01,
+     "rank": 1351,
+     "projected": 67.01
+    }
+   },
+   "last": {
+    "date": "2026-12-22",
+    "place": "Sunday River Resort",
+    "disc": "SL",
+    "pos": "38",
+    "of": 67,
+    "points": 77.66
+   },
+   "season": {
+    "starts": 6,
+    "finished": 4
+   },
+   "live": false
+  },
+  {
+   "slug": "maggie-blanding",
+   "name": "Maggie Blanding",
+   "sex": "W",
+   "team": "Bates College",
+   "fis_id": "254168",
+   "points": {
+    "SL": {
+     "official": 58.86,
+     "rank": 640,
+     "projected": 58.86
+    },
+    "GS": {
+     "official": 100.91,
+     "rank": 1512,
+     "projected": 100.91
+    }
+   },
+   "last": {
+    "date": "2026-12-22",
+    "place": "Sugarloaf",
+    "disc": "GS",
+    "pos": "DNF2",
+    "of": 68,
+    "points": null
+   },
+   "season": {
+    "starts": 6,
+    "finished": 3
+   },
+   "live": false
+  },
+  {
+   "slug": "zac-bower",
+   "name": "Zac Bower",
+   "sex": "M",
+   "team": "Bates College",
+   "fis_id": "240455",
+   "points": {
+    "SL": {
+     "official": 50.67,
+     "rank": 754,
+     "projected": 50.67
+    },
+    "GS": {
+     "official": 52.11,
+     "rank": 833,
+     "projected": 52.11
+    }
+   },
+   "last": {
+    "date": "2026-12-22",
+    "place": "Sunday River Resort",
+    "disc": "SL",
+    "pos": "35",
+    "of": 67,
+    "points": 73.01
+   },
+   "season": {
+    "starts": 9,
+    "finished": 6
+   },
+   "live": false
+  },
+  {
+   "slug": "meadow-brunelli",
+   "name": "Meadow Brunelli",
+   "sex": "W",
+   "team": "Bates College",
+   "fis_id": "277173",
+   "points": {
+    "SL": {
+     "official": 62.57,
+     "rank": 709,
+     "projected": 62.57
+    },
+    "GS": {
+     "official": 110.3,
+     "rank": 1649,
+     "projected": 110.3
+    }
+   },
+   "last": {
+    "date": "2026-12-22",
+    "place": "Sugarloaf",
+    "disc": "GS",
+    "pos": "28",
+    "of": 68,
+    "points": 92.12
+   },
+   "season": {
+    "starts": 6,
+    "finished": 6
+   },
+   "live": false
+  },
+  {
+   "slug": "mia-bruno",
+   "name": "Mia Bruno",
+   "sex": "W",
+   "team": "Bates College",
+   "fis_id": "279172",
+   "points": {
+    "SL": {
+     "official": 67.91,
+     "rank": 814,
+     "projected": 67.91
+    },
+    "GS": {
+     "official": 89.12,
+     "rank": 1281,
+     "projected": 89.12
+    }
+   },
+   "last": {
+    "date": "2026-12-22",
+    "place": "Sugarloaf",
+    "disc": "GS",
+    "pos": "30",
+    "of": 68,
+    "points": 102.5
+   },
+   "season": {
+    "starts": 6,
+    "finished": 6
+   },
+   "live": false
+  },
+  {
+   "slug": "riley-christopher",
+   "name": "Riley Christopher",
+   "sex": "W",
+   "team": "Bates College",
+   "fis_id": "285990",
+   "points": {
+    "SL": {
+     "official": 70.43,
+     "rank": 880,
+     "projected": 70.43
+    },
+    "GS": {
+     "official": 72.67,
+     "rank": 960,
+     "projected": 72.67
+    }
+   },
+   "last": {
+    "date": "2026-12-22",
+    "place": "Sugarloaf",
+    "disc": "GS",
+    "pos": "24",
+    "of": 68,
+    "points": 83.04
+   },
+   "season": {
+    "starts": 6,
+    "finished": 6
+   },
+   "live": false
+  },
+  {
+   "slug": "regan-clute",
+   "name": "Regan Clute",
+   "sex": "W",
+   "team": "Bates College",
+   "fis_id": "270876",
+   "points": {
+    "SL": {
+     "official": 48.09,
+     "rank": 441,
+     "projected": 48.09
+    },
+    "GS": {
+     "official": 50.35,
+     "rank": 481,
+     "projected": 50.35
+    }
+   },
+   "last": {
+    "date": "2026-12-22",
+    "place": "Sugarloaf",
+    "disc": "GS",
+    "pos": "25",
+    "of": 68,
+    "points": 83.34
+   },
+   "season": {
+    "starts": 6,
+    "finished": 5
+   },
+   "live": false
+  },
+  {
+   "slug": "evan-gramas",
+   "name": "Evan Gramas",
+   "sex": "M",
+   "team": "Bates College",
+   "fis_id": "260579",
+   "points": {
+    "SL": {
+     "official": 42.12,
+     "rank": 508,
+     "projected": 42.12
+    },
+    "GS": {
+     "official": 50.14,
+     "rank": 763,
+     "projected": 50.14
+    }
+   },
+   "last": {
+    "date": "2026-12-22",
+    "place": "Sunday River Resort",
+    "disc": "SL",
+    "pos": "3",
+    "of": 67,
+    "points": 41.0
+   },
+   "season": {
+    "starts": 9,
+    "finished": 6
+   },
+   "live": false
+  },
+  {
+   "slug": "brett-haber",
+   "name": "Brett Haber",
+   "sex": "M",
+   "team": "Bates College",
+   "fis_id": "238858",
+   "points": {},
+   "last": {
+    "date": "2026-04-04",
+    "place": "Waterville Valley Resort",
+    "disc": "GS",
+    "pos": "DNF2",
+    "of": 75,
+    "points": null
+   },
+   "season": {
+    "starts": 0,
+    "finished": 0
+   },
+   "live": false
+  },
+  {
+   "slug": "juliette-hoder",
+   "name": "Juliette Hoder",
+   "sex": "W",
+   "team": "Bates College",
+   "fis_id": "254391",
+   "points": {
+    "SL": {
+     "official": 47.14,
+     "rank": 425,
+     "projected": 47.14
+    },
+    "GS": {
+     "official": 47.08,
+     "rank": 410,
+     "projected": 47.08
+    }
+   },
+   "last": {
+    "date": "2026-12-06",
+    "place": "Sunday River",
+    "disc": "SL",
+    "pos": "11",
+    "of": 39,
+    "points": 66.75
+   },
+   "season": {
+    "starts": 2,
+    "finished": 2
+   },
+   "live": false
+  },
+  {
+   "slug": "william-hostetter",
+   "name": "William Hostetter",
+   "sex": "M",
+   "team": "Bates College",
+   "fis_id": "270672",
+   "points": {
+    "SL": {
+     "official": 58.41,
+     "rank": 989,
+     "projected": 56.65
+    },
+    "GS": {
+     "official": 59.11,
+     "rank": 1076,
+     "projected": 59.11
+    }
+   },
+   "last": {
+    "date": "2026-12-22",
+    "place": "Sunday River Resort",
+    "disc": "SL",
+    "pos": "18",
+    "of": 67,
+    "points": 57.17
+   },
+   "season": {
+    "starts": 9,
+    "finished": 7
+   },
+   "live": false
+  },
+  {
+   "slug": "helena-jankovic",
+   "name": "Helena Jankovic",
+   "sex": "W",
+   "team": "Bates College",
+   "fis_id": "269168",
+   "points": {
+    "SL": {
+     "official": 45.28,
+     "rank": 399,
+     "projected": 45.28
+    },
+    "GS": {
+     "official": 69.99,
+     "rank": 894,
+     "projected": 69.99
+    }
+   },
+   "last": {
+    "date": "2026-12-22",
+    "place": "Sugarloaf",
+    "disc": "GS",
+    "pos": "26",
+    "of": 68,
+    "points": 86.23
+   },
+   "season": {
+    "starts": 4,
+    "finished": 4
+   },
+   "live": false
+  },
+  {
+   "slug": "caroline-johnson",
+   "name": "Caroline Johnson",
+   "sex": "W",
+   "team": "Bates College",
+   "fis_id": "269705",
+   "points": {
+    "SL": {
+     "official": 95.17,
+     "rank": 1396,
+     "projected": 95.17
+    },
+    "GS": {
+     "official": 87.18,
+     "rank": 1249,
+     "projected": 87.18
+    }
+   },
+   "last": {
+    "date": "2026-04-07",
+    "place": "Stratton Mountain",
+    "disc": "SL",
+    "pos": "38",
+    "of": 59,
+    "points": 127.1
+   },
+   "season": {
+    "starts": 0,
+    "finished": 0
+   },
+   "live": false
+  },
+  {
+   "slug": "sydney-kuder",
+   "name": "Sydney Kuder",
+   "sex": "W",
+   "team": "Bates College",
+   "fis_id": "277135",
+   "points": {
+    "SL": {
+     "official": 74.25,
+     "rank": 965,
+     "projected": 74.25
+    },
+    "GS": {
+     "official": 55.94,
+     "rank": 611,
+     "projected": 55.94
+    }
+   },
+   "last": {
+    "date": "2026-12-22",
+    "place": "Sugarloaf",
+    "disc": "GS",
+    "pos": "29",
+    "of": 68,
+    "points": 101.4
+   },
+   "season": {
+    "starts": 6,
+    "finished": 4
+   },
+   "live": false
+  },
+  {
+   "slug": "kyle-robin",
+   "name": "Kyle Robin",
+   "sex": "M",
+   "team": "Bates College",
+   "fis_id": "262364",
+   "points": {
+    "SL": {
+     "official": 64.26,
+     "rank": 1187,
+     "projected": 64.26
+    },
+    "GS": {
+     "official": 94.8,
+     "rank": 2176,
+     "projected": 94.8
+    }
+   },
+   "last": {
+    "date": "2026-01-16",
+    "place": "Sugarloaf",
+    "disc": "SL",
+    "pos": "DNF2",
+    "of": 42,
+    "points": null
+   },
+   "season": {
+    "starts": 0,
+    "finished": 0
+   },
+   "live": false
+  },
+  {
+   "slug": "alex-roguet",
+   "name": "Alex Roguet",
+   "sex": "M",
+   "team": "Bates College",
+   "fis_id": "270368",
+   "points": {
+    "SL": {
+     "official": 77.11,
+     "rank": 1590,
+     "projected": 77.11
+    },
+    "GS": {
+     "official": 64.33,
+     "rank": 1266,
+     "projected": 64.33
+    }
+   },
+   "last": {
+    "date": "2026-12-22",
+    "place": "Sunday River Resort",
+    "disc": "SL",
+    "pos": "DNF2",
+    "of": 67,
+    "points": null
+   },
+   "season": {
+    "starts": 6,
+    "finished": 2
+   },
+   "live": false
+  },
+  {
+   "slug": "caleb-stefanakos",
+   "name": "Caleb Stefanakos",
+   "sex": "M",
+   "team": "Bates College",
+   "fis_id": "263517",
+   "points": {
+    "SL": {
+     "official": 55.39,
+     "rank": 890,
+     "projected": 55.39
+    },
+    "GS": {
+     "official": 55.8,
+     "rank": 950,
+     "projected": 55.8
+    }
+   },
+   "last": {
+    "date": "2026-12-22",
+    "place": "Sunday River Resort",
+    "disc": "SL",
+    "pos": "40",
+    "of": 67,
+    "points": 78.48
+   },
+   "season": {
+    "starts": 6,
+    "finished": 3
+   },
+   "live": false
+  },
+  {
+   "slug": "griffin-walters",
+   "name": "Griffin Walters",
+   "sex": "M",
+   "team": "Bates College",
+   "fis_id": "270851",
+   "points": {
+    "SL": {
+     "official": 67.17,
+     "rank": 1273,
+     "projected": 67.17
+    },
+    "GS": {
+     "official": 55.18,
+     "rank": 937,
+     "projected": 55.18
+    }
+   },
+   "last": {
+    "date": "2026-12-22",
+    "place": "Sunday River Resort",
+    "disc": "SL",
+    "pos": "51",
+    "of": 67,
+    "points": 91.01
+   },
+   "season": {
+    "starts": 6,
+    "finished": 3
+   },
+   "live": false
+  },
+  {
+   "slug": "henry-andrie",
+   "name": "Henry Andrie",
+   "sex": "M",
+   "team": "Boston College",
+   "fis_id": "269329",
+   "points": {
+    "SL": {
+     "official": 42.74,
+     "rank": 526,
+     "projected": 42.74
+    },
+    "GS": {
+     "official": 42.24,
+     "rank": 482,
+     "projected": 42.24
+    }
+   },
+   "last": {
+    "date": "2026-12-22",
+    "place": "Sunday River Resort",
+    "disc": "SL",
+    "pos": "DSQ2",
+    "of": 67,
+    "points": null
+   },
+   "season": {
+    "starts": 6,
+    "finished": 3
+   },
+   "live": false
+  },
+  {
+   "slug": "jayden-buckrell",
+   "name": "Jayden Buckrell",
+   "sex": "M",
+   "team": "",
+   "fis_id": "253530",
+   "points": {
+    "SL": {
+     "official": 29.27,
+     "rank": 202,
+     "projected": 29.27
+    },
+    "GS": {
+     "official": 35.7,
+     "rank": 317,
+     "projected": 35.7
+    }
+   },
+   "last": {
+    "date": "2026-12-22",
+    "place": "Sunday River Resort",
+    "disc": "SL",
+    "pos": "2",
+    "of": 67,
+    "points": 40.92
+   },
+   "season": {
+    "starts": 11,
+    "finished": 7
+   },
+   "live": false
+  },
+  {
+   "slug": "alex-krupka",
+   "name": "Alex Krupka",
+   "sex": "M",
+   "team": "",
+   "fis_id": "269177",
+   "points": {
+    "SL": {
+     "official": 50.2,
+     "rank": 739,
+     "projected": 50.2
+    },
+    "GS": {
+     "official": 29.58,
+     "rank": 180,
+     "projected": 29.58
+    }
+   },
+   "last": {
+    "date": "2026-12-20",
+    "place": "Steamboat Ski and Resort / Howelsen Hill",
+    "disc": "GS",
+    "pos": "11",
+    "of": 53,
+    "points": 48.03
+   },
+   "season": {
+    "starts": 5,
+    "finished": 2
+   },
+   "live": false
+  },
+  {
+   "slug": "jimmy-krupka",
+   "name": "Jimmy Krupka",
+   "sex": "M",
+   "team": "",
+   "fis_id": "195007",
+   "points": {
+    "SL": {
+     "official": 29.71,
+     "rank": 210,
+     "projected": 29.71
+    },
+    "GS": {
+     "official": 60.55,
+     "rank": 1134,
+     "projected": 60.55
+    }
+   },
+   "last": {
+    "date": "2026-12-17",
+    "place": "Sun Peaks",
+    "disc": "SL",
+    "pos": "DNF2",
+    "of": 47,
+    "points": null
+   },
+   "season": {
+    "starts": 9,
+    "finished": 4
+   },
+   "live": false
+  },
+  {
+   "slug": "rocco-lazzaro",
+   "name": "Rocco Lazzaro",
+   "sex": "M",
+   "team": "Carrabassett Valley Academy",
+   "fis_id": "285904",
+   "points": {
+    "SL": {
+     "official": 51.76,
+     "rank": 783,
+     "projected": 51.76
+    },
+    "GS": {
+     "official": 68.14,
+     "rank": 1391,
+     "projected": 68.14
+    }
+   },
+   "last": {
+    "date": "2026-12-22",
+    "place": "Sunday River Resort",
+    "disc": "SL",
+    "pos": "DSQ1",
+    "of": 67,
+    "points": null
+   },
+   "season": {
+    "starts": 10,
+    "finished": 7
+   },
+   "live": false
+  },
+  {
+   "slug": "lucia-littlefield",
+   "name": "Lucia Littlefield",
+   "sex": "W",
+   "team": "Carrabassett Valley Academy",
+   "fis_id": "285556",
+   "points": {
+    "SL": {
+     "official": 58.06,
+     "rank": 627,
+     "projected": 58.06
+    },
+    "GS": {
+     "official": 90.56,
+     "rank": 1309,
+     "projected": 90.56
+    }
+   },
+   "last": {
+    "date": "2026-12-20",
+    "place": "Sunday River Resort",
+    "disc": "SL",
+    "pos": "22",
+    "of": 65,
+    "points": 71.88
+   },
+   "season": {
+    "starts": 4,
+    "finished": 4
+   },
+   "live": false
+  },
+  {
+   "slug": "javier-lorrain-beaucage",
+   "name": "Javier Lorrain-Beaucage",
+   "sex": "M",
+   "team": "",
+   "fis_id": "265459",
+   "points": {
+    "SL": {
+     "official": 57.24,
+     "rank": 951,
+     "projected": 57.24
+    },
+    "GS": {
+     "official": 44.51,
+     "rank": 565,
+     "projected": 44.51
+    }
+   },
+   "last": {
+    "date": "2026-12-22",
+    "place": "Sunday River Resort",
+    "disc": "SL",
+    "pos": "23",
+    "of": 67,
+    "points": 60.82
+   },
+   "season": {
+    "starts": 6,
+    "finished": 5
+   },
+   "live": false
+  },
+  {
+   "slug": "brady-malboeuf",
+   "name": "Brady Malboeuf",
+   "sex": "M",
+   "team": "Colby College",
+   "fis_id": "263997",
+   "points": {
+    "SL": {
+     "official": 47.05,
+     "rank": 644,
+     "projected": 47.05
+    },
+    "GS": {
+     "official": 35.95,
+     "rank": 324,
+     "projected": 35.95
+    }
+   },
+   "last": {
+    "date": "2026-12-22",
+    "place": "Sunday River Resort",
+    "disc": "SL",
+    "pos": "14",
+    "of": 67,
+    "points": 53.52
+   },
+   "season": {
+    "starts": 6,
+    "finished": 4
+   },
+   "live": false
+  },
+  {
+   "slug": "althea-noyes",
+   "name": "Althea Noyes",
+   "sex": "W",
+   "team": "Colby College",
+   "fis_id": "262312",
+   "points": {
+    "SL": {
+     "official": 49.43,
+     "rank": 465,
+     "projected": 49.43
+    },
+    "GS": {
+     "official": 42.27,
+     "rank": 327,
+     "projected": 42.27
+    }
+   },
+   "last": {
+    "date": "2026-12-22",
+    "place": "Sugarloaf",
+    "disc": "GS",
+    "pos": "9",
+    "of": 68,
+    "points": 57.58
+   },
+   "season": {
+    "starts": 9,
+    "finished": 8
+   },
+   "live": false
+  },
+  {
+   "slug": "emile-prouvost",
+   "name": "Emile Prouvost",
+   "sex": "M",
+   "team": "",
+   "fis_id": "265848",
+   "points": {
+    "SL": {
+     "official": 47.27,
+     "rank": 651,
+     "projected": 47.27
+    },
+    "GS": {
+     "official": 41.43,
+     "rank": 451,
+     "projected": 41.43
+    }
+   },
+   "last": {
+    "date": "2026-12-22",
+    "place": "Sunday River Resort",
+    "disc": "SL",
+    "pos": "12",
+    "of": 67,
+    "points": 50.95
+   },
+   "season": {
+    "starts": 6,
+    "finished": 5
+   },
+   "live": false
+  },
+  {
+   "slug": "aidan-robin",
+   "name": "Aidan Robin",
+   "sex": "M",
+   "team": "Saint Michael's College",
+   "fis_id": "238789",
+   "points": {
+    "SL": {
+     "official": 35.22,
+     "rank": 328,
+     "projected": 35.22
+    },
+    "GS": {
+     "official": 38.3,
+     "rank": 369,
+     "projected": 38.3
+    }
+   },
+   "last": {
+    "date": "2026-12-22",
+    "place": "Sunday River Resort",
+    "disc": "SL",
+    "pos": "4",
+    "of": 67,
+    "points": 42.66
+   },
+   "season": {
+    "starts": 4,
+    "finished": 2
+   },
+   "live": false
+  },
+  {
+   "slug": "william-roy",
+   "name": "William Roy",
+   "sex": "M",
+   "team": "Carrabassett Valley Academy",
+   "fis_id": "269319",
+   "points": {
+    "SL": {
+     "official": 56.11,
+     "rank": 913,
+     "projected": 56.11
+    },
+    "GS": {
+     "official": 61.39,
+     "rank": 1163,
+     "projected": 61.39
+    }
+   },
+   "last": {
+    "date": "2026-12-22",
+    "place": "Sunday River Resort",
+    "disc": "SL",
+    "pos": "DNF2",
+    "of": 67,
+    "points": null
+   },
+   "season": {
+    "starts": 10,
+    "finished": 2
+   },
+   "live": false
+  },
+  {
+   "slug": "tucker-thayer",
+   "name": "Tucker Thayer",
+   "sex": "M",
+   "team": "Saint Michael's College",
+   "fis_id": "269603",
+   "points": {
+    "SL": {
+     "official": 48.91,
+     "rank": 699,
+     "projected": 48.91
+    },
+    "GS": {
+     "official": 57.08,
+     "rank": 1001,
+     "projected": 57.08
+    }
+   },
+   "last": {
+    "date": "2026-12-22",
+    "place": "Sunday River Resort",
+    "disc": "SL",
+    "pos": "34",
+    "of": 67,
+    "points": 72.18
+   },
+   "season": {
+    "starts": 6,
+    "finished": 4
+   },
+   "live": false
+  }
+ ],
+ "group": [
+  {
+   "name": "Early season, through December",
+   "kind": "points",
+   "diff": 9.3,
+   "racers": 27,
+   "agree": 24,
+   "strength": "clear"
+  },
+  {
+   "name": "Early season, through December",
+   "kind": "finish",
+   "diff": -0.041,
+   "racers": 31,
+   "agree": 18,
+   "strength": "possible"
+  },
+  {
+   "name": "January",
+   "kind": "points",
+   "diff": 3.5,
+   "racers": 31,
+   "agree": 21,
+   "strength": "clear"
+  },
+  {
+   "name": "January",
+   "kind": "finish",
+   "diff": 0.032,
+   "racers": 31,
+   "agree": 20,
+   "strength": "none"
+  },
+  {
+   "name": "February",
+   "kind": "points",
+   "diff": -1.2,
+   "racers": 30,
+   "agree": 15,
+   "strength": "none"
+  },
+  {
+   "name": "February",
+   "kind": "finish",
+   "diff": 0.015,
+   "racers": 31,
+   "agree": 19,
+   "strength": "none"
+  },
+  {
+   "name": "March and April",
+   "kind": "points",
+   "diff": -7.5,
+   "racers": 31,
+   "agree": 27,
+   "strength": "clear"
+  },
+  {
+   "name": "March and April",
+   "kind": "finish",
+   "diff": -0.007,
+   "racers": 31,
+   "agree": 17,
+   "strength": "none"
+  },
+  {
+   "name": "The day after another race",
+   "kind": "points",
+   "diff": -0.4,
+   "racers": 31,
+   "agree": 18,
+   "strength": "none"
+  },
+  {
+   "name": "The day after another race",
+   "kind": "finish",
+   "diff": 0.008,
+   "racers": 31,
+   "agree": 18,
+   "strength": "none"
+  },
+  {
+   "name": "After a week or more off",
+   "kind": "points",
+   "diff": 1.0,
+   "racers": 31,
+   "agree": 19,
+   "strength": "none"
+  },
+  {
+   "name": "After a week or more off",
+   "kind": "finish",
+   "diff": -0.031,
+   "racers": 31,
+   "agree": 21,
+   "strength": "none"
+  },
+  {
+   "name": "Right after not finishing",
+   "kind": "points",
+   "diff": 3.8,
+   "racers": 31,
+   "agree": 23,
+   "strength": "clear"
+  },
+  {
+   "name": "Right after not finishing",
+   "kind": "finish",
+   "diff": -0.024,
+   "racers": 31,
+   "agree": 17,
+   "strength": "none"
+  },
+  {
+   "name": "College races",
+   "kind": "points",
+   "diff": 3.7,
+   "racers": 18,
+   "agree": 13,
+   "strength": "possible"
+  },
+  {
+   "name": "College races",
+   "kind": "finish",
+   "diff": -0.1,
+   "racers": 25,
+   "agree": 18,
+   "strength": "clear"
+  },
+  {
+   "name": "Strong fields",
+   "kind": "finish",
+   "diff": -0.106,
+   "racers": 31,
+   "agree": 26,
+   "strength": "clear"
+  },
+  {
+   "name": "Slalom rather than giant slalom",
+   "kind": "finish",
+   "diff": -0.114,
+   "racers": 31,
+   "agree": 27,
+   "strength": "clear"
+  },
+  {
+   "name": "Second run against first",
+   "kind": "runs",
+   "diff": -0.1,
+   "racers": 31,
+   "agree": 18,
+   "strength": "none"
+  }
+ ]
+}

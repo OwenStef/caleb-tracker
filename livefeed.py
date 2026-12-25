@@ -44,9 +44,9 @@ def parse(raw):
             "names": {str(r[0]): f"{r[2]} {r[1]}" for r in (d.get("racers") or {}).values()}}
 
 
-def standing(feed, points, disc, floor):
+def standing(feed, points, disc, floor, adder):
     """Order, race penalty and points so far, by the FIS formula. Needs two timed runs."""
-    from forecast import ADDER, F, MAX
+    from forecast import F, MAX
     if len(feed["runs"]) < 2:
         return None
     done = sorted((t, c) for c, (s, t) in feed["runs"][1].items() if t and s == "finish")
@@ -58,7 +58,7 @@ def standing(feed, points, disc, floor):
     top = sorted((cap(c), t) for t, c in done if t <= done[9][0])[:5]
     pen = (sum(t[0] for t in top) + sum(sorted(map(cap, started))[:5])
            - sum((t / win - 1) * F[disc] for _, t in top)) / 10
-    pen = max(pen, floor) + ADDER
+    pen = max(pen, floor) + adder
     return {"penalty": round(pen, 2), "winner": win, "of": len(done),
             "place": {c: 1 + sum(x < t for x, _ in done) for t, c in done},
             "points": {c: round((t / win - 1) * F[disc] + pen, 2) for t, c in done}}

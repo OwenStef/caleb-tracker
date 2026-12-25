@@ -1,0 +1,88 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//caleb-tracker//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Jimmy Krupka races
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:STANDARD
+DTSTART:20261101T020000
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+BEGIN:DAYLIGHT
+DTSTART:20260308T020000
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:fis-0796-2027-jimmy-krupka@caleb-tracker
+DTSTAMP:20261225T224448Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:⛷️ Jimmy: Stowe GS (unconfirmed)
+LOCATION:Stowe Mountain Resort / Spruce Peak
+DESCRIPTION:NorAm Cup\, men's giant slalom. It isn't known yet whether Ji
+ mmy is entered.\nFIS page: https://www.fis-ski.com/DB/general/results.ht
+ ml?sectorcode=AL&raceid=132534\nLive timing\, if offered: https://live.f
+ is-ski.com/al/0796
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-0808-2027-jimmy-krupka@caleb-tracker
+DTSTAMP:20261225T224448Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:⛷️ Jimmy: Stowe GS (unconfirmed)
+LOCATION:Stowe Mountain Resort / Spruce Peak
+DESCRIPTION:NorAm Cup\, men's giant slalom. It isn't known yet whether Ji
+ mmy is entered.\nFIS page: https://www.fis-ski.com/DB/general/results.ht
+ ml?sectorcode=AL&raceid=132535\nLive timing\, if offered: https://live.f
+ is-ski.com/al/0808
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-0819-2027-jimmy-krupka@caleb-tracker
+DTSTAMP:20261225T224448Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:⛷️ Jimmy: Stowe SL (unconfirmed)
+LOCATION:Stowe Mountain Resort / Spruce Peak
+DESCRIPTION:NorAm Cup\, men's slalom. It isn't known yet whether Jimmy is
+  entered.\nFIS page: https://www.fis-ski.com/DB/general/results.html?sec
+ torcode=AL&raceid=132536\nLive timing\, if offered: https://live.fis-ski
+ .com/al/0819
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-0834-2027-jimmy-krupka@caleb-tracker
+DTSTAMP:20261225T224448Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:⛷️ Jimmy: Stowe SL (unconfirmed)
+LOCATION:Stowe Mountain Resort / Spruce Peak
+DESCRIPTION:NorAm Cup\, men's slalom. It isn't known yet whether Jimmy is
+  entered.\nFIS page: https://www.fis-ski.com/DB/general/results.html?sec
+ torcode=AL&raceid=132537\nLive timing\, if offered: https://live.fis-ski
+ .com/al/0834
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-0862-2027-jimmy-krupka@caleb-tracker
+DTSTAMP:20261225T224448Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:⛷️ Jimmy: Burke Mountain SL (unconfirmed)
+LOCATION:Burke Mountain
+DESCRIPTION:NorAm Cup\, men's slalom. It isn't known yet whether Jimmy is
+  entered.\nFIS page: https://www.fis-ski.com/DB/general/results.html?sec
+ torcode=AL&raceid=132556\nLive timing\, if offered: https://live.fis-ski
+ .com/al/0862
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

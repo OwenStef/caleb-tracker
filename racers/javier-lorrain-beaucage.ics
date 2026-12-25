@@ -1,0 +1,166 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//caleb-tracker//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Javier Lorrain-Beaucage races
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:STANDARD
+DTSTART:20261101T020000
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+BEGIN:DAYLIGHT
+DTSTART:20260308T020000
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:fis-0824-2027-javier-lorrain-beaucage@caleb-tracker
+DTSTAMP:20261225T224448Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:⛷️ Javier: Waterville Valley GS (unconfirmed)
+LOCATION:Waterville Valley Resort
+DESCRIPTION:FIS Challenge League\, men's giant slalom. It isn't known yet
+  whether Javier is entered.\nFIS page: https://www.fis-ski.com/DB/genera
+ l/results.html?sectorcode=AL&raceid=133534\nLive timing\, if offered: ht
+ tps://live.fis-ski.com/al/0824
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-0838-2027-javier-lorrain-beaucage@caleb-tracker
+DTSTAMP:20261225T224448Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:⛷️ Javier: Waterville Valley GS (unconfirmed)
+LOCATION:Waterville Valley Resort
+DESCRIPTION:FIS Challenge League\, men's giant slalom. It isn't known yet
+  whether Javier is entered.\nFIS page: https://www.fis-ski.com/DB/genera
+ l/results.html?sectorcode=AL&raceid=133535\nLive timing\, if offered: ht
+ tps://live.fis-ski.com/al/0838
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-0846-2027-javier-lorrain-beaucage@caleb-tracker
+DTSTAMP:20261225T224448Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:⛷️ Javier: Val Saint Come SL (unconfirmed)
+LOCATION:Val Saint Come
+DESCRIPTION:FIS race\, men's slalom. It isn't known yet whether Javier is
+  entered.\nFIS page: https://www.fis-ski.com/DB/general/results.html?sec
+ torcode=AL&raceid=133929\nLive timing\, if offered: https://live.fis-ski
+ .com/al/0846
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-0856-2027-javier-lorrain-beaucage@caleb-tracker
+DTSTAMP:20261225T224448Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:⛷️ Javier: Val Saint Come SL (unconfirmed)
+LOCATION:Val Saint Come
+DESCRIPTION:FIS race\, men's slalom. It isn't known yet whether Javier is
+  entered.\nFIS page: https://www.fis-ski.com/DB/general/results.html?sec
+ torcode=AL&raceid=133931\nLive timing\, if offered: https://live.fis-ski
+ .com/al/0856
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-0874-2027-javier-lorrain-beaucage@caleb-tracker
+DTSTAMP:20261225T224448Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:⛷️ Javier: Okemo SL (unconfirmed)
+LOCATION:Okemo Mountain Resort
+DESCRIPTION:College race\, men's slalom. It isn't known yet whether Javie
+ r is entered.\nFIS page: https://www.fis-ski.com/DB/general/results.html
+ ?sectorcode=AL&raceid=133251\nLive timing\, if offered: https://live.fis
+ -ski.com/al/0874
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-0881-2027-javier-lorrain-beaucage@caleb-tracker
+DTSTAMP:20261225T224448Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:⛷️ Javier: Okemo GS (unconfirmed)
+LOCATION:Okemo Mountain Resort
+DESCRIPTION:College race\, men's giant slalom. It isn't known yet whether
+  Javier is entered.\nFIS page: https://www.fis-ski.com/DB/general/result
+ s.html?sectorcode=AL&raceid=133253\nLive timing\, if offered: https://li
+ ve.fis-ski.com/al/0881
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-0900-2027-javier-lorrain-beaucage@caleb-tracker
+DTSTAMP:20261225T224448Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+SUMMARY:⛷️ Javier: West Mountain GS (unconfirmed)
+LOCATION:West Mountain
+DESCRIPTION:FIS Challenge League\, men's giant slalom. It isn't known yet
+  whether Javier is entered.\nFIS page: https://www.fis-ski.com/DB/genera
+ l/results.html?sectorcode=AL&raceid=133544\nLive timing\, if offered: ht
+ tps://live.fis-ski.com/al/0900
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-0902-2027-javier-lorrain-beaucage@caleb-tracker
+DTSTAMP:20261225T224448Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+SUMMARY:⛷️ Javier: Sunday River GS (unconfirmed)
+LOCATION:Sunday River Resort
+DESCRIPTION:FIS race\, men's giant slalom. It isn't known yet whether Jav
+ ier is entered.\nFIS page: https://www.fis-ski.com/DB/general/results.ht
+ ml?sectorcode=AL&raceid=132571\nLive timing\, if offered: https://live.f
+ is-ski.com/al/0902
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-0914-2027-javier-lorrain-beaucage@caleb-tracker
+DTSTAMP:20261225T224448Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:⛷️ Javier: Bates Carnival GS (unconfirmed)
+LOCATION:Sunday River\, Newry\, Maine
+DESCRIPTION:College race\, men's giant slalom. It isn't known yet whether
+  Javier is entered.\nFIS page: https://www.fis-ski.com/DB/general/result
+ s.html?sectorcode=AL&raceid=133490\nLive timing\, if offered: https://li
+ ve.fis-ski.com/al/0914
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-0935-2027-javier-lorrain-beaucage@caleb-tracker
+DTSTAMP:20261225T224448Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:⛷️ Javier: Bates Carnival SL (unconfirmed)
+LOCATION:Sunday River\, Newry\, Maine
+DESCRIPTION:College race\, men's slalom. It isn't known yet whether Javie
+ r is entered.\nFIS page: https://www.fis-ski.com/DB/general/results.html
+ ?sectorcode=AL&raceid=133492\nLive timing\, if offered: https://live.fis
+ -ski.com/al/0935
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-0936-2027-javier-lorrain-beaucage@caleb-tracker
+DTSTAMP:20261225T224448Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:⛷️ Javier: Proctor SL (unconfirmed)
+LOCATION:Proctor Ski Area
+DESCRIPTION:College race\, men's slalom. It isn't known yet whether Javie
+ r is entered.\nFIS page: https://www.fis-ski.com/DB/general/results.html
+ ?sectorcode=AL&raceid=133271\nLive timing\, if offered: https://live.fis
+ -ski.com/al/0936
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,88 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//caleb-tracker//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Alex Krupka races
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:STANDARD
+DTSTART:20261101T020000
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+BEGIN:DAYLIGHT
+DTSTART:20260308T020000
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:fis-0796-2027-alex-krupka@caleb-tracker
+DTSTAMP:20261225T224448Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:⛷️ Alex: Stowe GS (unconfirmed)
+LOCATION:Stowe Mountain Resort / Spruce Peak
+DESCRIPTION:NorAm Cup\, men's giant slalom. It isn't known yet whether Al
+ ex is entered.\nFIS page: https://www.fis-ski.com/DB/general/results.htm
+ l?sectorcode=AL&raceid=132534\nLive timing\, if offered: https://live.fi
+ s-ski.com/al/0796
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-0808-2027-alex-krupka@caleb-tracker
+DTSTAMP:20261225T224448Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:⛷️ Alex: Stowe GS (unconfirmed)
+LOCATION:Stowe Mountain Resort / Spruce Peak
+DESCRIPTION:NorAm Cup\, men's giant slalom. It isn't known yet whether Al
+ ex is entered.\nFIS page: https://www.fis-ski.com/DB/general/results.htm
+ l?sectorcode=AL&raceid=132535\nLive timing\, if offered: https://live.fi
+ s-ski.com/al/0808
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-0819-2027-alex-krupka@caleb-tracker
+DTSTAMP:20261225T224448Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:⛷️ Alex: Stowe SL (unconfirmed)
+LOCATION:Stowe Mountain Resort / Spruce Peak
+DESCRIPTION:NorAm Cup\, men's slalom. It isn't known yet whether Alex is 
+ entered.\nFIS page: https://www.fis-ski.com/DB/general/results.html?sect
+ orcode=AL&raceid=132536\nLive timing\, if offered: https://live.fis-ski.
+ com/al/0819
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-0834-2027-alex-krupka@caleb-tracker
+DTSTAMP:20261225T224448Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:⛷️ Alex: Stowe SL (unconfirmed)
+LOCATION:Stowe Mountain Resort / Spruce Peak
+DESCRIPTION:NorAm Cup\, men's slalom. It isn't known yet whether Alex is 
+ entered.\nFIS page: https://www.fis-ski.com/DB/general/results.html?sect
+ orcode=AL&raceid=132537\nLive timing\, if offered: https://live.fis-ski.
+ com/al/0834
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-0862-2027-alex-krupka@caleb-tracker
+DTSTAMP:20261225T224448Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:⛷️ Alex: Burke Mountain SL (unconfirmed)
+LOCATION:Burke Mountain
+DESCRIPTION:NorAm Cup\, men's slalom. It isn't known yet whether Alex is 
+ entered.\nFIS page: https://www.fis-ski.com/DB/general/results.html?sect
+ orcode=AL&raceid=132556\nLive timing\, if offered: https://live.fis-ski.
+ com/al/0862
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

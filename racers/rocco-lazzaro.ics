@@ -1,0 +1,192 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//caleb-tracker//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Rocco Lazzaro races
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:STANDARD
+DTSTART:20261101T020000
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+BEGIN:DAYLIGHT
+DTSTART:20260308T020000
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:fis-0780-2027-rocco-lazzaro@caleb-tracker
+DTSTAMP:20261225T224448Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:⛷️ Rocco: Proctor SL (unconfirmed)
+LOCATION:Proctor Ski Area
+DESCRIPTION:Junior race\, men's slalom. It isn't known yet whether Rocco 
+ is entered.\nFIS page: https://www.fis-ski.com/DB/general/results.html?s
+ ectorcode=AL&raceid=133270\nLive timing\, if offered: https://live.fis-s
+ ki.com/al/0780
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-2408-2027-rocco-lazzaro@caleb-tracker
+DTSTAMP:20261225T224448Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:⛷️ Rocco: Burke Mountain GS (unconfirmed)
+LOCATION:Burke Mountain
+DESCRIPTION:Entry League\, men's giant slalom. It isn't known yet whether
+  Rocco is entered.\nFIS page: https://www.fis-ski.com/DB/general/results
+ .html?sectorcode=AL&raceid=135947\nLive timing\, if offered: https://liv
+ e.fis-ski.com/al/2408
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-2409-2027-rocco-lazzaro@caleb-tracker
+DTSTAMP:20261225T224448Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:⛷️ Rocco: Burke Mountain GS (unconfirmed)
+LOCATION:Burke Mountain
+DESCRIPTION:Entry League\, men's giant slalom. It isn't known yet whether
+  Rocco is entered.\nFIS page: https://www.fis-ski.com/DB/general/results
+ .html?sectorcode=AL&raceid=135948\nLive timing\, if offered: https://liv
+ e.fis-ski.com/al/2409
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-0817-2027-rocco-lazzaro@caleb-tracker
+DTSTAMP:20261225T224448Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:⛷️ Rocco: Gore Mountain SG (unconfirmed)
+LOCATION:Gore Mountain Ski Area
+DESCRIPTION:Entry League\, men's super-G. It isn't known yet whether Rocc
+ o is entered.\nFIS page: https://www.fis-ski.com/DB/general/results.html
+ ?sectorcode=AL&raceid=133226\nLive timing\, if offered: https://live.fis
+ -ski.com/al/0817
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-0818-2027-rocco-lazzaro@caleb-tracker
+DTSTAMP:20261225T224448Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:⛷️ Rocco: Gore Mountain SG (unconfirmed)
+LOCATION:Gore Mountain Ski Area
+DESCRIPTION:Entry League\, men's super-G. It isn't known yet whether Rocc
+ o is entered.\nFIS page: https://www.fis-ski.com/DB/general/results.html
+ ?sectorcode=AL&raceid=133224\nLive timing\, if offered: https://live.fis
+ -ski.com/al/0818
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-0824-2027-rocco-lazzaro@caleb-tracker
+DTSTAMP:20261225T224448Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:⛷️ Rocco: Waterville Valley GS (unconfirmed)
+LOCATION:Waterville Valley Resort
+DESCRIPTION:FIS Challenge League\, men's giant slalom. It isn't known yet
+  whether Rocco is entered.\nFIS page: https://www.fis-ski.com/DB/general
+ /results.html?sectorcode=AL&raceid=133534\nLive timing\, if offered: htt
+ ps://live.fis-ski.com/al/0824
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-0827-2027-rocco-lazzaro@caleb-tracker
+DTSTAMP:20261225T224448Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:⛷️ Rocco: Gore Mountain GS (unconfirmed)
+LOCATION:Gore Mountain Ski Area
+DESCRIPTION:Entry League\, men's giant slalom. It isn't known yet whether
+  Rocco is entered.\nFIS page: https://www.fis-ski.com/DB/general/results
+ .html?sectorcode=AL&raceid=133228\nLive timing\, if offered: https://liv
+ e.fis-ski.com/al/0827
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-0838-2027-rocco-lazzaro@caleb-tracker
+DTSTAMP:20261225T224448Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:⛷️ Rocco: Waterville Valley GS (unconfirmed)
+LOCATION:Waterville Valley Resort
+DESCRIPTION:FIS Challenge League\, men's giant slalom. It isn't known yet
+  whether Rocco is entered.\nFIS page: https://www.fis-ski.com/DB/general
+ /results.html?sectorcode=AL&raceid=133535\nLive timing\, if offered: htt
+ ps://live.fis-ski.com/al/0838
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-0843-2027-rocco-lazzaro@caleb-tracker
+DTSTAMP:20261225T224448Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:⛷️ Rocco: Gore Mountain GS (unconfirmed)
+LOCATION:Gore Mountain Ski Area
+DESCRIPTION:Entry League\, men's giant slalom. It isn't known yet whether
+  Rocco is entered.\nFIS page: https://www.fis-ski.com/DB/general/results
+ .html?sectorcode=AL&raceid=133231\nLive timing\, if offered: https://liv
+ e.fis-ski.com/al/0843
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-0900-2027-rocco-lazzaro@caleb-tracker
+DTSTAMP:20261225T224448Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+SUMMARY:⛷️ Rocco: West Mountain GS (unconfirmed)
+LOCATION:West Mountain
+DESCRIPTION:FIS Challenge League\, men's giant slalom. It isn't known yet
+  whether Rocco is entered.\nFIS page: https://www.fis-ski.com/DB/general
+ /results.html?sectorcode=AL&raceid=133544\nLive timing\, if offered: htt
+ ps://live.fis-ski.com/al/0900
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-0902-2027-rocco-lazzaro@caleb-tracker
+DTSTAMP:20261225T224448Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+SUMMARY:⛷️ Rocco: Sunday River GS (unconfirmed)
+LOCATION:Sunday River Resort
+DESCRIPTION:FIS race\, men's giant slalom. It isn't known yet whether Roc
+ co is entered.\nFIS page: https://www.fis-ski.com/DB/general/results.htm
+ l?sectorcode=AL&raceid=132571\nLive timing\, if offered: https://live.fi
+ s-ski.com/al/0902
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-0915-2027-rocco-lazzaro@caleb-tracker
+DTSTAMP:20261225T224448Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:⛷️ Rocco: West Mountain GS (unconfirmed)
+LOCATION:West Mountain
+DESCRIPTION:Junior race\, men's giant slalom. It isn't known yet whether 
+ Rocco is entered.\nFIS page: https://www.fis-ski.com/DB/general/results.
+ html?sectorcode=AL&raceid=133545\nLive timing\, if offered: https://live
+ .fis-ski.com/al/0915
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-0929-2027-rocco-lazzaro@caleb-tracker
+DTSTAMP:20261225T224448Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:⛷️ Rocco: West Mountain GS (unconfirmed)
+LOCATION:West Mountain
+DESCRIPTION:Junior race\, men's giant slalom. It isn't known yet whether 
+ Rocco is entered.\nFIS page: https://www.fis-ski.com/DB/general/results.
+ html?sectorcode=AL&raceid=133546\nLive timing\, if offered: https://live
+ .fis-ski.com/al/0929
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

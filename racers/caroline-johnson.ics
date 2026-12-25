@@ -1,0 +1,226 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//caleb-tracker//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Caroline Johnson races
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:STANDARD
+DTSTART:20261101T020000
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+BEGIN:DAYLIGHT
+DTSTART:20260308T020000
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:fis-5748-2027-caroline-johnson@caleb-tracker
+DTSTAMP:20261225T224247Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:⛷️ Caroline: Proctor SL (unconfirmed)
+LOCATION:Proctor Ski Area
+DESCRIPTION:FIS race\, women's slalom. It isn't known yet whether Carolin
+ e is entered.\nFIS page: https://www.fis-ski.com/DB/general/results.html
+ ?sectorcode=AL&raceid=133269\nLive timing\, if offered: https://live.fis
+ -ski.com/al/5748
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-5808-2027-caroline-johnson@caleb-tracker
+DTSTAMP:20261225T224247Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:⛷️ Caroline: Val Saint Come SL (unconfirmed)
+LOCATION:Val Saint Come
+DESCRIPTION:FIS race\, women's slalom. It isn't known yet whether Carolin
+ e is entered.\nFIS page: https://www.fis-ski.com/DB/general/results.html
+ ?sectorcode=AL&raceid=133928\nLive timing\, if offered: https://live.fis
+ -ski.com/al/5808
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-5821-2027-caroline-johnson@caleb-tracker
+DTSTAMP:20261225T224247Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:⛷️ Caroline: Val Saint Come SL (unconfirmed)
+LOCATION:Val Saint Come
+DESCRIPTION:FIS race\, women's slalom. It isn't known yet whether Carolin
+ e is entered.\nFIS page: https://www.fis-ski.com/DB/general/results.html
+ ?sectorcode=AL&raceid=133930\nLive timing\, if offered: https://live.fis
+ -ski.com/al/5821
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-5838-2027-caroline-johnson@caleb-tracker
+DTSTAMP:20261225T224247Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:⛷️ Caroline: Okemo SL (unconfirmed)
+LOCATION:Okemo Mountain Resort
+DESCRIPTION:College race\, women's slalom. It isn't known yet whether Car
+ oline is entered.\nFIS page: https://www.fis-ski.com/DB/general/results.
+ html?sectorcode=AL&raceid=133252\nLive timing\, if offered: https://live
+ .fis-ski.com/al/5838
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-5846-2027-caroline-johnson@caleb-tracker
+DTSTAMP:20261225T224247Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:⛷️ Caroline: Okemo GS (unconfirmed)
+LOCATION:Okemo Mountain Resort
+DESCRIPTION:College race\, women's giant slalom. It isn't known yet wheth
+ er Caroline is entered.\nFIS page: https://www.fis-ski.com/DB/general/re
+ sults.html?sectorcode=AL&raceid=133254\nLive timing\, if offered: https:
+ //live.fis-ski.com/al/5846
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bates-carnival-gs-2027-caroline-johnson@caleb-tracker
+DTSTAMP:20261225T224247Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:⛷️ Caroline: Bates Carnival GS
+LOCATION:Sunday River\, Newry\, Maine
+DESCRIPTION:Women's giant slalom. Live timing: https://bullitttiming.com/
+ live\nCaroline's start is confirmed only when the start list is out.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bates-carnival-sl-2027-caroline-johnson@caleb-tracker
+DTSTAMP:20261225T224247Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:⛷️ Caroline: Bates Carnival SL
+LOCATION:Sunday River\, Newry\, Maine
+DESCRIPTION:Women's slalom. Live timing: https://bullitttiming.com/live\n
+ Caroline's start is confirmed only when the start list is out.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:saint-michael-s-carnival-gs-2027-caroline-johnson@caleb-tracker
+DTSTAMP:20261225T224247Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+SUMMARY:⛷️ Caroline: Saint Michael's Carnival GS
+LOCATION:Smugglers' Notch\, Jeffersonville\, Vt.
+DESCRIPTION:Women's giant slalom. Live timing: https://bullitttiming.com/
+ live\nCaroline's start is confirmed only when the start list is out.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:saint-michael-s-carnival-sl-2027-caroline-johnson@caleb-tracker
+DTSTAMP:20261225T224247Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:⛷️ Caroline: Saint Michael's Carnival SL
+LOCATION:Smugglers' Notch\, Jeffersonville\, Vt.
+DESCRIPTION:Women's slalom. Live timing: https://bullitttiming.com/live\n
+ Caroline's start is confirmed only when the start list is out.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:dartmouth-carnival-gs-2027-caroline-johnson@caleb-tracker
+DTSTAMP:20261225T224247Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:⛷️ Caroline: Dartmouth Carnival GS
+LOCATION:Dartmouth Skiway\, Lyme\, N.H.
+DESCRIPTION:Women's giant slalom. Live timing: https://bullitttiming.com/
+ live\nCaroline's start is confirmed only when the start list is out.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:dartmouth-carnival-sl-2027-caroline-johnson@caleb-tracker
+DTSTAMP:20261225T224247Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:⛷️ Caroline: Dartmouth Carnival SL
+LOCATION:Dartmouth Skiway\, Lyme\, N.H.
+DESCRIPTION:Women's slalom. Live timing: https://bullitttiming.com/live\n
+ Caroline's start is confirmed only when the start list is out.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:uvm-carnival-gs-2027-caroline-johnson@caleb-tracker
+DTSTAMP:20261225T224247Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270206
+SUMMARY:⛷️ Caroline: UVM Carnival GS
+LOCATION:Stowe Mountain\, Stowe\, Vt.
+DESCRIPTION:Women's giant slalom. Live timing: https://bullitttiming.com/
+ live\nCaroline's start is confirmed only when the start list is out.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:uvm-carnival-sl-2027-caroline-johnson@caleb-tracker
+DTSTAMP:20261225T224247Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:⛷️ Caroline: UVM Carnival SL
+LOCATION:Stowe Mountain\, Stowe\, Vt.
+DESCRIPTION:Women's slalom. Live timing: https://bullitttiming.com/live\n
+ Caroline's start is confirmed only when the start list is out.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:middlebury-carnival-gs-2027-caroline-johnson@caleb-tracker
+DTSTAMP:20261225T224247Z
+DTSTART;VALUE=DATE:20270218
+DTEND;VALUE=DATE:20270219
+SUMMARY:⛷️ Caroline: Middlebury Carnival GS
+LOCATION:Middlebury Snowbowl\, Hancock\, Vt.
+DESCRIPTION:Women's giant slalom. Live timing: https://bullitttiming.com/
+ live\nCaroline's start is confirmed only when the start list is out.\nUV
+ M's site lists this a day earlier\; Bates\, Middlebury and FIS agree on 
+ this date.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:middlebury-carnival-sl-2027-caroline-johnson@caleb-tracker
+DTSTAMP:20261225T224247Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270220
+SUMMARY:⛷️ Caroline: Middlebury Carnival SL
+LOCATION:Middlebury Snowbowl\, Hancock\, Vt.
+DESCRIPTION:Women's slalom. Live timing: https://bullitttiming.com/live\n
+ Caroline's start is confirmed only when the start list is out.\nUVM's si
+ te lists this a day earlier\; Bates\, Middlebury and FIS agree on this d
+ ate.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:colby-carnival-eisa-championships-gs-2027-caroline-johnson@caleb-trac
+ ker
+DTSTAMP:20261225T224247Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:⛷️ Caroline: Colby Carnival / EISA Championships GS
+LOCATION:Sugarloaf\, Carrabassett Valley\, Maine
+DESCRIPTION:Women's giant slalom. Live timing: https://bullitttiming.com/
+ live\nCaroline's start is confirmed only when the start list is out.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:colby-carnival-eisa-championships-sl-2027-caroline-johnson@caleb-trac
+ ker
+DTSTAMP:20261225T224247Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:⛷️ Caroline: Colby Carnival / EISA Championships SL
+LOCATION:Sugarloaf\, Carrabassett Valley\, Maine
+DESCRIPTION:Women's slalom. Live timing: https://bullitttiming.com/live\n
+ Caroline's start is confirmed only when the start list is out.
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

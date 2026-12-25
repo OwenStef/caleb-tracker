@@ -1,0 +1,166 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//caleb-tracker//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Lucia Littlefield races
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:STANDARD
+DTSTART:20261101T020000
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+BEGIN:DAYLIGHT
+DTSTART:20260308T020000
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:fis-5748-2027-lucia-littlefield@caleb-tracker
+DTSTAMP:20261225T224247Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:⛷️ Lucia: Proctor SL (unconfirmed)
+LOCATION:Proctor Ski Area
+DESCRIPTION:FIS race\, women's slalom. It isn't known yet whether Lucia i
+ s entered.\nFIS page: https://www.fis-ski.com/DB/general/results.html?se
+ ctorcode=AL&raceid=133269\nLive timing\, if offered: https://live.fis-sk
+ i.com/al/5748
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-7330-2027-lucia-littlefield@caleb-tracker
+DTSTAMP:20261225T224247Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:⛷️ Lucia: Burke Mountain GS (unconfirmed)
+LOCATION:Burke Mountain
+DESCRIPTION:Entry League\, women's giant slalom. It isn't known yet wheth
+ er Lucia is entered.\nFIS page: https://www.fis-ski.com/DB/general/resul
+ ts.html?sectorcode=AL&raceid=135949\nLive timing\, if offered: https://l
+ ive.fis-ski.com/al/7330
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-7331-2027-lucia-littlefield@caleb-tracker
+DTSTAMP:20261225T224247Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:⛷️ Lucia: Burke Mountain GS (unconfirmed)
+LOCATION:Burke Mountain
+DESCRIPTION:Entry League\, women's giant slalom. It isn't known yet wheth
+ er Lucia is entered.\nFIS page: https://www.fis-ski.com/DB/general/resul
+ ts.html?sectorcode=AL&raceid=135950\nLive timing\, if offered: https://l
+ ive.fis-ski.com/al/7331
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-5785-2027-lucia-littlefield@caleb-tracker
+DTSTAMP:20261225T224247Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:⛷️ Lucia: Loon Mountain GS (unconfirmed)
+LOCATION:Loon Mountain Ski Resort
+DESCRIPTION:Entry League\, women's giant slalom. It isn't known yet wheth
+ er Lucia is entered.\nFIS page: https://www.fis-ski.com/DB/general/resul
+ ts.html?sectorcode=AL&raceid=133028\nLive timing\, if offered: https://l
+ ive.fis-ski.com/al/5785
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-5799-2027-lucia-littlefield@caleb-tracker
+DTSTAMP:20261225T224247Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:⛷️ Lucia: Loon Mountain GS (unconfirmed)
+LOCATION:Loon Mountain Ski Resort
+DESCRIPTION:Entry League\, women's giant slalom. It isn't known yet wheth
+ er Lucia is entered.\nFIS page: https://www.fis-ski.com/DB/general/resul
+ ts.html?sectorcode=AL&raceid=133029\nLive timing\, if offered: https://l
+ ive.fis-ski.com/al/5799
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-5808-2027-lucia-littlefield@caleb-tracker
+DTSTAMP:20261225T224247Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:⛷️ Lucia: Val Saint Come SL (unconfirmed)
+LOCATION:Val Saint Come
+DESCRIPTION:FIS race\, women's slalom. It isn't known yet whether Lucia i
+ s entered.\nFIS page: https://www.fis-ski.com/DB/general/results.html?se
+ ctorcode=AL&raceid=133928\nLive timing\, if offered: https://live.fis-sk
+ i.com/al/5808
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-5821-2027-lucia-littlefield@caleb-tracker
+DTSTAMP:20261225T224247Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:⛷️ Lucia: Val Saint Come SL (unconfirmed)
+LOCATION:Val Saint Come
+DESCRIPTION:FIS race\, women's slalom. It isn't known yet whether Lucia i
+ s entered.\nFIS page: https://www.fis-ski.com/DB/general/results.html?se
+ ctorcode=AL&raceid=133930\nLive timing\, if offered: https://live.fis-sk
+ i.com/al/5821
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-5832-2027-lucia-littlefield@caleb-tracker
+DTSTAMP:20261225T224247Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:⛷️ Lucia: Mont Garceau GS (unconfirmed)
+LOCATION:Mont Garceau
+DESCRIPTION:Entry League\, women's giant slalom. It isn't known yet wheth
+ er Lucia is entered.\nFIS page: https://www.fis-ski.com/DB/general/resul
+ ts.html?sectorcode=AL&raceid=133920\nLive timing\, if offered: https://l
+ ive.fis-ski.com/al/5832
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-5841-2027-lucia-littlefield@caleb-tracker
+DTSTAMP:20261225T224247Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:⛷️ Lucia: Mont Garceau GS (unconfirmed)
+LOCATION:Mont Garceau
+DESCRIPTION:Entry League\, women's giant slalom. It isn't known yet wheth
+ er Lucia is entered.\nFIS page: https://www.fis-ski.com/DB/general/resul
+ ts.html?sectorcode=AL&raceid=133921\nLive timing\, if offered: https://l
+ ive.fis-ski.com/al/5841
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-5871-2027-lucia-littlefield@caleb-tracker
+DTSTAMP:20261225T224247Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:⛷️ Lucia: Smugglers Notch GS (unconfirmed)
+LOCATION:Smugglers Notch Resort
+DESCRIPTION:Junior race\, women's giant slalom. It isn't known yet whethe
+ r Lucia is entered.\nFIS page: https://www.fis-ski.com/DB/general/result
+ s.html?sectorcode=AL&raceid=133411\nLive timing\, if offered: https://li
+ ve.fis-ski.com/al/5871
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-5887-2027-lucia-littlefield@caleb-tracker
+DTSTAMP:20261225T224247Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:⛷️ Lucia: Smugglers Notch GS (unconfirmed)
+LOCATION:Smugglers Notch Resort
+DESCRIPTION:Junior race\, women's giant slalom. It isn't known yet whethe
+ r Lucia is entered.\nFIS page: https://www.fis-ski.com/DB/general/result
+ s.html?sectorcode=AL&raceid=133412\nLive timing\, if offered: https://li
+ ve.fis-ski.com/al/5887
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

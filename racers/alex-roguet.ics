@@ -1,0 +1,249 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//caleb-tracker//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Alex Roguet races
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:STANDARD
+DTSTART:20261101T020000
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+BEGIN:DAYLIGHT
+DTSTART:20260308T020000
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:fis-0780-2027-alex-roguet@caleb-tracker
+DTSTAMP:20261225T224247Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:⛷️ Alex: Proctor SL (unconfirmed)
+LOCATION:Proctor Ski Area
+DESCRIPTION:Junior race\, men's slalom. It isn't known yet whether Alex i
+ s entered.\nFIS page: https://www.fis-ski.com/DB/general/results.html?se
+ ctorcode=AL&raceid=133270\nLive timing\, if offered: https://live.fis-sk
+ i.com/al/0780
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-0824-2027-alex-roguet@caleb-tracker
+DTSTAMP:20261225T224247Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:⛷️ Alex: Waterville Valley GS (unconfirmed)
+LOCATION:Waterville Valley Resort
+DESCRIPTION:FIS Challenge League\, men's giant slalom. It isn't known yet
+  whether Alex is entered.\nFIS page: https://www.fis-ski.com/DB/general/
+ results.html?sectorcode=AL&raceid=133534\nLive timing\, if offered: http
+ s://live.fis-ski.com/al/0824
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-0838-2027-alex-roguet@caleb-tracker
+DTSTAMP:20261225T224247Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:⛷️ Alex: Waterville Valley GS (unconfirmed)
+LOCATION:Waterville Valley Resort
+DESCRIPTION:FIS Challenge League\, men's giant slalom. It isn't known yet
+  whether Alex is entered.\nFIS page: https://www.fis-ski.com/DB/general/
+ results.html?sectorcode=AL&raceid=133535\nLive timing\, if offered: http
+ s://live.fis-ski.com/al/0838
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-0874-2027-alex-roguet@caleb-tracker
+DTSTAMP:20261225T224247Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:⛷️ Alex: Okemo SL (unconfirmed)
+LOCATION:Okemo Mountain Resort
+DESCRIPTION:College race\, men's slalom. It isn't known yet whether Alex 
+ is entered.\nFIS page: https://www.fis-ski.com/DB/general/results.html?s
+ ectorcode=AL&raceid=133251\nLive timing\, if offered: https://live.fis-s
+ ki.com/al/0874
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-0881-2027-alex-roguet@caleb-tracker
+DTSTAMP:20261225T224247Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:⛷️ Alex: Okemo GS (unconfirmed)
+LOCATION:Okemo Mountain Resort
+DESCRIPTION:College race\, men's giant slalom. It isn't known yet whether
+  Alex is entered.\nFIS page: https://www.fis-ski.com/DB/general/results.
+ html?sectorcode=AL&raceid=133253\nLive timing\, if offered: https://live
+ .fis-ski.com/al/0881
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-0900-2027-alex-roguet@caleb-tracker
+DTSTAMP:20261225T224247Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+SUMMARY:⛷️ Alex: West Mountain GS (unconfirmed)
+LOCATION:West Mountain
+DESCRIPTION:FIS Challenge League\, men's giant slalom. It isn't known yet
+  whether Alex is entered.\nFIS page: https://www.fis-ski.com/DB/general/
+ results.html?sectorcode=AL&raceid=133544\nLive timing\, if offered: http
+ s://live.fis-ski.com/al/0900
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fis-0902-2027-alex-roguet@caleb-tracker
+DTSTAMP:20261225T224247Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+SUMMARY:⛷️ Alex: Sunday River GS (unconfirmed)
+LOCATION:Sunday River Resort
+DESCRIPTION:FIS race\, men's giant slalom. It isn't known yet whether Ale
+ x is entered.\nFIS page: https://www.fis-ski.com/DB/general/results.html
+ ?sectorcode=AL&raceid=132571\nLive timing\, if offered: https://live.fis
+ -ski.com/al/0902
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bates-carnival-gs-2027-alex-roguet@caleb-tracker
+DTSTAMP:20261225T224247Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:⛷️ Alex: Bates Carnival GS
+LOCATION:Sunday River\, Newry\, Maine
+DESCRIPTION:Men's giant slalom. Live timing: https://bullitttiming.com/li
+ ve\nAlex's start is confirmed only when the start list is out.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bates-carnival-sl-2027-alex-roguet@caleb-tracker
+DTSTAMP:20261225T224247Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:⛷️ Alex: Bates Carnival SL
+LOCATION:Sunday River\, Newry\, Maine
+DESCRIPTION:Men's slalom. Live timing: https://bullitttiming.com/live\nAl
+ ex's start is confirmed only when the start list is out.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:saint-michael-s-carnival-gs-2027-alex-roguet@caleb-tracker
+DTSTAMP:20261225T224247Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+SUMMARY:⛷️ Alex: Saint Michael's Carnival GS
+LOCATION:Smugglers' Notch\, Jeffersonville\, Vt.
+DESCRIPTION:Men's giant slalom. Live timing: https://bullitttiming.com/li
+ ve\nAlex's start is confirmed only when the start list is out.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:saint-michael-s-carnival-sl-2027-alex-roguet@caleb-tracker
+DTSTAMP:20261225T224247Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:⛷️ Alex: Saint Michael's Carnival SL
+LOCATION:Smugglers' Notch\, Jeffersonville\, Vt.
+DESCRIPTION:Men's slalom. Live timing: https://bullitttiming.com/live\nAl
+ ex's start is confirmed only when the start list is out.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:dartmouth-carnival-gs-2027-alex-roguet@caleb-tracker
+DTSTAMP:20261225T224247Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:⛷️ Alex: Dartmouth Carnival GS
+LOCATION:Dartmouth Skiway\, Lyme\, N.H.
+DESCRIPTION:Men's giant slalom. Live timing: https://bullitttiming.com/li
+ ve\nAlex's start is confirmed only when the start list is out.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:dartmouth-carnival-sl-2027-alex-roguet@caleb-tracker
+DTSTAMP:20261225T224247Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:⛷️ Alex: Dartmouth Carnival SL
+LOCATION:Dartmouth Skiway\, Lyme\, N.H.
+DESCRIPTION:Men's slalom. Live timing: https://bullitttiming.com/live\nAl
+ ex's start is confirmed only when the start list is out.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:uvm-carnival-gs-2027-alex-roguet@caleb-tracker
+DTSTAMP:20261225T224247Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270206
+SUMMARY:⛷️ Alex: UVM Carnival GS
+LOCATION:Stowe Mountain\, Stowe\, Vt.
+DESCRIPTION:Men's giant slalom. Live timing: https://bullitttiming.com/li
+ ve\nAlex's start is confirmed only when the start list is out.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:uvm-carnival-sl-2027-alex-roguet@caleb-tracker
+DTSTAMP:20261225T224247Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:⛷️ Alex: UVM Carnival SL
+LOCATION:Stowe Mountain\, Stowe\, Vt.
+DESCRIPTION:Men's slalom. Live timing: https://bullitttiming.com/live\nAl
+ ex's start is confirmed only when the start list is out.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:middlebury-carnival-sl-2027-alex-roguet@caleb-tracker
+DTSTAMP:20261225T224247Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270220
+SUMMARY:⛷️ Alex: Middlebury Carnival SL
+LOCATION:Middlebury Snowbowl\, Hancock\, Vt.
+DESCRIPTION:Men's slalom. Live timing: https://bullitttiming.com/live\nAl
+ ex's start is confirmed only when the start list is out.\nUVM's site lis
+ ts this a day earlier\; Bates\, Middlebury and FIS agree on this date.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:middlebury-carnival-gs-2027-alex-roguet@caleb-tracker
+DTSTAMP:20261225T224247Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:⛷️ Alex: Middlebury Carnival GS
+LOCATION:Middlebury Snowbowl\, Hancock\, Vt.
+DESCRIPTION:Men's giant slalom. Live timing: https://bullitttiming.com/li
+ ve\nAlex's start is confirmed only when the start list is out.\nUVM's si
+ te lists this a day earlier\; Bates\, Middlebury and FIS agree on this d
+ ate.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:colby-carnival-eisa-championships-gs-2027-alex-roguet@caleb-tracker
+DTSTAMP:20261225T224247Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:⛷️ Alex: Colby Carnival / EISA Championships GS
+LOCATION:Sugarloaf\, Carrabassett Valley\, Maine
+DESCRIPTION:Men's giant slalom. Live timing: https://bullitttiming.com/li
+ ve\nAlex's start is confirmed only when the start list is out.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:colby-carnival-eisa-championships-sl-2027-alex-roguet@caleb-tracker
+DTSTAMP:20261225T224247Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:⛷️ Alex: Colby Carnival / EISA Championships SL
+LOCATION:Sugarloaf\, Carrabassett Valley\, Maine
+DESCRIPTION:Men's slalom. Live timing: https://bullitttiming.com/live\nAl
+ ex's start is confirmed only when the start list is out.
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

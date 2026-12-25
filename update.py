@@ -1,16 +1,19 @@
-"""Refresh data.json and caleb.ics from the FIS and Bates sites. Standard library only.
+"""Refresh every racer's data and calendar from the FIS and Bates sites. Standard library only.
 
-If a source fails or looks wrong, the last good data is kept and the run exits 1.
+racers.json says who is followed. Each racer gets racers/<slug>.json and racers/<slug>.ics, index.json lists
+them all, and season.json keeps the shared race schedule. If a source fails or looks wrong, the last good
+data is kept and the run exits 1.
 """
-import concurrent.futures, csv, datetime as dt, html, io, json, pathlib, re, statistics, sys, urllib.error, urllib.request
+import concurrent.futures, csv, datetime as dt, html, io, json, pathlib, re, statistics, sys, time, urllib.error, urllib.request
 import zoneinfo
 
-import forecast, livefeed
+import forecast, livefeed, trends
 
 HERE = pathlib.Path(__file__).parent
-FIS_ID, FIS_CODE = "263517", "6533896"
+RACERS = json.loads((HERE / "racers.json").read_text())
 FIS = "https://www.fis-ski.com/DB/general/"
-BIO = FIS + f"athlete-biography.html?sectorcode=AL&competitorid={FIS_ID}&type="
+BIO = FIS + "athlete-biography.html?sectorcode=AL&competitorid={}&type="
+RACE = FIS + "results.html?sectorcode=AL&raceid="
 BATES = "https://gobatesbobcats.com/sports/alpine-skiing/schedule/2027"
 LIVE = "https://bullitttiming.com/live"
 SEASON_START = "2026-07-01"
@@ -21,33 +24,46 @@ BEST_OF = {"SL": 3, "GS": 3}
 # FIS calendar entries for this season's carnivals.
 EVENTS = {"Bates": "63734", "Saint Michael's": "63720", "Dartmouth": "63430", "UVM": "63663",
           "Middlebury": "63632", "Colby": "63731"}
-# Last season's race whose field stands in until the start list is out (dates of races Caleb entered).
-STAND_IN = {("Bates", "GS"): "2026-01-17", ("Bates", "SL"): "2026-01-16",
-            ("Saint Michael's", "GS"): "2026-01-22", ("Saint Michael's", "SL"): "2026-01-23",
-            ("Dartmouth", "GS"): "2026-01-30", ("Dartmouth", "SL"): "2026-01-31",
-            ("UVM", "GS"): "2026-02-05", ("UVM", "SL"): "2026-02-06",
-            ("Middlebury", "GS"): "2026-02-20", ("Middlebury", "SL"): "2026-02-21",
-            ("Colby", "GS"): "2026-02-20", ("Colby", "SL"): "2026-02-21"}
-# Recent fields that stand in for other races' start lists (dates of races Caleb entered).
-OPEN_STAND_IN = {"SL": "2026-12-22", "GS": "2026-12-20"}
-# New England and New York hills, as the FIS calendar spells them.
+# FIS race ids whose fields stand in until the start list is out: last season's carnivals, and recent
+# FIS and NorAm races for everything else.
+STAND_IN = {
+    "M": {("Bates", "GS"): "128592", ("Bates", "SL"): "128594", ("Saint Michael's", "GS"): "129608",
+          ("Saint Michael's", "SL"): "129610", ("Dartmouth", "GS"): "129350", ("Dartmouth", "SL"): "129352",
+          ("UVM", "GS"): "128618", ("UVM", "SL"): "128620", ("Middlebury", "GS"): "128296",
+          ("Middlebury", "SL"): "128294", ("Colby", "GS"): "128296", ("Colby", "SL"): "128294",
+          ("FIS", "GS"): "133452", ("FIS", "SL"): "135925", ("NAC", "GS"): "131109", ("NAC", "SL"): "131112"},
+    "W": {("Bates", "GS"): "128593", ("Bates", "SL"): "128595", ("Saint Michael's", "GS"): "129609",
+          ("Saint Michael's", "SL"): "129611", ("Dartmouth", "GS"): "129351", ("Dartmouth", "SL"): "129353",
+          ("UVM", "GS"): "128619", ("UVM", "SL"): "128621", ("Middlebury", "GS"): "128295",
+          ("Middlebury", "SL"): "128293", ("Colby", "GS"): "128295", ("Colby", "SL"): "128293",
+          ("FIS", "GS"): "135927", ("FIS", "SL"): "132570"}}
+# Hills in New England, New York and Quebec, as the FIS calendar spells them.
 HILLS = re.compile("Proctor|Burke|Waterville|Okemo|Sunday River|Sugarloaf|Stowe|Smugg|Sugarbush|Stratton|Killington|Pico"
                    "|Cannon|Cranmore|Attitash|Wildcat|Loon|Gunstock|Sunapee|Pats Peak|Dartmouth|Saskadena|Suicide|Whaleback"
                    "|Middlebury|Bromley|Mount Snow|Mad River|Cochran|Jiminy|Berkshire East|Wachusett|Whiteface|Gore|West Mountain"
-                   "|Titcomb|Black Mountain|Shawnee Peak|Pleasant Mountain|Mount Abram|Mt\\.? Abram")
+                   "|Camp Fortune|Stoneham|Ste-Marie|Le Relais|Tremblant|Saint-Sauveur|Massif|Sainte-Anne|Val St|Val Saint"
+                   "|Owl|Bromont|Orford|Sutton|Garceau|Titcomb|Black Mountain|Shawnee Peak|Pleasant Mountain|Mount Abram|Mt\\.? Abram")
 LEVELS = {"FIS": "FIS race", "UNI": "College race", "CHL": "FIS Challenge League", "NAC": "NorAm Cup",
-          "ENL": "Entry League", "NJR": "Junior race"}
-LIKELY = ("FIS", "UNI", "CHL")
-FLOOR = {"FIS Challenge League": 40.0}    # minimum race penalty where it isn't the usual 23
+          "ENL": "Entry League", "NJR": "Junior race", "NC": "National Championships"}
+USUAL = ("FIS", "UNI", "CHL")
+# Minimum race penalty and the points added afterwards, where they aren't the usual 23 and 8.
+RULES = {"CHL": (40.0, 8.0), "NAC": (15.0, 0.0)}
+RULE = (forecast.MIN_PENALTY, forecast.ADDER)
 SOON = 21                                 # days ahead that unconfirmed races enter the calendar feed
 EASTERN = zoneinfo.ZoneInfo("America/New_York")
 
 
 def get(url, raw=False):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; race-tracker)"})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        data = r.read()
-        return data if raw else data.decode("utf-8", "replace")
+    for wait in (5, 20, None):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                data = r.read()
+                return data if raw else data.decode("utf-8", "replace")
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or wait is None:
+                raise
+            time.sleep(wait)  # asked to slow down
 
 
 def cells(row):
@@ -60,7 +76,8 @@ def rows(page):
     return re.findall(r'(?s)<a class="table-row[^"]*".*?</a>', page)
 
 
-def parse_results(page):
+def parse_results(page, fis_id):
+    """Every race on an athlete's results page, newest first, without downhill and super-G training runs."""
     out = []
     for row in rows(page):
         rid, c = re.search(r"raceid=(\d+)", row), cells(row)
@@ -69,38 +86,55 @@ def parse_results(page):
         if not (rid and date and disc):
             continue
         d, m, y = date.split("-")
-        after = c[len(c) - 1 - c[::-1].index(next(k for k, v in DISC.items() if v == disc)) + 1:]
-        pos = after[0] if after else ""
+        k = [i for i, x in enumerate(c) if x in DISC]
+        after, cat = c[k[-1] + 1:], c[k[0] + 1] if len(c) > k[0] + 1 else ""
+        if cat == "TRA":
+            continue
+        nation = re.search(r'country__name-short">\s*(\w+)', row)
         pts = next((float(x) for x in after[1:] if re.fullmatch(r"\d+\.\d\d", x)), None)
-        out.append({"id": rid[1], "date": f"{y}-{m}-{d}", "place": c[c.index(date) + 1], "disc": disc,
-                    "pos": pos, "points": pts,
-                    "url": FIS + f"results.html?sectorcode=AL&competitorid={FIS_ID}&raceid={rid[1]}"})
+        out.append({"id": rid[1], "date": f"{y}-{m}-{d}", "place": c[c.index(date) + 1], "nation": nation[1] if nation else "",
+                    "cat": cat, "disc": disc, "pos": after[0] if after else "", "points": pts, "bio": pts,
+                    "url": FIS + f"results.html?sectorcode=AL&competitorid={fis_id}&raceid={rid[1]}"})
     return out
 
 
-def parse_race(page, points=None, disc=None):
-    """Finishers, Caleb's gap and points, and the race penalty (the winner's points).
+def seconds(text):
+    return sum(float(x) * 60 ** k for k, x in enumerate(reversed(text.split(":"))))
 
-    The last number in a row is the points that count for the list. It includes the category
-    adder (8 for college and FIS races), which the athlete page leaves out for 2025/26.
+
+def parse_race(page, points, disc, codes):
+    """What one results page says about each racer in codes: {code: {of, penalty, par, behind, points, run1, run2, ...}}.
+
+    The last number in a row is the points that count for the list. It includes the category adder (8 for
+    college and FIS races), which the athlete page leaves out for 2025/26. The penalty is the winner's
+    points. par is how far above their list points the field scored, at the median.
     """
-    out = {"of": 0, "behind": None, "penalty": None, "points": None}
-    over = []
+    done, over, penalty, mine = [], [], None, {}
     for row in rows(page):
         c = cells(row)
         times = [x for x in c if re.fullmatch(r"(\d+:)?\d+\.\d\d", x)]
         if "competitorid=" not in row or not c or not c[0].isdigit() or not times:
             continue
-        out["of"] += 1
-        code = next((x for x in c if points and re.fullmatch(r"\d{5,8}", x) and x in points), None)
-        if code and code != FIS_CODE and points[code].get(disc) and ":" not in times[-1]:
-            over.append(float(times[-1]) - points[code][disc])
-        if c[0] == "1" and out["penalty"] is None and ":" not in times[-1]:
-            out["penalty"] = float(times[-1])
-        if FIS_CODE in c:
-            out["behind"] = next((x for x in c if x.startswith("+")), None)
-            out["points"] = float(times[-1]) if ":" not in times[-1] else None
-    out["par"] = round(statistics.median(over), 1) if len(over) > 9 else None
+        code = next((x for x in c if re.fullmatch(r"\d{5,8}", x)), None)
+        scored = float(times[-1]) if ":" not in times[-1] and len(times) > 1 else None
+        if scored is not None and points.get(code, {}).get(disc):
+            over.append((code, scored - points[code][disc]))
+        if c[0] == "1" and penalty is None:
+            penalty = scored
+        runs = [seconds(t) for t in times[:2]] if len(times) > 3 or len(times) == 3 and ":" in times[2] else None
+        done.append(runs)
+        if code in codes:
+            mine[code] = {"behind": next((x for x in c if x.startswith("+")), None), "points": scored, "runs": runs}
+    split = [r for r in done if r]
+    out = {}
+    for code in codes:
+        m = mine.get(code, {})
+        rest = [x for k, x in over if k != code]
+        out[code] = {"of": len(done), "penalty": penalty, "par": round(statistics.median(rest), 1) if len(rest) > 9 else None,
+                     "behind": m.get("behind"), "points": m.get("points")}
+        if m.get("runs"):
+            out[code].update(run1=1 + sum(r[0] < m["runs"][0] - 1e-6 for r in split),
+                             run2=1 + sum(r[1] < m["runs"][1] - 1e-6 for r in split), split=len(split))
     return out
 
 
@@ -119,7 +153,7 @@ def clock(hhmm):
 
 
 def parse_event(page):
-    """Men's races of one FIS event: [{date, disc, codex, id}]"""
+    """Races of one FIS event: [{date, disc, codex, id, sex, level}]"""
     page = re.sub(r"(?s)<!--.*?-->", "", page)
     page = page[page.index('id="eventdetailscontent"'):]
     out = []
@@ -127,9 +161,10 @@ def parse_event(page):
         date, rid = re.search(r'data-date="(\d{4}-\d\d-\d\d)"', row), re.search(r"raceid=(\d+)", row)
         words = [w.strip() for w in re.sub(r"<[^>]+>", "|", row).split("|") if w.strip()]
         disc, codex = next((DISC[w] for w in words if w in DISC), None), next((w for w in words if re.fullmatch(r"\d{4}", w)), None)
-        if date and rid and disc and codex and "M" in words:
-            race = {"date": date[1], "disc": disc, "codex": codex, "id": rid[1],
-                    "level": next((w for w in words if re.fullmatch(r"[A-Z]{3}", w) and w not in ("USA",)), "")}
+        sex = next((w for w in words if w in ("M", "W")), None)
+        if date and rid and disc and codex and sex:
+            race = {"date": date[1], "disc": disc, "codex": codex, "id": rid[1], "sex": sex,
+                    "level": next((w for w in words if w in LEVELS or w == "TRA"), "")}
             time = re.search(r'data-time="(\d\d:\d\d)', row)
             if time and time[1] != "00:00":
                 race["time"] = clock(time[1])
@@ -150,48 +185,51 @@ def parse_calendar(page):
     return out
 
 
-def load_points(list_name, list_id):
-    """Everyone's official slalom and giant slalom points, downloaded once per FIS list."""
+def load_points(name, list_id):
+    """The official list, downloaded once per FIS list: everyone's slalom and giant slalom points by sex, and
+    all the figures and ranks of the racers followed here."""
     path = HERE / "points.json"
     old = json.loads(path.read_text()) if path.exists() else {}
-    if old.get("list") == list_name:
-        return old["men"]
+    codes = {r["code"] for r in RACERS}
+    if old.get("list") == name and set(old.get("followed", [])) == codes:
+        return old
     raw = get(f"https://www.fis-ski.com/DB/fis_athletes/ajax/fispointslistfunctions/export_fispointslist.html"
               f"?export_csv=true&sectorcode=AL&seasoncode=2027&listid={list_id}")
-    men = {}
+    out = {"list": name, "followed": sorted(codes), "racers": {}, "M": {}, "W": {}}
     for row in csv.DictReader(io.StringIO(raw.lstrip("\ufeff"))):
-        if row["Gender"] == "M" and (row["SLpoints"] or row["GSpoints"]):
-            men[row["Fiscode"]] = {"name": f"{row['Firstname']} {row['Lastname'].title()}", "nation": row["Nationcode"],
-                                   **{d: float(row[d + "points"]) for d in ("SL", "GS") if row[d + "points"]}}
-    if len(men) < 3000:
-        raise ValueError(f"only {len(men)} men in the points list")
-    path.write_text(json.dumps({"list": list_name, "men": men}, ensure_ascii=False, separators=(",", ":")) + "\n")
-    return men
+        if row["Gender"] in out and (row["SLpoints"] or row["GSpoints"]):
+            out[row["Gender"]][row["Fiscode"]] = {
+                "name": f"{row['Firstname']} {row['Lastname'].title()}",
+                **{d: float(row[d + "points"]) for d in ("SL", "GS") if row[d + "points"]}}
+        if row["Fiscode"] in codes:
+            out["racers"][row["Fiscode"]] = {
+                d: {"official": float(row[d + "points"]), "rank": int(row[d + "pos"]) if row[d + "pos"].isdigit() else None}
+                for d in ("SL", "GS", "SG", "DH") if row[d + "points"]}
+    if min(len(out["M"]), len(out["W"])) < 2000:
+        raise ValueError(f"only {len(out['M'])} men and {len(out['W'])} women in the points list")
+    path.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n")
+    return out
 
 
-def parse_points(page):
-    body = page[page.index('id="fis-points-body"'):]
-    c = cells(rows(body)[0])
-    pts = {}
-    for i, x in enumerate(c):
-        if x in ("SL", "GS", "DH", "SG") and re.fullmatch(r"\d+\.\d\d", c[i + 1]):
-            pts[x] = {"official": float(c[i + 1]), "rank": int(c[i + 2]) if c[i + 2].isdigit() else None}
-    return c[0], pts, re.search(r"listid=(\d+)", rows(body)[0])[1]
+def current_list():
+    """Name and id of the newest published list, from any athlete's page."""
+    page = get(BIO.format(next(r["id"] for r in RACERS if r["slug"] == "caleb-stefanakos")) + "fispoints")
+    row = rows(page[page.index('id="fis-points-body"'):])[0]
+    return cells(row)[0], re.search(r"listid=(\d+)", row)[1]
 
 
 def parse_schedule(page):
-    seen, out = set(), []
+    """Carnival races from the Bates schedule: [{date, event, disc, sexes, place}]"""
+    out = {}
     for block in re.findall(r'(?s)<script[^>]*application/ld\+json[^>]*>(.*?)</script>', page):
         data = json.loads(block)
         for e in data if isinstance(data, list) else [data]:
             m = re.fullmatch(r"\s*(?:At|Vs\.?)?\s*(.+?) \(((?:Wo)?[Mm]en's )?(Giant Slalom|Slalom)\)(.*)", e.get("name", ""))
-            if not m or (m[2] or "").startswith("Wo"):
+            if not m:
                 continue
             date, time = e["startDate"].split("T")
-            if (date, m[3]) in seen:
-                continue
-            seen.add((date, m[3]))
-            race = {"date": date, "event": m[1].strip(), "disc": DISC[m[3]],
+            sexes = {"M": "M", "W": "W"}.get((m[2] or "").strip()[:1], "MW")
+            race = {"date": date, "event": m[1].strip(), "disc": DISC[m[3]], "sexes": sexes,
                     "place": e["location"]["name"].replace(" | ", ", ").strip()}
             if "Regional" in m[4] or "Colby" in m[1]:
                 race["event"] = "Colby Carnival / EISA Championships"
@@ -199,8 +237,8 @@ def parse_schedule(page):
                 race["note"] = "UVM's site lists this a day earlier; Bates, Middlebury and FIS agree on this date."
             if time[:5] != "00:00":
                 race["time"] = clock(time[:5])
-            out.append(race)
-    return sorted(out, key=lambda r: r["date"])
+            out.setdefault((date, m[3], sexes), race)
+    return sorted(out.values(), key=lambda r: r["date"])
 
 
 def scores(results, disc):
@@ -210,6 +248,8 @@ def scores(results, disc):
 
 def project(points, results):
     for d in ("SL", "GS"):
+        if d not in points:
+            continue
         p, s, need = points[d], scores(results, d), BEST_OF[d]
         got = len(s)
         p["projected"] = round(forecast.list_points(p["official"], s) + 1e-9, 2)
@@ -228,16 +268,34 @@ def project(points, results):
             p["penalty"] = round(sum(pens) / len(pens), 2)
 
 
-def form(results, disc, official):
-    """How often Caleb fails to score, and how Caleb does against par, both pulled toward the field's average
-    because a few races say little."""
-    seen = [r for r in results if r["disc"] == disc and not r["pos"].startswith("DNS")
-            and r["date"] >= str(dt.date.fromisoformat(results[0]["date"]) - dt.timedelta(365))]
-    lost = sum(r["points"] is None for r in seen)
-    fail = (lost + 10 * forecast.fail_rate(disc, official)) / (len(seen) + 10)
+def form(results, disc, official, sex):
+    """How often this racer fails to score, over their whole career, and how they do against par this season.
+    Both are pulled toward the average, because a few races say little."""
+    seen = [r for r in results if r["disc"] == disc and not r["pos"].startswith("DNS")]
+    fail = (sum(r["points"] is None for r in seen) + forecast.PRIOR * forecast.OWN_FAIL[sex][disc]) / (len(seen) + forecast.PRIOR)
     vs = [r["points"] - official - r["par"] for r in results
           if r["disc"] == disc and r["points"] is not None and r.get("par") is not None and r["date"] >= SEASON_START]
-    return round(fail, 3), round(sum(vs) / (len(vs) + 6), 1), len(seen), lost
+    return round(fail, 3), round(sum(vs) / (len(vs) + 6), 1)
+
+
+def suits(racer, results, race):
+    """Whether a race outside the carnivals is one this racer plausibly enters: (likely, reason if not)."""
+    year = str(dt.date.today() - dt.timedelta(365))
+    past = [r for r in results if r["date"] >= year]
+    levels, places = {r["cat"] for r in past}, [r["nation"] for r in past]
+    if not any(r["disc"] == race["disc"] for r in past):
+        return False, None
+    if race["level"] == "NJR" and racer["born"] < 2006:
+        return False, "Too old this season"
+    if race["level"] == "UNI" and not racer["carnivals"]:
+        return sum(r["cat"] == "UNI" for r in past) > 1, None
+    if race["level"] not in USUAL and race["level"] not in levels:
+        return False, None
+    if race["level"] != "NAC" and (not race["near"] or race["nation"] != "USA" and race["nation"] not in places):
+        return False, None
+    if race["level"] != "NAC" and sum(bool(HILLS.search(r["place"])) for r in past) < len(past) / 2:
+        return False, None
+    return True, None
 
 
 def host(race):
@@ -253,7 +311,8 @@ def feed_for(codex):
         raise
 
 
-def ics(data):
+def ics(races, racer, stamp):
+    first = racer["name"].split()[0]
     esc = lambda s: s.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
     def fold(line):
         out, cur = [], ""
@@ -262,48 +321,89 @@ def ics(data):
                 out.append(cur); cur = " "
             cur += ch
         return "\r\n".join(out + [cur])
-    stamp = dt.datetime.fromisoformat(data["updated"]).strftime("%Y%m%dT%H%M%SZ")
     L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//caleb-tracker//EN", "CALSCALE:GREGORIAN",
-         "X-WR-CALNAME:Caleb Stefanakos races", "REFRESH-INTERVAL;VALUE=DURATION:PT6H", "X-PUBLISHED-TTL:PT6H",
+         f"X-WR-CALNAME:{racer['name']} races", "REFRESH-INTERVAL;VALUE=DURATION:PT6H", "X-PUBLISHED-TTL:PT6H",
          "BEGIN:VTIMEZONE", "TZID:America/New_York",
          "BEGIN:STANDARD", "DTSTART:20261101T020000", "TZOFFSETFROM:-0400", "TZOFFSETTO:-0500",
          "RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU", "END:STANDARD",
          "BEGIN:DAYLIGHT", "DTSTART:20260308T020000", "TZOFFSETFROM:-0500", "TZOFFSETTO:-0400",
          "RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU", "END:DAYLIGHT", "END:VTIMEZONE"]
-    limit = str(dt.datetime.fromisoformat(data["updated"]).date() + dt.timedelta(SOON))
-    maybe = [e for e in data["extras"] if e.get("entered")
-             or (not e["other"] and e.get("entered") is not False and e["date"] <= limit)]
-    for r in sorted(data["schedule"] + maybe, key=lambda r: r["date"]):
+    # Caleb's feed came first, so its event ids carry no name.
+    tail = "@caleb-tracker" if racer["slug"] == "caleb-stefanakos" else f"-{racer['slug']}@caleb-tracker"
+    kind = {"M": "Men's", "W": "Women's"}[racer["sex"]]
+    for r in sorted(races, key=lambda r: r["date"]):
         extra = "level" in r
         day = dt.date.fromisoformat(r["date"])
         # Keyed on race, not date, so a moved race updates in place instead of duplicating.
-        uid = re.sub(r"\W+", "-", f"{r['event']}-{r['disc']}-2027".lower()) + "@caleb-tracker"
-        if extra:
-            uid = f"fis-{r['codex']}-2027@caleb-tracker"
+        uid = f"fis-{r['codex']}-2027" if extra else re.sub(r"\W+", "-", f"{r['event']}-{r['disc']}-2027".lower())
         if r.get("time"):
             t = dt.datetime.combine(day, dt.datetime.strptime(r["time"], "%I:%M %p").time())
             when = [f"DTSTART;TZID=America/New_York:{t:%Y%m%dT%H%M%S}",
                     f"DTEND;TZID=America/New_York:{t + dt.timedelta(hours=4):%Y%m%dT%H%M%S}"]
         else:
             when = [f"DTSTART;VALUE=DATE:{day:%Y%m%d}", f"DTEND;VALUE=DATE:{day + dt.timedelta(1):%Y%m%d}"]
-        note = f"Men's {NAMES[r['disc']]}. Live timing: {LIVE}\nCaleb's start is confirmed only when the start list is out."
-        title = f"⛷️ Caleb: {r['event']} {r['disc']}"
+        title = f"⛷️ {first}: {r['event']} {r['disc']}"
+        note = f"{kind} {NAMES[r['disc']]}. Live timing: {LIVE}\n{first}'s start is confirmed only when the start list is out."
         if extra:
             title += "" if r.get("entered") else " (unconfirmed)"
-            note = (f"{r['level']}, men's {NAMES[r['disc']]}. " + ("Caleb is on the start list." if r.get("entered")
-                    else "It isn't known yet whether Caleb is entered.") + f"\nFIS page: {r['fis']}\n"
+            note = (f"{LEVELS[r['level']]}, {kind.lower()} {NAMES[r['disc']]}. " + (f"{first} is on the start list." if r.get("entered")
+                    else f"It isn't known yet whether {first} is entered.") + f"\nFIS page: {r['fis']}\n"
                     f"Live timing, if offered: https://live.fis-ski.com/al/{r['codex']}")
         if r.get("note"):
             note += "\n" + r["note"]
-        L += ["BEGIN:VEVENT", "UID:" + uid, "DTSTAMP:" + stamp, *when,
+        L += ["BEGIN:VEVENT", "UID:" + uid + tail, "DTSTAMP:" + stamp, *when,
               "SUMMARY:" + esc(title), "LOCATION:" + esc(r["place"]),
               "DESCRIPTION:" + esc(note), "TRANSP:TRANSPARENT", "END:VEVENT"]
     return "\r\n".join(fold(x) for x in L + ["END:VCALENDAR"]) + "\r\n"
 
 
+def load(name):
+    path = HERE / name
+    return json.loads(path.read_text()) if path.exists() else {}
+
+
+def fetch_results(racer, old, lists, pages):
+    """All of one racer's results, with race details. Details of races over ten days old are fetched once."""
+    rs = parse_results(get(BIO.format(racer["id"]) + "result&limit=1000"), racer["id"])
+    if len(rs) < 0.9 * len(old):
+        raise ValueError(f"only {len(rs)} results, {len(old)} before")
+    known, today = {r["id"]: r for r in old if "of" in r}, dt.date.today()
+    for r in rs:
+        k = known.get(r["id"])
+        if k and (today - dt.date.fromisoformat(r["date"])).days >= 10:
+            r.update({x: k[x] for x in ("of", "behind", "penalty", "points", "par", "run1", "run2", "split") if x in k})
+        else:
+            pages.setdefault((r["id"], r["disc"]), []).append((racer, r))
+    return rs
+
+
+def fill_details(pages, lists):
+    """Read each race page once, for every followed racer in it."""
+    def one(item):
+        (rid, disc), entries = item
+        sex = entries[0][0]["sex"]
+        try:
+            return entries, parse_race(get(RACE + rid), lists[sex], disc, {x["code"] for x, _ in entries}), None
+        except Exception as e:
+            return entries, {}, f"race {rid}: {type(e).__name__}: {e}"
+    bad = []
+    with concurrent.futures.ThreadPoolExecutor(5) as pool:
+        for entries, found, error in pool.map(one, pages.items()):
+            if error:
+                bad.append(error)
+            for racer, r in entries:
+                d = found.get(racer["code"], {})
+                if r["date"] < SEASON_START:
+                    d.pop("par", None)  # today's list says nothing about an old field
+                r.update({k: v for k, v in d.items() if k != "points" or v is not None})
+    return bad
+
+
 def main():
-    path = HERE / "data.json"
-    old = json.loads(path.read_text()) if path.exists() else {}
+    now = dt.datetime.now(dt.timezone.utc)
+    today = now.astimezone(EASTERN).date()
+    season, index = load("season.json"), load("index.json")
+    old = {r["slug"]: load(f"racers/{r['slug']}.json") for r in RACERS}
     problems = []
 
     def attempt(name, fn, fallback):
@@ -315,30 +415,13 @@ def main():
                 raise
             return fallback
 
-    def results():
-        rs = parse_results(get(BIO + "result"))
-        if len(rs) < 10:
-            raise ValueError(f"only {len(rs)} results")
-        known = {r["id"]: r for r in old.get("results", []) if "par" in r}
-        today = dt.date.today()
-
-        def detail(r):
-            k, recent = known.get(r["id"]), (today - dt.date.fromisoformat(r["date"])).days < 10
-            if k and not recent:
-                return {x: k.get(x) for x in ("of", "behind", "penalty", "points", "par")}
-            return parse_race(get(r["url"]), men, r["disc"])
-
-        rs, rest = rs[:25], rs[25:]
-        with concurrent.futures.ThreadPoolExecutor(4) as pool:
-            for r, extra in zip(rs, pool.map(detail, rs)):
-                r.update({x: v for x, v in extra.items() if x != "points" or v is not None})
-        return rs + rest
-
-    def points():
-        name, p, list_id = parse_points(get(BIO + "fispoints"))
-        if not {"SL", "GS"} <= p.keys():
-            raise ValueError("SL or GS missing")
-        return [name, p, load_points(name, list_id)]
+    lists = attempt("points", lambda: load_points(*current_list()), load("points.json") or None)
+    pages, results = {}, {}
+    with concurrent.futures.ThreadPoolExecutor(6) as pool:
+        jobs = {r["slug"]: pool.submit(fetch_results, r, old[r["slug"]].get("results", []), lists, pages) for r in RACERS}
+        for slug, job in jobs.items():
+            results[slug] = attempt("results of " + slug, job.result, old[slug].get("results", []))
+    problems += fill_details(pages, lists)
 
     def schedule():
         s = parse_schedule(get(BATES))
@@ -346,167 +429,221 @@ def main():
             raise ValueError(f"only {len(s)} races")
         return s
 
-    stored = HERE / "points.json"
-    name, pts, men = attempt("points", points, [old["list"]["name"], old["points"],
-                                                json.loads(stored.read_text())["men"]] if old and stored.exists() else None)
-    res = attempt("results", results, old.get("results"))
-    sched = attempt("schedule", schedule, old.get("schedule"))
-    pts = {k: {"official": v["official"], "rank": v["rank"]} for k, v in pts.items()}
-    now = dt.datetime.now(dt.timezone.utc)
-    today = now.astimezone(EASTERN).date()
-    before = {(r["date"], r["disc"]): r for r in old.get("schedule", []) + old.get("extras", [])}
-
     def fis_races(eid):
         return parse_event(get(FIS + f"event-details.html?sectorcode=AL&eventid={eid}&seasoncode=2027"))
 
+    raw = attempt("schedule", schedule, season.get("bates"))
+    sched = [{**{k: v for k, v in r.items() if k != "sexes"}, "sex": x} for r in raw for x in r["sexes"]]
+
     def add_codes():
-        need = {host(r) for r in sched if host(r) and r["date"] >= str(today)}
-        got = {}
+        need = sorted({host(r) for r in sched if host(r) and r["date"] >= str(today)})
         with concurrent.futures.ThreadPoolExecutor(3) as pool:
-            for h, races in zip(need, pool.map(lambda h: fis_races(EVENTS[h]), need)):
-                got.update({(h, x["date"], x["disc"]): x for x in races})
-        for r in sched:
-            x = got.get((host(r), r["date"], r["disc"]))
-            if x:
-                r["codex"], r["fis"] = x["codex"], FIS + f"results.html?sectorcode=AL&raceid={x['id']}"
-                if "time" in x:
-                    r.setdefault("time", x["time"])
-        return True
+            return {f"{h} {x['date']} {x['disc']} {x['sex']}": x
+                    for h, races in zip(need, pool.map(lambda h: fis_races(EVENTS[h]), need)) for x in races}
 
-    def keep_codes():
-        for r in sched:
-            k = before.get((r["date"], r["disc"]), {})
-            r.update({x: k[x] for x in ("codex", "fis", "time") if x in k and x not in r})
-
-    attempt("FIS codes", add_codes, True)
-    keep_codes()
+    codes = {**season.get("codes", {}), **attempt("FIS codes", add_codes, {})}
+    for r in sched:
+        x = codes.get(f"{host(r)} {r['date']} {r['disc']} {r['sex']}")
+        if x:
+            r["codex"], r["fis"] = x["codex"], RACE + x["id"]
+            if "time" in x:
+                r.setdefault("time", x["time"])
 
     def extras():
-        """Every other men's slalom and giant slalom on the FIS calendar in the Northeast.
-
-        Marked "other", and left out of the calendar feed: NorAm and Entry League races, which Caleb hasn't
-        entered in the past year, and junior races, which in 2026/27 are for those born in 2006 or later."""
-        checked = old.get("extras_checked")
-        if checked and (now - dt.datetime.fromisoformat(checked)).total_seconds() < 20 * 3600:
-            return [checked, [e for e in old["extras"] if e["date"] >= str(today)]]
-        busy = {r["date"] for r in sched}
+        """Every other race on the FIS calendar in the Northeast, and NorAm races anywhere in the US and Canada."""
         months = sorted({(today + dt.timedelta(d)).strftime("%m-%Y") for d in range(0, 130, 7)
                          if (today + dt.timedelta(d)).month in (1, 2, 3, 4, 11, 12)})
-        url = ("https://www.fis-ski.com/DB/alpine-skiing/calendar-results.html?sectorcode=AL&seasoncode=2027"
-               "&nationcode=USA&gendercode=M&seasonmonth=")
-        with concurrent.futures.ThreadPoolExecutor(3) as pool:
-            events = {e[0]: e for page in pool.map(lambda m: get(url + m), months) for e in parse_calendar(page)
-                      if e[0] not in EVENTS.values() and HILLS.search(e[2]) and re.search(r"(SL|GS)\b", e[3])}
+        url = "https://www.fis-ski.com/DB/alpine-skiing/calendar-results.html?sectorcode=AL&seasoncode=2027"
+        asks = [(n, g, m) for n in ("USA", "CAN") for g in "MW" for m in months]
+        with concurrent.futures.ThreadPoolExecutor(4) as pool:
+            found = pool.map(lambda a: parse_calendar(get(f"{url}&nationcode={a[0]}&gendercode={a[1]}&seasonmonth={a[2]}")), asks)
+            events = {e[0]: (e[2], n) for (n, _, _), page in zip(asks, found) for e in page
+                      if e[0] not in EVENTS.values() and (HILLS.search(e[2]) or "NAC" in e[3])}
             races = list(pool.map(fis_races, events))
-        found = {}
-        for (_, _, place, _), rs in zip(events.values(), races):
+        out = {}
+        for (place, nation), rs in zip(events.values(), races):
+            near = bool(HILLS.search(place))
             for x in rs:
-                if x["disc"] not in BEST_OF or x["date"] < str(today) or x["date"] in busy or x["level"] not in LEVELS:
+                if x["date"] < str(today) or x["level"] not in LEVELS or not near and x["level"] != "NAC":
                     continue
                 name = re.sub(r" (Resort|Ski Area|Mountain Resort|Ski Resort)?( / .*)?$", "", place).strip() or place
-                found[x["codex"]] = {"date": x["date"], "event": name, "disc": x["disc"], "place": place, "codex": x["codex"],
-                                     "level": LEVELS[x["level"]], "other": x["level"] not in LIKELY,
-                                     **({"time": x["time"]} if "time" in x else {}),
-                                     "fis": FIS + f"results.html?sectorcode=AL&raceid={x['id']}"}
+                out[x["codex"], x["date"]] = {
+                    "date": x["date"], "event": name, "disc": x["disc"], "sex": x["sex"], "place": place, "nation": nation,
+                    "near": near, "codex": x["codex"], "level": x["level"], **({"time": x["time"]} if "time" in x else {}),
+                    "fis": RACE + x["id"]}
         if not events:
-            raise ValueError("no Northeast events on the FIS calendar")
-        return [now.isoformat(timespec="seconds"), sorted(found.values(), key=lambda e: (e["date"], e["codex"]))]
+            raise ValueError("no events on the FIS calendar")
+        return sorted(out.values(), key=lambda e: (e["date"], e["codex"]))
 
-    checked, extra = attempt("extra races", extras, [old.get("extras_checked"), old.get("extras", [])])
+    checked, extra = season.get("checked"), season.get("extras", [])
+    if not checked or (now - dt.datetime.fromisoformat(checked)).total_seconds() > 20 * 3600:
+        fresh = attempt("extra races", extras, False)
+        if fresh is not False:
+            checked, extra = now.isoformat(timespec="seconds"), fresh
+    extra = [e for e in extra if e["date"] >= str(today)]
+    busy = {(r["date"], r["sex"]) for r in sched}
 
-    # Start lists and running results from the FIS live feed.
-    live = []
+    # Start lists and running results from the FIS live feed, once per race.
+    feeds = {}
     for r in sched + extra:
-        for x in ("entered", "field", "forecast", "favorites"):
-            r.pop(x, None)
-        days = (dt.date.fromisoformat(r["date"]) - today).days
-        if not r.get("codex") or not -2 <= days <= 2 or r["disc"] not in BEST_OF:
-            continue
-        if any(x["date"] == r["date"] and x["disc"] == r["disc"] for x in res):
-            continue
-        feed = attempt("live feed " + r["codex"], lambda: feed_for(r["codex"]), False)
-        if not feed or not feed["starters"] or feed["date"] != r["date"]:
-            continue
-        r["entered"], r["starters"] = FIS_CODE in feed["starters"], feed["starters"]
-        first = feed["runs"][0].get(FIS_CODE)
-        if not r["entered"] or days > 0:
-            continue
-        table = {c: v.get(r["disc"]) for c, v in men.items()}
-        st = livefeed.standing(feed, table, r["disc"], FLOOR.get(r.get("level"), forecast.MIN_PENALTY))
+        if r.get("codex") and -2 <= (dt.date.fromisoformat(r["date"]) - today).days <= 2 and r["disc"] in BEST_OF:
+            feed = attempt("live feed " + r["codex"], lambda: feed_for(r["codex"]), False)
+            if feed and feed["starters"] and feed["date"] == r["date"]:
+                feeds[r["codex"]] = feed
+
+    def rule(r):
+        return RULES.get(r.get("level"), RULE)
+
+    def live_entry(r, code):
+        feed = feeds[r["codex"]]
+        table = {c: v.get(r["disc"]) for c, v in lists[r["sex"]].items()}
+        st = livefeed.standing(feed, table, r["disc"], *rule(r))
         entry = {"date": r["date"], "event": r["event"], "disc": r["disc"], "url": "https://live.fis-ski.com/al/" + r["codex"]}
+        size, first = len(entry), feed["runs"][0].get(code)
         if first and first[1]:
             times = [t for s, t in feed["runs"][0].values() if s == "finish" and t]
             entry["run1"] = {"place": 1 + sum(t < first[1] for t in times), "of": len(times)}
-        if st and FIS_CODE in st["points"]:
-            entry.update(place=st["place"][FIS_CODE], of=st["of"], points=st["points"][FIS_CODE], penalty=st["penalty"])
-        elif any(run.get(FIS_CODE, ("",))[0] in ("dnf", "dsq", "dns") for run in feed["runs"]):
+        if st and code in st["points"]:
+            entry.update(place=st["place"][code], of=st["of"], points=st["points"][code], penalty=st["penalty"])
+        elif any(run.get(code, ("",))[0] in ("dnf", "dsq", "dns") for run in feed["runs"]):
             entry["out"] = True
-        if len(entry) > 4:
-            live.append(entry)
-    counted = res + [{"date": e["date"], "disc": e["disc"], "points": e["points"], "penalty": e["penalty"]}
-                     for e in live if e.get("points")]
-    project(pts, counted)
+        return entry if len(entry) > size else None
 
-    fields_path = HERE / "fields.json"
-    fields = json.loads(fields_path.read_text()) if fields_path.exists() else {}
+    # What each racer's page shows.
+    data = {}
+    for racer in RACERS:
+        res, code = results[racer["slug"]], racer["code"]
+        mine, live = [], []
+        for r in sched + extra:
+            if r["sex"] != racer["sex"]:
+                continue
+            r = {k: v for k, v in r.items() if k not in ("sex", "nation", "near")} | {"_race": r}
+            carnival = "level" not in r
+            if carnival and not racer["carnivals"]:
+                r["level"] = "UNI"
+                r["other"] = not suits(racer, res, {**r, "level": "UNI", "near": True, "nation": "USA"})[0]
+                if r["other"] or "fis" not in r:
+                    continue
+            elif not carnival:
+                likely, why = suits(racer, res, r["_race"])
+                if (r["date"], racer["sex"]) in busy and racer["carnivals"] and r["level"] != "NAC":
+                    continue
+                r["other"] = not likely
+                if why:
+                    r["why"] = why
+            if any(x["date"] == r["date"] and x["disc"] == r["disc"] for x in res) and r["date"] >= str(today - dt.timedelta(3)):
+                r["done"] = True
+            elif r.get("codex") in feeds:
+                r["entered"] = code in feeds[r["codex"]]["starters"]
+                if r["entered"] and r["date"] <= str(today):
+                    e = live_entry(r["_race"], code)
+                    if e:
+                        live.append(e)
+            mine.append(r)
+        pts = {k: dict(v) for k, v in lists["racers"].get(code, {}).items()}
+        counted = res + [{"date": e["date"], "disc": e["disc"], "points": e["points"], "penalty": e["penalty"]}
+                         for e in live if e.get("points")]
+        project(pts, counted)
+        data[racer["slug"]] = {"racer": {k: racer[k] for k in ("slug", "name", "sex", "team")} | {"fis_id": racer["id"]},
+                               "points": pts, "live": live, "races": mine, "results": res, "_counted": counted}
+
+    fields = load("fields.json")
 
     def stand_in(r):
-        date = STAND_IN[host(r), r["disc"]] if host(r) and r in sched else OPEN_STAND_IN[r["disc"]]
-        key = f"{date} {r['disc']}"
-        if key not in fields:  # kept for good: old races drop off the FIS athlete page
-            race = next(x for x in res if x["date"] == date and x["disc"] == r["disc"])
-            fields[key] = starters(get(race["url"]))
-            fields_path.write_text(json.dumps(fields) + "\n")
-        return fields[key]
+        key = STAND_IN[r["sex"]].get((host(r) if "level" not in r else {"NAC": "NAC"}.get(r["level"], "FIS"), r["disc"]))
+        if key and key not in fields:
+            fields[key] = starters(get(RACE + key))
+            (HERE / "fields.json").write_text(json.dumps(fields) + "\n")
+        return fields.get(key)
 
     def forecasts():
-        sims = {"SL": [], "GS": []}
+        sims = {}
         for r in sched + extra:
-            codes = r.pop("starters", None)
-            if r["date"] < str(today) or r.get("entered") is False or any(e["date"] == r["date"] for e in live):
+            if r["disc"] not in BEST_OF or r["date"] < str(today):
                 continue
-            real = codes is not None
-            if not real:
-                if r.get("other"):
+            d, table = r["disc"], lists[r["sex"]]
+            entries = {}
+            for racer in RACERS:
+                m = next((x for x in data[racer["slug"]]["races"] if x["_race"] is r), None)
+                p = data[racer["slug"]]["points"].get(d)
+                if m and p and not m.get("other") and not m.get("done") and m.get("entered") is not False \
+                        and not any(e["date"] == r["date"] for e in data[racer["slug"]]["live"]):
+                    entries[racer["code"]] = (racer["slug"], m, p["official"])
+            real = r.get("codex") in feeds
+            codes = feeds[r["codex"]]["starters"] if real else entries and stand_in(r)
+            if not entries or not codes:
+                continue
+            me = {}
+            for code, (slug, _, off) in entries.items():
+                fail, shift = form(results[slug], d, off, r["sex"])
+                me[code] = (off, fail, shift)
+            field = {c: table.get(c, {}).get(d) for c in [*codes, *(c for c in entries if c not in codes)]}
+            runs = forecast.race(d, field, me, *rule(r), sex=r["sex"], seed=int(r["date"].replace("-", "")) + (d == "GS"))
+            best = sorted((table[c][d], table[c]["name"]) for c in codes if d in table.get(c, {}))[:5]
+            for code, (slug, m, off) in entries.items():
+                m["forecast"] = forecast.summary(runs[code], d, off)
+                m["field"] = {"real": real, "size": len(field), "seed": 1 + sum(o is not None and o < off for o in field.values())}
+                if real:
+                    m["favorites"] = [{"name": n, "points": p} for p, n in best]
+                if "level" not in m:
+                    sims.setdefault((slug, d), []).append((m, runs[code]))
+        for slug, x in data.items():
+            for d in BEST_OF:
+                p, runs = x["points"].get(d), sims.get((slug, d), [])
+                if not p:
                     continue
-                codes = stand_in(r)
-            d, off = r["disc"], pts[r["disc"]]["official"]
-            others = [men.get(c, {}).get(d) for c in codes if c != FIS_CODE]
-            fail, shift, _, _ = form(res, d, off)
-            sim = forecast.race(d, others, off, fail, shift, floor=FLOOR.get(r.get("level"), forecast.MIN_PENALTY), seed=int(r["date"].replace("-", "")) + (r["disc"] == "GS"))
-            r["forecast"] = forecast.summary(sim, d, off)
-            r["field"] = {"real": real, "size": len(others) + 1, "seed": 1 + sum(o is not None and o < off for o in others)}
-            if real:
-                best = sorted((men[c][d], men[c]["name"]) for c in codes if c in men and d in men[c])[:5]
-                r["favorites"] = [{"name": n, "points": p} for p, n in best]
-            if r in sched:
-                sims[d].append((r, sim))
-        for d, runs in sims.items():
-            p = pts[d]
-            fail, shift, starts, lost = form(res, d, p["official"])
-            p["form"] = {"starts": starts, "scored": starts - lost}
-            out = forecast.season(p["official"], scores(counted, d), [s for _, s in runs])
-            ranks = sorted(v[d] for v in men.values() if d in v)
-            p["outlook"] = {"final": out["final"], "chance": out["improve"][-1] if runs else 0,
-                            "rank": 1 + sum(x < out["final"][1] for x in ranks), "races": len(runs)}
-            for (r, _), c in zip(runs, out["improve"]):
-                r["forecast"]["improved"] = c
+                year = [r for r in results[slug] if r["disc"] == d and not r["pos"].startswith("DNS")
+                        and r["date"] >= str(today - dt.timedelta(365))]
+                p["form"] = {"starts": len(year), "scored": sum(r["points"] is not None for r in year)}
+                out = forecast.season(p["official"], scores(x["_counted"], d), [s for _, s in runs])
+                ranks = [v[d] for v in lists[x["racer"]["sex"]].values() if d in v]
+                p["outlook"] = {"final": out["final"], "chance": out["improve"][-1] if runs else 0,
+                                "rank": 1 + sum(v < out["final"][1] for v in ranks), "races": len(runs)}
+                for (m, _), c in zip(runs, out["improve"]):
+                    m["forecast"]["improved"] = c
         return True
 
     attempt("forecast", forecasts, True)
-    for r in sched + extra:
-        r.pop("starters", None)
-    data = {"updated": now.isoformat(timespec="seconds"), "list": {"name": name}, "points": pts, "live": live,
-            "schedule": sched, "extras": extra, "extras_checked": checked, "results": res}
-    core = lambda x: {k: v for k, v in x.items() if k not in ("updated", "extras_checked")}
-    same = old and core(old) == json.loads(json.dumps(core(data)))
-    # Unchanged data is rewritten once a day, only to show the updater is alive.
-    if problems and same or same and (now - dt.datetime.fromisoformat(old["updated"])).total_seconds() < 20 * 3600:
-        print("no change")
-    else:
-        path.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
-        (HERE / "caleb.ics").write_bytes(ics(data).encode())
-        print("updated")
+
+    group = trends.group({s: x["results"] for s, x in data.items()})
+    changed, stamp, limit = [], now.strftime("%Y%m%dT%H%M%SZ"), str(today + dt.timedelta(SOON))
+    (HERE / "racers").mkdir(exist_ok=True)
+    for racer in RACERS:
+        slug, x = racer["slug"], data[racer["slug"]]
+        for r in x["races"]:
+            r.pop("_race")
+        x.pop("_counted")
+        x["trends"] = trends.racer(x["results"])
+        races = x.pop("races")
+        x["schedule"], x["extras"] = [r for r in races if "level" not in r], [r for r in races if "level" in r]
+        x = json.loads(json.dumps(x))
+        if x == old[slug]:
+            continue
+        changed.append(slug)
+        (HERE / f"racers/{slug}.json").write_text(json.dumps(x, ensure_ascii=False, separators=(",", ":")) + "\n")
+        feed = ics(x["schedule"] + [e for e in x["extras"] if e.get("entered") or
+                                    not e["other"] and e.get("entered") is not False and e["date"] <= limit], racer, stamp)
+        (HERE / f"racers/{slug}.ics").write_bytes(feed.encode())
+        if slug == "caleb-stefanakos":  # the address people subscribed to first
+            (HERE / "caleb.ics").write_bytes(feed.encode())
+    (HERE / "season.json").write_text(json.dumps({"checked": checked, "bates": raw, "codes": codes, "extras": extra},
+                                                 indent=1, ensure_ascii=False) + "\n")
+
+    def line(racer):
+        x = data[racer["slug"]]
+        last = next((r for r in x["results"] if not r["pos"].startswith("DNS")), None)
+        return {**x["racer"], "points": {d: {k: p.get(k) for k in ("official", "rank", "projected")}
+                                         for d, p in x["points"].items() if d in BEST_OF},
+                "last": last and {k: last.get(k) for k in ("date", "place", "disc", "pos", "of", "points")},
+                "season": trends.season_line(x["results"], SEASON_START), "live": bool(x["live"])}
+
+    new = {"list": lists["list"], "racers": [line(r) for r in RACERS], "group": group}
+    # Unchanged data gets a new time stamp once a day, only to show the updater is alive.
+    if changed or json.loads(json.dumps(new)) != {k: v for k, v in index.items() if k != "updated"} \
+            or (now - dt.datetime.fromisoformat(index["updated"])).total_seconds() > 20 * 3600:
+        (HERE / "index.json").write_text(json.dumps({"updated": now.isoformat(timespec="seconds"), **new},
+                                                    indent=1, ensure_ascii=False) + "\n")
+    print("changed:", ", ".join(changed) or "nothing")
     if problems:
         sys.exit("\n".join(problems))
 

@@ -1,48 +1,58 @@
 """Race and season forecasts by simulation. Standard library only.
 
 Each racer's day is their list points plus random variation, or a failure to finish. The race
-points and penalty then follow the FIS formula. Spreads and finish rates were fitted to the six
-men's races Caleb entered in December 2026, where the 80% ranges held for about 78% of finishers.
+points and penalty then follow the FIS formula. Spreads and finish rates were fitted to
+December 2026 races in the Northeast. Over 14 races that
+month the 80% ranges held for 84% of finishers' places and 76% of their points.
 """
 import math
 import random
 
 F = {"SL": 730, "GS": 1010}
 SIGMA = {"SL": 11.5, "GS": 14.0}          # day-to-day spread, in points
-FAIL = {"SL": (0.38, 0.55, 0.68), "GS": (0.16, 0.39, 0.47)}  # for list points under 50, under 80, above
+# Chance of not finishing, for list points under 50, under 80, above. Women finished far more slaloms.
+FAIL = {"M": {"SL": (0.38, 0.55, 0.68), "GS": (0.16, 0.39, 0.47)},
+        "W": {"SL": (0.20, 0.32, 0.42), "GS": (0.16, 0.34, 0.42)}}
 MAX = {"SL": 165.0, "GS": 220.0}
+# A followed racer's chance of not finishing starts from OWN_FAIL, with the weight of PRIOR starts, and moves with
+# their whole record. On 2,233 starts since 2024/25 this predicted better than using only the past year.
+OWN_FAIL, PRIOR = {"M": {"SL": 0.48, "GS": 0.33}, "W": {"SL": 0.29, "GS": 0.25}}, 5
 UNRANKED = 120.0                          # typical day for a racer with no points in the event
 ADDER, MIN_PENALTY = 8.0, 23.0            # FIS and college races, 26th list 2026/27
 
 
-def fail_rate(disc, pts):
-    a, b, c = FAIL[disc]
+def fail_rate(disc, pts, sex="M"):
+    a, b, c = FAIL[sex][disc]
     return a if pts < 50 else b if pts < 80 else c
 
 
-def race(disc, field, caleb, fail=None, shift=0.0, sims=3000, seed=1, floor=MIN_PENALTY):
-    """field: list points (or None) of every other starter. Returns a list of (place, points, penalty);
-    place and points are None when Caleb doesn't finish."""
+def race(disc, field, me, floor=MIN_PENALTY, adder=ADDER, sex="M", sims=3000, seed=1):
+    """field: {code: list points or None} for every starter. me: {code: (list points, chance of not finishing,
+    shift from list points)} for the racers of interest, all of them in field.
+    Returns {code: [(place, points, penalty)]}; place and points are None when that racer doesn't finish."""
     rnd = random.Random(seed)
     gauss = rnd.gauss
-    listed = [min(p, MAX[disc]) if p is not None else MAX[disc] for p in field] + [caleb]
-    level = [min(p, 150.0) if p is not None else UNRANKED for p in field] + [caleb + shift]
+    codes = list(field)
+    listed = [min(field[c], MAX[disc]) if field[c] is not None else MAX[disc] for c in codes]
+    level = [me[c][0] + me[c][2] if c in me else min(field[c], 150.0) if field[c] is not None else UNRANKED for c in codes]
     sig = [SIGMA[disc] * max(1.0, x / 65) for x in level]
-    fails = [fail_rate(disc, x) for x in level]
-    if fail is not None:
-        fails[-1] = fail
-    me, n = len(level) - 1, len(level)
-    b = sum(sorted(listed)[:5])
-    out = []
+    fails = [me[c][1] if c in me else fail_rate(disc, x, sex) for c, x in zip(codes, level)]
+    n, b = len(codes), sum(sorted(listed)[:5])
+    who = {codes.index(c): c for c in me}
+    out = {c: [] for c in me}
     for _ in range(sims):
         day = sorted((level[i] + gauss(0, sig[i]), i) for i in range(n) if rnd.random() >= fails[i])
         if len(day) < 5:
             continue
         best = day[0][0]
         top = sorted((listed[i], x) for x, i in day[:10])[:5]
-        pen = max((sum(t[0] for t in top) + b - sum(x - best for _, x in top)) / 10, floor) + ADDER
-        place = next((k for k, (_, i) in enumerate(day) if i == me), None)
-        out.append((None, None, pen) if place is None else (place + 1, day[place][0] - best + pen, pen))
+        pen = max((sum(t[0] for t in top) + b - sum(x - best for _, x in top)) / 10, floor) + adder
+        left = dict(who)
+        for k, (x, i) in enumerate(day):
+            if i in left:
+                out[left.pop(i)].append((k + 1, x - best + pen, pen))
+        for c in left.values():
+            out[c].append((None, None, pen))
     return out
 
 
@@ -100,5 +110,7 @@ def needed(official, scores, best_of=3):
         keep = s[:best_of - k]
         if len(keep) + k < best_of:
             continue
-        out.append({"races": k, "average": math.floor((official - 0.01) * 10 * best_of / k - sum(keep) * 10 / k) / 10})
+        average = math.floor((official - 0.01) * 10 * best_of / k - sum(keep) * 10 / k) / 10
+        if average >= MIN_PENALTY - ADDER:  # below the lowest penalty there is, no result can do it
+            out.append({"races": k, "average": average})
     return out
