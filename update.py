@@ -7,7 +7,7 @@ data is kept and the run exits 1.
 import concurrent.futures, csv, datetime as dt, html, io, json, pathlib, re, statistics, sys, time, urllib.error, urllib.request
 import zoneinfo
 
-import forecast, livefeed, trends
+import college, forecast, livefeed, trends
 
 HERE = pathlib.Path(__file__).parent
 RACERS = json.loads((HERE / "racers.json").read_text())
@@ -576,9 +576,11 @@ def main():
             me = {}
             for code, (slug, _, off) in entries.items():
                 fail, shift = form(results[slug], d, off, r["sex"])
+                if "level" not in r:  # the average of their own rate and the carnival rate at their level predicted best
+                    fail = (fail + forecast.fail_rate(d, off, r["sex"], True)) / 2
                 me[code] = (off, fail, shift)
             field = {c: table.get(c, {}).get(d) for c in [*codes, *(c for c in entries if c not in codes)]}
-            runs = forecast.race(d, field, me, *rule(r), sex=r["sex"], seed=int(r["date"].replace("-", "")) + (d == "GS"))
+            runs = forecast.race(d, field, me, *rule(r), sex=r["sex"], carnival="level" not in r, seed=int(r["date"].replace("-", "")) + (d == "GS"))
             best = sorted((table[c][d], table[c]["name"]) for c in codes if d in table.get(c, {}))[:5]
             for code, (slug, m, off) in entries.items():
                 m["forecast"] = forecast.summary(runs[code], d, off)
@@ -614,6 +616,7 @@ def main():
             r.pop("_race")
         x.pop("_counted")
         x["trends"] = trends.racer(x["results"])
+        x["college"] = college.racer(racer, x["points"], lists[racer["sex"]])
         races = x.pop("races")
         x["schedule"], x["extras"] = [r for r in races if "level" not in r], [r for r in races if "level" in r]
         x = json.loads(json.dumps(x))
@@ -635,9 +638,10 @@ def main():
         return {**x["racer"], "points": {d: {k: p.get(k) for k in ("official", "rank", "projected")}
                                          for d, p in x["points"].items() if d in BEST_OF},
                 "last": last and {k: last.get(k) for k in ("date", "place", "disc", "pos", "of", "points")},
+                "college": college.line(racer["code"]),
                 "season": trends.season_line(x["results"], SEASON_START), "live": bool(x["live"])}
 
-    new = {"list": lists["list"], "racers": [line(r) for r in RACERS], "group": group}
+    new = {"list": lists["list"], "racers": [line(r) for r in RACERS], "group": group, "college": college.study()}
     # Unchanged data gets a new time stamp once a day, only to show the updater is alive.
     if changed or json.loads(json.dumps(new)) != {k: v for k, v in index.items() if k != "updated"} \
             or (now - dt.datetime.fromisoformat(index["updated"])).total_seconds() > 20 * 3600:

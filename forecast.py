@@ -14,6 +14,11 @@ SIGMA = {"SL": 11.5, "GS": 14.0}          # day-to-day spread, in points
 FAIL = {"M": {"SL": (0.38, 0.55, 0.68), "GS": (0.16, 0.39, 0.47)},
         "W": {"SL": (0.20, 0.32, 0.42), "GS": (0.16, 0.34, 0.42)}}
 MAX = {"SL": 165.0, "GS": 220.0}
+# College carnivals: more racers miss the second run or don't finish, and giant slalom scores are closer together.
+# Fitted to 20 carnival races from January and February 2026.
+CARNIVAL_FAIL = {"M": {"SL": (0.44, 0.71, 0.90), "GS": (0.36, 0.74, 0.95)},
+                 "W": {"SL": (0.38, 0.54, 0.80), "GS": (0.26, 0.46, 0.72)}}
+CARNIVAL_SIGMA = {"SL": 11.5, "GS": 11.2}
 # A followed racer's chance of not finishing starts from OWN_FAIL, with the weight of PRIOR starts, and moves with
 # their whole record. On 2,233 starts since 2024/25 this predicted better than using only the past year.
 OWN_FAIL, PRIOR = {"M": {"SL": 0.48, "GS": 0.33}, "W": {"SL": 0.29, "GS": 0.25}}, 5
@@ -21,12 +26,12 @@ UNRANKED = 120.0                          # typical day for a racer with no poin
 ADDER, MIN_PENALTY = 8.0, 23.0            # FIS and college races, 26th list 2026/27
 
 
-def fail_rate(disc, pts, sex="M"):
-    a, b, c = FAIL[sex][disc]
+def fail_rate(disc, pts, sex="M", carnival=False):
+    a, b, c = (CARNIVAL_FAIL if carnival else FAIL)[sex][disc]
     return a if pts < 50 else b if pts < 80 else c
 
 
-def race(disc, field, me, floor=MIN_PENALTY, adder=ADDER, sex="M", sims=3000, seed=1):
+def race(disc, field, me, floor=MIN_PENALTY, adder=ADDER, sex="M", carnival=False, sims=3000, seed=1):
     """field: {code: list points or None} for every starter. me: {code: (list points, chance of not finishing,
     shift from list points)} for the racers of interest, all of them in field.
     Returns {code: [(place, points, penalty)]}; place and points are None when that racer doesn't finish."""
@@ -35,8 +40,9 @@ def race(disc, field, me, floor=MIN_PENALTY, adder=ADDER, sex="M", sims=3000, se
     codes = list(field)
     listed = [min(field[c], MAX[disc]) if field[c] is not None else MAX[disc] for c in codes]
     level = [me[c][0] + me[c][2] if c in me else min(field[c], 150.0) if field[c] is not None else UNRANKED for c in codes]
-    sig = [SIGMA[disc] * max(1.0, x / 65) for x in level]
-    fails = [me[c][1] if c in me else fail_rate(disc, x, sex) for c, x in zip(codes, level)]
+    spread = (CARNIVAL_SIGMA if carnival else SIGMA)[disc]
+    sig = [spread * max(1.0, x / 65) for x in level]
+    fails = [me[c][1] if c in me else fail_rate(disc, x, sex, carnival) for c, x in zip(codes, level)]
     n, b = len(codes), sum(sorted(listed)[:5])
     who = {codes.index(c): c for c in me}
     out = {c: [] for c in me}

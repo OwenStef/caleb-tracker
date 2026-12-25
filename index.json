@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T22:44:48+00:00",
+ "updated": "2026-12-25T22:52:13+00:00",
  "list": "26th FIS points list 2026/27",
  "racers": [
   {
@@ -27,6 +27,10 @@
     "pos": "38",
     "of": 67,
     "points": 77.66
+   },
+   "college": {
+    "SL": 11,
+    "GS": 27
    },
    "season": {
     "starts": 6,
@@ -60,6 +64,10 @@
     "of": 68,
     "points": null
    },
+   "college": {
+    "SL": 19,
+    "GS": 11
+   },
    "season": {
     "starts": 6,
     "finished": 3
@@ -91,6 +99,10 @@
     "pos": "35",
     "of": 67,
     "points": 73.01
+   },
+   "college": {
+    "SL": 15,
+    "GS": 11
    },
    "season": {
     "starts": 9,
@@ -124,6 +136,10 @@
     "of": 68,
     "points": 92.12
    },
+   "college": {
+    "SL": 60,
+    "GS": 6
+   },
    "season": {
     "starts": 6,
     "finished": 6
@@ -155,6 +171,10 @@
     "pos": "30",
     "of": 68,
     "points": 102.5
+   },
+   "college": {
+    "SL": 55,
+    "GS": 20
    },
    "season": {
     "starts": 6,
@@ -188,6 +208,10 @@
     "of": 68,
     "points": 83.04
    },
+   "college": {
+    "SL": 46,
+    "GS": 70
+   },
    "season": {
     "starts": 6,
     "finished": 6
@@ -219,6 +243,10 @@
     "pos": "25",
     "of": 68,
     "points": 83.34
+   },
+   "college": {
+    "SL": 45,
+    "GS": 95
    },
    "season": {
     "starts": 6,
@@ -252,6 +280,10 @@
     "of": 67,
     "points": 41.0
    },
+   "college": {
+    "SL": 65,
+    "GS": 66
+   },
    "season": {
     "starts": 9,
     "finished": 6
@@ -273,6 +305,7 @@
     "of": 75,
     "points": null
    },
+   "college": {},
    "season": {
     "starts": 0,
     "finished": 0
@@ -304,6 +337,10 @@
     "pos": "11",
     "of": 39,
     "points": 66.75
+   },
+   "college": {
+    "SL": 36,
+    "GS": 88
    },
    "season": {
     "starts": 2,
@@ -337,6 +374,10 @@
     "of": 67,
     "points": 57.17
    },
+   "college": {
+    "SL": 25,
+    "GS": 30
+   },
    "season": {
     "starts": 9,
     "finished": 7
@@ -368,6 +409,10 @@
     "pos": "26",
     "of": 68,
     "points": 86.23
+   },
+   "college": {
+    "SL": 71,
+    "GS": 42
    },
    "season": {
     "starts": 4,
@@ -401,6 +446,7 @@
     "of": 59,
     "points": 127.1
    },
+   "college": {},
    "season": {
     "starts": 0,
     "finished": 0
@@ -432,6 +478,10 @@
     "pos": "29",
     "of": 68,
     "points": 101.4
+   },
+   "college": {
+    "SL": 56,
+    "GS": 26
    },
    "season": {
     "starts": 6,
@@ -465,6 +515,9 @@
     "of": 42,
     "points": null
    },
+   "college": {
+    "SL": 6
+   },
    "season": {
     "starts": 0,
     "finished": 0
@@ -496,6 +549,10 @@
     "pos": "DNF2",
     "of": 67,
     "points": null
+   },
+   "college": {
+    "SL": 57,
+    "GS": 10
    },
    "season": {
     "starts": 6,
@@ -529,6 +586,10 @@
     "of": 67,
     "points": 78.48
    },
+   "college": {
+    "SL": 66,
+    "GS": 50
+   },
    "season": {
     "starts": 6,
     "finished": 3
@@ -560,6 +621,10 @@
     "pos": "51",
     "of": 67,
     "points": 91.01
+   },
+   "college": {
+    "SL": 24,
+    "GS": 58
    },
    "season": {
     "starts": 6,
@@ -593,6 +658,10 @@
     "of": 67,
     "points": null
    },
+   "college": {
+    "SL": 47,
+    "GS": 70
+   },
    "season": {
     "starts": 6,
     "finished": 3
@@ -625,6 +694,7 @@
     "of": 67,
     "points": 40.92
    },
+   "college": {},
    "season": {
     "starts": 11,
     "finished": 7
@@ -656,6 +726,10 @@
     "pos": "11",
     "of": 53,
     "points": 48.03
+   },
+   "college": {
+    "SL": 7,
+    "GS": 85
    },
    "season": {
     "starts": 5,
@@ -689,6 +763,7 @@
     "of": 47,
     "points": null
    },
+   "college": {},
    "season": {
     "starts": 9,
     "finished": 4
@@ -720,6 +795,10 @@
     "pos": "DSQ1",
     "of": 67,
     "points": null
+   },
+   "college": {
+    "SL": 92,
+    "GS": 52
    },
    "season": {
     "starts": 10,
@@ -753,6 +832,10 @@
     "of": 65,
     "points": 71.88
    },
+   "college": {
+    "SL": 77,
+    "GS": 55
+   },
    "season": {
     "starts": 4,
     "finished": 4
@@ -784,6 +867,10 @@
     "pos": "23",
     "of": 67,
     "points": 60.82
+   },
+   "college": {
+    "SL": 21,
+    "GS": 71
    },
    "season": {
     "starts": 6,
@@ -817,6 +904,10 @@
     "of": 67,
     "points": 53.52
    },
+   "college": {
+    "SL": 69,
+    "GS": 86
+   },
    "season": {
     "starts": 6,
     "finished": 4
@@ -848,6 +939,10 @@
     "pos": "9",
     "of": 68,
     "points": 57.58
+   },
+   "college": {
+    "SL": 84,
+    "GS": 90
    },
    "season": {
     "starts": 9,
@@ -881,6 +976,10 @@
     "of": 67,
     "points": 50.95
    },
+   "college": {
+    "SL": 34,
+    "GS": 42
+   },
    "season": {
     "starts": 6,
     "finished": 5
@@ -912,6 +1011,10 @@
     "pos": "4",
     "of": 67,
     "points": 42.66
+   },
+   "college": {
+    "SL": 78,
+    "GS": 48
    },
    "season": {
     "starts": 4,
@@ -945,6 +1048,10 @@
     "of": 67,
     "points": null
    },
+   "college": {
+    "SL": 22,
+    "GS": 12
+   },
    "season": {
     "starts": 10,
     "finished": 2
@@ -976,6 +1083,10 @@
     "pos": "34",
     "of": 67,
     "points": 72.18
+   },
+   "college": {
+    "SL": 56,
+    "GS": 67
    },
    "season": {
     "starts": 6,
@@ -1137,5 +1248,519 @@
    "agree": 18,
    "strength": "none"
   }
- ]
+ ],
+ "college": {
+  "trends": [
+   {
+    "sex": "M",
+    "event": "SL",
+    "levels_different_skiers_each_year": [
+     {
+      "after": "before college",
+      "median_points": 42.7,
+      "range95": [
+       41.4,
+       43.9
+      ],
+      "n": 625
+     },
+     {
+      "after": "year 1",
+      "median_points": 40.5,
+      "range95": [
+       39.0,
+       41.9
+      ],
+      "n": 644
+     },
+     {
+      "after": "year 2",
+      "median_points": 37.2,
+      "range95": [
+       36.0,
+       38.5
+      ],
+      "n": 445
+     },
+     {
+      "after": "year 3",
+      "median_points": 35.9,
+      "range95": [
+       34.6,
+       37.1
+      ],
+      "n": 295
+     },
+     {
+      "after": "year 4",
+      "median_points": 35.5,
+      "range95": [
+       34.2,
+       38.0
+      ],
+      "n": 166
+     }
+    ],
+    "yearly_gain_same_skiers": [
+     {
+      "period": "2 before college",
+      "median_gain": 7.7,
+      "range95": [
+       6.4,
+       8.8
+      ],
+      "n": 512,
+      "share_improved": 78
+     },
+     {
+      "period": "1 before college",
+      "median_gain": 5.7,
+      "range95": [
+       4.7,
+       7.0
+      ],
+      "n": 558,
+      "share_improved": 74
+     },
+     {
+      "period": "year 1",
+      "median_gain": 1.8,
+      "range95": [
+       1.1,
+       2.4
+      ],
+      "n": 560,
+      "share_improved": 60
+     },
+     {
+      "period": "year 2",
+      "median_gain": 0.0,
+      "range95": [
+       -0.3,
+       1.0
+      ],
+      "n": 382,
+      "share_improved": 50
+     },
+     {
+      "period": "year 3",
+      "median_gain": -0.1,
+      "range95": [
+       -0.9,
+       0.7
+      ],
+      "n": 245,
+      "share_improved": 48
+     },
+     {
+      "period": "year 4",
+      "median_gain": -1.2,
+      "range95": [
+       -2.1,
+       0.2
+      ],
+      "n": 143,
+      "share_improved": 43
+     }
+    ]
+   },
+   {
+    "sex": "M",
+    "event": "GS",
+    "levels_different_skiers_each_year": [
+     {
+      "after": "before college",
+      "median_points": 43.5,
+      "range95": [
+       42.2,
+       44.7
+      ],
+      "n": 632
+     },
+     {
+      "after": "year 1",
+      "median_points": 41.6,
+      "range95": [
+       39.3,
+       42.6
+      ],
+      "n": 642
+     },
+     {
+      "after": "year 2",
+      "median_points": 39.0,
+      "range95": [
+       37.1,
+       40.5
+      ],
+      "n": 445
+     },
+     {
+      "after": "year 3",
+      "median_points": 36.1,
+      "range95": [
+       35.5,
+       37.3
+      ],
+      "n": 294
+     },
+     {
+      "after": "year 4",
+      "median_points": 35.3,
+      "range95": [
+       33.5,
+       38.1
+      ],
+      "n": 161
+     }
+    ],
+    "yearly_gain_same_skiers": [
+     {
+      "period": "2 before college",
+      "median_gain": 6.7,
+      "range95": [
+       5.5,
+       7.6
+      ],
+      "n": 520,
+      "share_improved": 77
+     },
+     {
+      "period": "1 before college",
+      "median_gain": 5.3,
+      "range95": [
+       4.4,
+       6.4
+      ],
+      "n": 559,
+      "share_improved": 75
+     },
+     {
+      "period": "year 1",
+      "median_gain": 1.1,
+      "range95": [
+       0.3,
+       1.7
+      ],
+      "n": 562,
+      "share_improved": 56
+     },
+     {
+      "period": "year 2",
+      "median_gain": 0.5,
+      "range95": [
+       -0.5,
+       1.0
+      ],
+      "n": 385,
+      "share_improved": 52
+     },
+     {
+      "period": "year 3",
+      "median_gain": -0.2,
+      "range95": [
+       -0.9,
+       0.3
+      ],
+      "n": 247,
+      "share_improved": 47
+     },
+     {
+      "period": "year 4",
+      "median_gain": -1.5,
+      "range95": [
+       -2.1,
+       -0.3
+      ],
+      "n": 138,
+      "share_improved": 40
+     }
+    ]
+   },
+   {
+    "sex": "W",
+    "event": "SL",
+    "levels_different_skiers_each_year": [
+     {
+      "after": "before college",
+      "median_points": 51.5,
+      "range95": [
+       48.1,
+       54.0
+      ],
+      "n": 486
+     },
+     {
+      "after": "year 1",
+      "median_points": 47.9,
+      "range95": [
+       46.1,
+       50.3
+      ],
+      "n": 513
+     },
+     {
+      "after": "year 2",
+      "median_points": 45.0,
+      "range95": [
+       42.8,
+       47.6
+      ],
+      "n": 351
+     },
+     {
+      "after": "year 3",
+      "median_points": 41.9,
+      "range95": [
+       38.0,
+       45.4
+      ],
+      "n": 248
+     },
+     {
+      "after": "year 4",
+      "median_points": 40.7,
+      "range95": [
+       34.0,
+       45.4
+      ],
+      "n": 124
+     }
+    ],
+    "yearly_gain_same_skiers": [
+     {
+      "period": "2 before college",
+      "median_gain": 6.0,
+      "range95": [
+       4.7,
+       8.3
+      ],
+      "n": 370,
+      "share_improved": 74
+     },
+     {
+      "period": "1 before college",
+      "median_gain": 3.9,
+      "range95": [
+       2.9,
+       5.2
+      ],
+      "n": 425,
+      "share_improved": 66
+     },
+     {
+      "period": "year 1",
+      "median_gain": 1.0,
+      "range95": [
+       0.1,
+       2.3
+      ],
+      "n": 435,
+      "share_improved": 54
+     },
+     {
+      "period": "year 2",
+      "median_gain": -0.6,
+      "range95": [
+       -1.6,
+       0.9
+      ],
+      "n": 294,
+      "share_improved": 49
+     },
+     {
+      "period": "year 3",
+      "median_gain": 0.3,
+      "range95": [
+       -1.4,
+       1.9
+      ],
+      "n": 197,
+      "share_improved": 51
+     },
+     {
+      "period": "year 4",
+      "median_gain": -2.9,
+      "range95": [
+       -4.6,
+       -0.8
+      ],
+      "n": 105,
+      "share_improved": 31
+     }
+    ]
+   },
+   {
+    "sex": "W",
+    "event": "GS",
+    "levels_different_skiers_each_year": [
+     {
+      "after": "before college",
+      "median_points": 54.5,
+      "range95": [
+       51.7,
+       56.9
+      ],
+      "n": 477
+     },
+     {
+      "after": "year 1",
+      "median_points": 52.9,
+      "range95": [
+       49.7,
+       55.0
+      ],
+      "n": 516
+     },
+     {
+      "after": "year 2",
+      "median_points": 50.8,
+      "range95": [
+       49.2,
+       51.9
+      ],
+      "n": 343
+     },
+     {
+      "after": "year 3",
+      "median_points": 47.3,
+      "range95": [
+       43.4,
+       50.3
+      ],
+      "n": 244
+     },
+     {
+      "after": "year 4",
+      "median_points": 42.5,
+      "range95": [
+       39.6,
+       44.5
+      ],
+      "n": 115
+     }
+    ],
+    "yearly_gain_same_skiers": [
+     {
+      "period": "2 before college",
+      "median_gain": 6.6,
+      "range95": [
+       4.1,
+       8.0
+      ],
+      "n": 375,
+      "share_improved": 71
+     },
+     {
+      "period": "1 before college",
+      "median_gain": 3.8,
+      "range95": [
+       2.0,
+       5.2
+      ],
+      "n": 413,
+      "share_improved": 64
+     },
+     {
+      "period": "year 1",
+      "median_gain": 1.7,
+      "range95": [
+       0.7,
+       2.9
+      ],
+      "n": 429,
+      "share_improved": 56
+     },
+     {
+      "period": "year 2",
+      "median_gain": -1.1,
+      "range95": [
+       -1.9,
+       0.1
+      ],
+      "n": 290,
+      "share_improved": 44
+     },
+     {
+      "period": "year 3",
+      "median_gain": 0.2,
+      "range95": [
+       -0.9,
+       1.1
+      ],
+      "n": 193,
+      "share_improved": 51
+     },
+     {
+      "period": "year 4",
+      "median_gain": -1.1,
+      "range95": [
+       -2.5,
+       1.2
+      ],
+      "n": 96,
+      "share_improved": 44
+     }
+    ]
+   }
+  ],
+  "findings": [
+   {
+    "text": "The big gains come before college: men were improving by 5 to 8 points a year in the two seasons before it, and women by 4 to 7.",
+    "sample": "370 to 559 racers per figure",
+    "confidence": "solid"
+   },
+   {
+    "text": "The typical racer gains only 1 to 2 points in the first college season, then holds about level.",
+    "sample": "429 to 562 racers per figure",
+    "confidence": "solid"
+   },
+   {
+    "text": "Year four tends to slip slightly, by about 1 point, and by about 3 in women's slalom.",
+    "sample": "96 to 143 racers per figure",
+    "confidence": "tentative"
+   },
+   {
+    "text": "Racers who start with higher points gain more: men who start above 57 in slalom typically gain about 6 in year one, while those under 34 hold steady.",
+    "sample": "130 and 142 men",
+    "confidence": "solid"
+   },
+   {
+    "text": "A big first year does not predict further gains. Racers who improved a lot in year one typically kept the gain and then levelled off.",
+    "sample": "190 to 258 racers per event",
+    "confidence": "solid"
+   },
+   {
+    "text": "A bad first year is often followed by a partial recovery: about 6 in 10 had improved again by year three, but only about 3 in 10 were better than when they started.",
+    "sample": "37 to 52 racers per event",
+    "confidence": "tentative"
+   },
+   {
+    "text": "In January and February, the same racer scores about 4 to 8 points worse in college races than in other FIS races.",
+    "sample": "407 to 560 racer-seasons per event",
+    "confidence": "solid"
+   },
+   {
+    "text": "March and April results are typically 4 to 8 points better than a racer's own season average.",
+    "sample": "654 to 2,633 results per figure",
+    "confidence": "solid"
+   },
+   {
+    "text": "Finishing rates look better in later years mainly because less consistent racers stop. Women's slalom is the exception: the same racers cut their non-finish rate by about 2 points a year in years one and two.",
+    "sample": "about 300 to 700 racers per figure",
+    "confidence": "tentative"
+   },
+   {
+    "text": "Racers who stopped after one season had clearly higher points than those who continued, 49 against 38 in men's slalom.",
+    "sample": "69 and 374 men",
+    "confidence": "solid"
+   },
+   {
+    "text": "Eastern and western racers develop at about the same rate.",
+    "sample": "851 and 512 racers",
+    "confidence": "solid"
+   }
+  ],
+  "method": "1,363 racers whose first regular US college season was between 2009-10 and 2025-26. FIS does not list class years, so year one is the first season with at least six starts in eastern college carnivals or eight in western college races. Each racer's world rank on the July FIS list is converted to the points that rank had in July 2025, so seasons compare fairly and the 2025-26 adder of 8 is not included. A season counts in an event with at least three scored results, or two before college. These are patterns, not proof of cause."
+ }
 }

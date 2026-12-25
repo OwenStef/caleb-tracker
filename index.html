@@ -99,6 +99,11 @@ ul.find{padding-left:1.1rem;margin:.4rem 0}.find li{margin:.45rem 0}
 <div class="scroll"><table><thead><tr><th>Hill</th><th>Finished</th><th>Points against own season median</th></tr></thead><tbody id="venues"></tbody></table></div></div>
 <p class="small">These points leave out the 8 that FIS has added to college and FIS races since 2025/26, so seasons can be compared. "Clear" patterns would rarely appear by luck (under 1 time in 100) and "possible" ones up to 1 time in 20. With this many comparisons, expect some of the possible ones to be luck.</p></div>
 
+<div id="colwrap" hidden><h2>Compared with other college racers</h2>
+<p id="colintro"></p>
+<div class="pts" id="col"></div>
+<p class="small">Points here are on the study's own scale: what a world rank was worth in July 2025, without the 8 added since 2025/26. Similar racers started within 15% of the same points. "So far" uses the current estimate, while past racers' figures are from the end of a season, so expect it to move. <a href="#study">How college racers develop</a></p></div>
+
 <h2>Estimate points during a race</h2>
 <p class="small">Enter times from live timing to see the race points before FIS posts them.</p>
 <form id="calc">
@@ -124,9 +129,16 @@ ul.find{padding-left:1.1rem;margin:.4rem 0}.find li{margin:.45rem 0}
 <button class="btn" id="more" hidden style="background:none;color:var(--red);font:inherit;font-weight:600;margin-top:.8rem;cursor:pointer">Show every result</button>
 <p class="small">Points include the 8 that FIS adds to college and FIS-level races, because that is the number that counts toward the list.</p>
 
+<h2 id="study">How college racers develop</h2>
+<p id="method"></p>
+<div class="scroll"><table><thead><tr><th>Season</th><th>Slalom, typical gain</th><th>Improved</th><th>Giant slalom, typical gain</th><th>Improved</th></tr></thead><tbody id="path"></tbody></table></div>
+<p class="small" id="pathnote"></p>
+<h3>What the study found</h3>
+<ul class="find" id="findings"></ul>
+
 <h2>How the forecasts work</h2>
 <p>Each race is simulated 3,000 times. Every starter's day is drawn around their official FIS points, with a chance of not finishing, and the FIS formula turns the result into points. Until the start list is out, a field from last season stands in for the real one.</p>
-<p class="small">Checked against 14 races from December 2026, about 5 in 6 finishers placed inside their forecast range and about 3 in 4 scored inside it. Part of the model was fitted to those same races, so expect it to be a little less accurate on new ones. The chance of finishing uses each racer's whole record, which predicted better than the past year alone. It doesn't know about injuries, snow, course or training form.</p>
+<p class="small">Checked against 14 FIS races from December 2026 and 20 college carnival races from last winter, about 8 in 10 finishers placed inside their forecast range and about 3 in 4 scored inside it. Part of the model was fitted to those same races, so expect it to be a little less accurate on new ones. Carnivals get their own finishing rates, because more racers miss the second run there. A racer's chance of finishing uses their whole record. Every new result updates that racer's trends, points estimate, forecasts and comparison the next time the site checks FIS, about every three hours, and every half hour on winter race afternoons. It doesn't know about injuries, snow, course or training form.</p>
 
 <h2>Watch</h2>
 <p>No livestream has been announced for the 2027 carnivals. These are the places one would appear:</p>
@@ -145,7 +157,7 @@ ul.find{padding-left:1.1rem;margin:.4rem 0}.find li{margin:.45rem 0}
 <p class="small">Or paste this address into any calendar app: <span id="feed" style="overflow-wrap:anywhere"></span></p>
 
 <h2 id="everyone">Everyone</h2>
-<p class="small">Official FIS points, lower is better. Choose a column heading to sort.</p>
+<p class="small">Official FIS points, lower is better. "Gained more than similar racers" is the share of similar past racers each one had out-improved by the end of last season. Choose a column heading to sort.</p>
 <label style="display:block;max-width:14rem;margin-bottom:.6rem">Show<select id="grp"><option value="">All racers</option><option value="BM">Bates men</option><option value="BW">Bates women</option><option value="O">Other racers</option></select></label>
 <div class="scroll"><table><thead><tr id="allhead"></tr></thead><tbody id="all"></tbody></table></div>
 <div id="groupwrap"><h3>Patterns across the whole group</h3><div id="group"></div>
@@ -172,12 +184,13 @@ get('index.json').then(ix=>{
  $('who').value=me.slug;$('who').onchange=()=>location.search='?racer='+$('who').value;
  $('upd').textContent='Last updated '+new Date(ix.updated).toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short'})+'.';
  // comparison table
- const num=(r,d)=>r.points[d]?r.points[d].official:Infinity,cols=[['Racer',r=>r.name.split(' ').pop()],['Slalom',r=>num(r,'SL')],['Giant slalom',r=>num(r,'GS')],['Finished this season',r=>-(r.season.starts?r.season.finished/r.season.starts:-1)],['Latest result',r=>r.last?-day(r.last.date):0]];
+ const num=(r,d)=>r.points[d]?r.points[d].official:Infinity,cols=[['Racer',r=>r.name.split(' ').pop()],['Slalom',r=>num(r,'SL')],['Giant slalom',r=>num(r,'GS')],['Gained more than similar racers',r=>-((v=>v.length?v.reduce((a,b)=>a+b)/v.length:-1)(Object.values(r.college||{})))],['Finished this season',r=>-(r.season.starts?r.season.finished/r.season.starts:-1)],['Latest result',r=>r.last?-day(r.last.date):0]];
  let by=0;const fill=()=>{$('allhead').replaceChildren(...cols.map(([n],i)=>{const h=el('th'),b=el('button',n);b.onclick=()=>{by=i;fill()};h.setAttribute('aria-sort',i===by?'ascending':'none');h.append(b);return h}));
   const t=groups.find(g=>g[2]===$('grp').value),f=cols[by][1];$('all').replaceChildren(...ix.racers.filter(r=>!t||t[1](r)).sort((a,b)=>f(a)<f(b)?-1:f(a)>f(b)?1:0).map(r=>{const a=el('a',r.name),c=el('td');a.href='?racer='+r.slug;c.append(a);
    const p=d=>{const q=r.points[d],e=el('td',q?q.official.toFixed(2):'–','num');if(q&&q.projected<q.official-.005)e.append(el('div','next list about '+q.projected.toFixed(2),'small'));return e};
-   const l=r.last,t=row(c,p('SL'),p('GS'),r.season.starts?r.season.finished+' of '+r.season.starts:'–',l?fmt(l.date,{month:'short',day:'numeric'})+', '+l.place.replace(/ (Resort|Mountain Resort)$/,'')+' '+N[l.disc].toLowerCase()+': '+place(l).toLowerCase():'–');if(r===me)t.className='cur';return t}))};
+   const l=r.last,t=row(c,p('SL'),p('GS'),el('td',['SL','GS'].filter(k=>r.college[k]!=null).map(k=>k+' '+r.college[k]+'%').join(', ')||'–'),r.season.starts?r.season.finished+' of '+r.season.starts:'–',l?fmt(l.date,{month:'short',day:'numeric'})+', '+l.place.replace(/ (Resort|Mountain Resort)$/,'')+' '+N[l.disc].toLowerCase()+': '+place(l).toLowerCase():'–');if(r===me)t.className='cur';return t}))};
  $('grp').onchange=fill;fill();
+ study(ix.college,me.sex);
  const G=sentences(ix.group,'group');if(G.length){const u=el('ul',null,'find');G.forEach(x=>u.append(el('li',x)));$('group').append(u)}else $('groupwrap').hidden=true;
  return get('racers/'+me.slug+'.json').then(d=>page(d,me,ix));
 }).catch(e=>{console.error(e);$('nx').textContent="The race data didn't load. Refresh to try again."});
@@ -233,6 +246,7 @@ function page(d,me,ix){
   if(!now&&p.outlook&&p.outlook.races)c.append(el('p','Chance the figure improves over the next '+p.outlook.races+' carnival races: '+pc(p.outlook.chance)+'.'));
   if(p.form&&p.form.starts)c.append(el('p',first+' scored in '+p.form.scored+' of '+p.form.starts+' starts over the past year.','small'));$('take').append(c)}
  trends(d.trends,first);
+ compare(d.college,first);
  $('schedwrap').hidden=!d.schedule.length;
  for(const r of d.schedule){const m=el('td');m.append(r.event+', '+N[r.disc].toLowerCase());if(r.note)m.append(el('p',r.note,'small'));const f=r.forecast,t=row(fmt(r.date)+(r.time?', '+r.time:''),m,r.place,el('td',f?f.place[1]+' ('+f.place[0]+'–'+f.place[2]+')':'–','num'),el('td',f?f.points[1].toFixed(0)+' ('+f.points[0].toFixed(0)+'–'+f.points[2].toFixed(0)+')':'–','num'));if(r.date<today)t.className='past';$('sched').append(t)}
  if(!d.schedule.length)$('extitle').textContent='Possible races';
@@ -248,6 +262,25 @@ function page(d,me,ix){
   const x=(c/w-1)*F[k]+p,o=d.points[k]&&d.points[k].official;$('out').textContent='About '+x.toFixed(2)+' FIS points'+(o?', '+(x<o?(o-x).toFixed(2)+' better than':(x-o).toFixed(2)+' above')+' the current '+o.toFixed(2):'')+'.'};
  const pen=()=>{f.p.value=((d.points[f.d.value]||{}).penalty??40).toFixed(2);go()};f.d.onchange=pen;f.oninput=go;f.onsubmit=e=>e.preventDefault();pen();
  if(location.hash)document.querySelector(location.hash)?.scrollIntoView();
+}
+
+function study(c,sex){
+ $('method').textContent='This study follows '+c.method;const T=k=>c.trends.find(t=>t.sex===sex&&t.event===k).yearly_gain_same_skiers,sl=T('SL'),gs=T('GS'),name={'2 before college':'Two seasons before college','1 before college':'Last season before college'};
+ const g=x=>Math.abs(x.median_gain)<.05?'level':Math.abs(x.median_gain).toFixed(1)+(x.median_gain>0?' better':' worse');
+ sl.forEach((a,i)=>$('path').append(row(name[a.period]||'College '+a.period,g(a),a.share_improved+'%',g(gs[i]),gs[i].share_improved+'%')));
+ $('pathnote').textContent='Middle change in points over each season for '+(sex==='M'?'men':'women')+', comparing each racer with themselves. Each figure rests on '+Math.min(...sl.concat(gs).map(x=>x.n))+' to '+Math.max(...sl.concat(gs).map(x=>x.n))+' racers.';
+ for(const f of c.findings)$('findings').append(el('li',f.text+' ('+(f.confidence==='solid'?'Solid':'Tentative')+', '+f.sample+'.)'))}
+
+function compare(c,first){
+ if(!c)return;$('colwrap').hidden=false;const since=c.basis==='since before college',any=Object.keys(c.last).length+Object.keys(c.so_far).length;
+ $('colintro').textContent=since?first+' has finished '+c.seasons+' regular college season'+(c.seasons===1?'':'s')+'. This compares the change since before college with past racers who started from about the same points and raced as many seasons.'
+  :c.reason+'. '+(!any?'There is nothing fair to compare yet.':c.basis?'So this compares '+c.basis+', for racers who started from about the same points.':'');
+ for(const k of ['SL','GS']){const a=c.last[k],b=c.so_far[k];if(!a&&!b)continue;const e=el('div');e.append(el('span',N[k]));
+  const ch=x=>Math.abs(x.gain).toFixed(1)+(x.gain>=0?' better':' worse');
+  if(a){e.append(el('b',ch(a)),el('span',(since?'since before college':'last season')+', from '+a.before.toFixed(1)+' to '+a.now.toFixed(1),'small'));
+   e.append(el('p',a.typical==null?'Too few similar racers to compare.':'Similar racers typically '+(Math.abs(a.typical)<.05?'stayed level':(a.typical>0?'gained ':'lost ')+Math.abs(a.typical).toFixed(1))+'. '+first+' gained more than '+a.better_than+'% of '+a.similar+' of them.'))}
+  if(b)e.append(el('p','So far this season: '+ch(b)+' than '+(since?'before college':'last season')+(b.typical==null?'.':', ahead of '+b.better_than+'% of '+b.similar+' similar racers at the end of '+(b.season?'college year '+b.season:'their last season before college')+'.'),'small'));
+  $('col').append(e)}
 }
 
 function trends(t,first){

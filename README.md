@@ -11,6 +11,8 @@ on a GitHub Actions schedule. Standard library only.
 - `update.py` reads FIS (results, points list, calendar) and Bates Athletics (carnivals).
 - `forecast.py` simulates races and the season. `trends.py` looks for patterns in the results. `livefeed.py` reads FIS
   live timing for start lists and unofficial points.
+- `college.py` compares each racer with `college.json`, a finished study of 1,363 past college racers. The study is fixed;
+  each racer's current figure moves with every new result.
 - `points.json` and `fields.json` are caches: the current FIS points list and the fields that stand in for missing start lists.
 
 The points estimate follows the FIS rule for 2026/27: the average of a season's best three slalom or giant slalom
