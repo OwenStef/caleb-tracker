@@ -7,7 +7,7 @@ data is kept and the run exits 1.
 import concurrent.futures, csv, datetime as dt, html, io, json, pathlib, re, statistics, sys, time, unicodedata, urllib.error, urllib.request
 import zoneinfo
 
-import benchmarks, college, forecast, livefeed, trends
+import benchmarks, college, forecast, livefeed, trends, watch
 
 HERE = pathlib.Path(__file__).parent
 RACERS = json.loads((HERE / "racers.json").read_text())
@@ -477,10 +477,16 @@ def main():
             results[slug] = attempt("results of " + slug, job.result, old[slug].get("results", []))
     problems += fill_details(pages, lists)
 
+    streams = season.get("streams", [])
+
     def schedule():
-        s = parse_schedule(get(BATES))
+        page = get(BATES)
+        s = parse_schedule(page)
         if len(s) < 8:
             raise ValueError(f"only {len(s)} races")
+        streams[:] = watch.announced(page, "https://gobatesbobcats.com")
+        for url in watch.SCHEDULES:
+            streams.extend(attempt("streams", lambda: watch.announced(get(url), url[:url.index("/sports")]), []))
         return s
 
     def fis_races(eid):
@@ -593,6 +599,8 @@ def main():
                     e = live_entry(r["_race"], code)
                     if e:
                         live.append(e)
+            if r["date"] >= str(today) and not r.get("other"):
+                r["watch"] = watch.links(r["_race"], host(r) if carnival else None, streams, r.get("codex") in feeds)
             mine.append(r)
         pts = {k: dict(v) for k, v in lists["racers"].get(code, {}).items()}
         counted = res + [{"date": e["date"], "disc": e["disc"], "points": e["points"], "penalty": e["penalty"]}
@@ -707,7 +715,7 @@ def main():
         (HERE / f"racers/{slug}.ics").write_bytes(feed.encode())
         if slug == "caleb-stefanakos":  # the address people subscribed to first
             (HERE / "caleb.ics").write_bytes(feed.encode())
-    (HERE / "season.json").write_text(json.dumps({"checked": checked, "bates": raw, "codes": codes, "extras": extra},
+    (HERE / "season.json").write_text(json.dumps({"checked": checked, "bates": raw, "codes": codes, "streams": streams, "extras": extra},
                                                  indent=1, ensure_ascii=False) + "\n")
 
     def line(racer):

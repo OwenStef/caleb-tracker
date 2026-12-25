@@ -17,6 +17,7 @@ on a GitHub Actions schedule. Standard library only.
 - `benchmarks.py` looks for racers Caleb should measure himself against, from everyone in his races (`meets.json`). It adds
   them to `racers.json` with a `benchmark` date, two per run and eight at most, and retires one only for a much better
   candidate. To keep one for good, delete its `benchmark` field. Entries without that field are never touched.
+- `watch.py` lists where to follow each race. Guesses are marked unconfirmed until a school or FIS posts a link.
 - `points.json` and `fields.json` are caches: the current FIS points list and the fields that stand in for missing start lists.
 
 The points estimate follows the FIS rule for 2026/27: the average of a season's best three slalom or giant slalom

@@ -104,13 +104,13 @@
 <p class="small">On the later races, about 8 in 10 finishers placed inside their forecast range and about 3 in 4 scored inside it. When the model gave a 10% chance, it happened about 1 time in 10. Races more than a few weeks away include a small allowance for racers improving during the season. A racer's chance of finishing is half the model's and half their own record. Every new result updates that racer's trends, points estimate, forecasts and comparison the next time the site checks FIS, about every three hours, and every half hour on winter race afternoons. It doesn't know about injuries, snow, course or training form.</p>
 
 <h2>Watch</h2>
-<p>No livestream has been announced for the 2027 carnivals. These are the places one would appear:</p>
+<p id="streams"></p>
+<p>Each race in the schedule lists its own links. The ones marked "likely" are where the host usually puts video or timing, and they turn into confirmed links by themselves when a school posts a stream or FIS opens live timing for that race.</p>
 <ul>
-<li><a href="https://www.nsnsports.net/colleges/bates/">Bates broadcasts on NSN</a></li>
-<li><a href="https://www.instagram.com/gobatesbobcats/">Bates Athletics on Instagram</a></li>
-<li><a href="https://live.bullitttiming.com">Bullitt live timing</a>, the EISA carnivals' timing company</li>
+<li><a href="https://www.bullitttiming.com/live">Bullitt live timing</a>, which has run the college carnivals</li>
 <li><a href="https://www.bullitttiming.com/eisa">EISA rankings and results</a>, including the NCAA qualifying lists</li>
-<li><a href="https://www.fis-ski.com/DB/general/live.html?sectorcode=AL">FIS live timing</a>, for FIS races outside the carnivals</li>
+<li><a href="https://www.fis-ski.com/DB/general/live.html?sectorcode=AL">FIS live timing</a>, for races outside the carnivals</li>
+<li><a href="https://www.instagram.com/gobatesbobcats/">Bates Athletics on Instagram</a>, for announcements</li>
 </ul>
 
 <h2 id="calendar">Calendar</h2>
@@ -158,6 +158,8 @@ function page(d,me,ix){
  const ahead=r=>r.date>=today&&!r.done&&r.entered!==false,near=d.extras.filter(r=>!r.other&&ahead(r)),sure=d.schedule.concat(near.filter(r=>r.entered)).filter(ahead).sort((a,b)=>a.date<b.date?-1:1)[0],n=sure||near[0];
  if(n){const k=Math.round((day(n.date)-day(today))/864e5);$('when').textContent=(sure?'Next race':'Possible next race')+(k===0?': today':k===1?': tomorrow':' in '+k+' days');$('nx').textContent=n.event+', '+N[n.disc].toLowerCase();$('nxp').textContent=fmt(n.date,{weekday:'long',month:'long',day:'numeric'})+(n.time?', '+n.time+' Eastern':'')+'. '+n.place+(sure?'':". It isn't known yet whether "+first+' is entered.')}
  else $('nx').textContent='No upcoming races found';
+ if(n)$('soon').before(...follow(n));const vid=d.schedule.concat(d.extras).filter(r=>ahead(r)&&(r.watch||[]).some(w=>w.kind==='video'&&w.confirmed));
+ $('streams').textContent=vid.length?'Streams announced so far: '+vid.map(r=>r.event+', '+fmt(r.date,{month:'short',day:'numeric'})).join('; ')+'.':'No livestream has been announced yet for any of these races.';
  const early=sure?near.filter(r=>r.date<sure.date):[];
  if(early.length){$('soon').hidden=false;$('soon').textContent='Possible before then: '+early.slice(0,6).map(r=>r.event+' '+N[r.disc].toLowerCase()+', '+fmt(r.date,{month:'short',day:'numeric'})).join('; ')+(early.length>6?'; and '+(early.length-6)+' more below':'')+'. '+poss+" entry isn't confirmed."}
  if(!d.schedule.length){const b=document.querySelector('.btns .main');b.href='https://www.fis-ski.com/DB/general/live.html?sectorcode=AL';b.textContent='FIS live timing'}
@@ -192,9 +194,9 @@ function page(d,me,ix){
  trends(d.trends,first);
  compare(d.college,first);
  $('schedwrap').hidden=!d.schedule.length;
- for(const r of d.schedule){const m=el('td');m.append(r.event+', '+N[r.disc].toLowerCase());if(r.note)m.append(el('p',r.note,'small'));const f=r.forecast,t=row(fmt(r.date)+(r.time?', '+r.time:''),m,r.place,el('td',f?f.place[1]+' ('+f.place[0]+'–'+f.place[2]+')':'–','num'),el('td',f?f.points[1].toFixed(0)+' ('+f.points[0].toFixed(0)+'–'+f.points[2].toFixed(0)+')':'–','num'));if(r.date<today)t.className='past';$('sched').append(t)}
+ for(const r of d.schedule){const m=el('td');m.append(r.event+', '+N[r.disc].toLowerCase());if(r.note)m.append(el('p',r.note,'small'));m.append(...follow(r));const f=r.forecast,t=row(fmt(r.date)+(r.time?', '+r.time:''),m,r.place,el('td',f?f.place[1]+' ('+f.place[0]+'–'+f.place[2]+')':'–','num'),el('td',f?f.points[1].toFixed(0)+' ('+f.points[0].toFixed(0)+'–'+f.points[2].toFixed(0)+')':'–','num'));if(r.date<today)t.className='past';$('sched').append(t)}
  if(!d.schedule.length)$('extitle').textContent='Possible races';
- for(const r of d.extras){if(r.date<today||r.done||(day(r.date)-day(today))/864e5>45)continue;$('exwrap').hidden=false;const m=el('td'),a=el('a',r.event+', '+N[r.disc].toLowerCase());a.href=r.fis;m.append(a);
+ for(const r of d.extras){if(r.date<today||r.done||(day(r.date)-day(today))/864e5>45)continue;$('exwrap').hidden=false;const m=el('td'),a=el('a',r.event+', '+N[r.disc].toLowerCase());a.href=r.fis;m.append(a,...follow(r));
   if(r.other&&!r.entered)$('lesswrap').hidden=false;$(r.other&&!r.entered?'less':'extras').append(row(fmt(r.date),m,LEVEL[r.level],r.entered===true?'On the start list':r.entered===false?'Not entered':r.why||(r.other?'Unlikely':'Not known yet')))}
  if(!$('extras').children.length)$('extras').append(row('–','None in the next 45 days','',''));
  if(has)$('ptsnote').textContent='Lower is better. Official figures are from the '+ix.list+'. Estimates are unofficial.';
@@ -207,6 +209,12 @@ function page(d,me,ix){
  const pen=()=>{f.p.value=((d.points[f.d.value]||{}).penalty??40).toFixed(2);go()};f.d.onchange=pen;f.oninput=go;f.onsubmit=e=>e.preventDefault();pen();
  if(location.hash)document.querySelector(location.hash)?.scrollIntoView();
 }
+
+function follow(r){
+ // Video and timing links for one race, or nothing when there are none.
+ const out=[];for(const [k,n] of [['video','Watch'],['timing','Timing']]){const ls=(r.watch||[]).filter(w=>w.kind===k);if(!ls.length)continue;const e=el('div',n+(ls.some(w=>w.confirmed)?': ':', likely: '),'small');
+  ls.forEach((w,i)=>{const a=el('a',w.name);a.href=w.url;if(i)e.append(', ');e.append(a);if(!w.confirmed&&ls.some(x=>x.confirmed))e.append(' (likely)')});out.push(e)}
+ return out}
 
 function chances(d,first,fc){
  // Two races in the same event on one day count as one line.
