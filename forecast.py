@@ -1,65 +1,92 @@
 """Race and season forecasts by simulation. Standard library only.
 
-Each racer's day is their list points plus random variation, or a failure to finish. The race
-points and penalty then follow the FIS formula. Spreads and finish rates were fitted to
-December 2026 races in the Northeast. Over 14 races that
-month the 80% ranges held for 84% of finishers' places and 76% of their points.
+Each racer's day is their list points plus random variation, or a failure to finish. The race points and
+penalty then follow the FIS formula. The numbers below were back-tested on 471 races from November 2024 to
+December 2026, using only the points list and results known before each race. They were chosen on 2024/25 and
+kept only where they also did better on the races after it, then refitted on all of them.
 """
 import math
 import random
 
 F = {"SL": 730, "GS": 1010}
-SIGMA = {"SL": 11.5, "GS": 14.0}          # day-to-day spread, in points
-# Chance of not finishing, for list points under 50, under 80, above. Women finished far more slaloms.
-FAIL = {"M": {"SL": (0.38, 0.55, 0.68), "GS": (0.16, 0.39, 0.47)},
-        "W": {"SL": (0.20, 0.32, 0.42), "GS": (0.16, 0.34, 0.42)}}
+SPREAD = {"SL": (5.0, 0.18), "GS": (5.0, 0.20)}   # day-to-day spread: a fixed part, plus a share of the racer's points
+SKEW = 1.5                                        # bad days are further from normal than good ones
 MAX = {"SL": 165.0, "GS": 220.0}
-# College carnivals: more racers miss the second run or don't finish, and giant slalom scores are closer together.
-# Fitted to 20 carnival races from January and February 2026.
-CARNIVAL_FAIL = {"M": {"SL": (0.44, 0.71, 0.90), "GS": (0.36, 0.74, 0.95)},
-                 "W": {"SL": (0.38, 0.54, 0.80), "GS": (0.26, 0.46, 0.72)}}
-CARNIVAL_SIGMA = {"SL": 11.5, "GS": 11.2}
-# A followed racer's chance of not finishing starts from OWN_FAIL, with the weight of PRIOR starts, and moves with
-# their whole record. On 2,233 starts since 2024/25 this predicted better than using only the past year.
+UNRANKED = 120.0                                  # typical day for a racer with no points in the event
+ADDER, MIN_PENALTY = 8.0, 23.0                    # FIS and college races, 26th list 2026/27
+STRETCH = {"UNI": 1.1, "NAC": 1.25}               # gaps to the winner run larger in college and NorAm races
+# Racers get better against today's list as the season goes on: points gained a month or more ahead.
+EASE = {"FIS": 3.5, "UNI": 1.5}
+# Logistic model of not finishing, including not qualifying for the second run; see fail_rate for the terms.
+MISS = [-1.486, 1.475, -0.561, -0.681, -0.203, -0.551, -0.409, 0.31, 0.364, 0.104, 0.382, 1.721, 0.584, 1.173, -0.321, -0.006]
+# A followed racer's own record counts as much as the model. It is pulled toward OWN_FAIL, with the weight of PRIOR starts.
 OWN_FAIL, PRIOR = {"M": {"SL": 0.48, "GS": 0.33}, "W": {"SL": 0.29, "GS": 0.25}}, 5
-UNRANKED = 120.0                          # typical day for a racer with no points in the event
-ADDER, MIN_PENALTY = 8.0, 23.0            # FIS and college races, 26th list 2026/27
 
 
-def fail_rate(disc, pts, sex="M", carnival=False):
-    a, b, c = (CARNIVAL_FAIL if carnival else FAIL)[sex][disc]
-    return a if pts < 50 else b if pts < 80 else c
+def fail_rate(disc, pts, rank, sex="M", kind="FIS"):
+    """Chance of not finishing. rank: place in the field by points, from 0 (best) to 1. kind: FIS, UNI or NAC."""
+    x = min(pts, 120.0) / 50 if pts is not None else 2.6
+    uni, nac, gs, w = kind == "UNI", kind == "NAC", disc == "GS", sex == "W"
+    terms = (1, x, x * x, uni, nac, gs, w, gs * w, uni * gs, uni * w, nac * gs, rank, rank * uni, rank * nac, rank * gs, x * gs)
+    return 1 / (1 + math.exp(-sum(a * b for a, b in zip(MISS, terms))))
 
 
-def race(disc, field, me, floor=MIN_PENALTY, adder=ADDER, sex="M", carnival=False, sims=3000, seed=1):
-    """field: {code: list points or None} for every starter. me: {code: (list points, chance of not finishing,
-    shift from list points)} for the racers of interest, all of them in field.
-    Returns {code: [(place, points, penalty)]}; place and points are None when that racer doesn't finish."""
+def below(u):
+    """For a day's skewed variation y: the chance that y < u, and the average of u - y when it is, else 0."""
+    normal = lambda z: math.erfc(-z / math.sqrt(2)) / 2
+    p = normal(u)
+    chance = max(0.0, p - math.exp(min(700, .5 / SKEW ** 2 - u / SKEW)) * normal(u - 1 / SKEW))
+    return chance, max(0.0, u * p + math.exp(-u * u / 2) / math.sqrt(2 * math.pi) - SKEW * chance)
+
+
+def race(disc, field, me, floor=MIN_PENALTY, adder=ADDER, sex="M", kind="FIS", ahead=0, sims=3000, seed=1):
+    """field: {code: list points or None} for every starter. me: {code: (list points, own share of races not
+    finished, shift from list points)} for the racers of interest, all of them in field. ahead: days until the race.
+    Returns ({code: [(place, points, penalty)]}, {code: odds}). Place and points are None when that racer doesn't
+    finish. odds holds the chance of scoring below the list points, and by how much on average, counting misses as 0.
+    """
     rnd = random.Random(seed)
-    gauss = rnd.gauss
+    gauss, chance, expo = rnd.gauss, rnd.random, rnd.expovariate
     codes = list(field)
     listed = [min(field[c], MAX[disc]) if field[c] is not None else MAX[disc] for c in codes]
     level = [me[c][0] + me[c][2] if c in me else min(field[c], 150.0) if field[c] is not None else UNRANKED for c in codes]
-    spread = (CARNIVAL_SIGMA if carnival else SIGMA)[disc]
-    sig = [spread * max(1.0, x / 65) for x in level]
-    fails = [me[c][1] if c in me else fail_rate(disc, x, sex, carnival) for c, x in zip(codes, level)]
-    n, b = len(codes), sum(sorted(listed)[:5])
-    who = {codes.index(c): c for c in me}
-    out = {c: [] for c in me}
+    a, share = SPREAD[disc]
+    size = math.sqrt(1 + SKEW * SKEW)
+    sig = [(a + share * x) / size for x in level]
+    order = {c: k / len(codes) for k, c in enumerate(sorted(codes, key=lambda c: 999 if field[c] is None else field[c]))}
+    fails = [fail_rate(disc, field[c], order[c], sex, kind) for c in codes]
+    who = {i: c for i, c in enumerate(codes) if c in me}
+    for i, c in who.items():
+        fails[i] = (fails[i] + me[c][1]) / 2
+    ease, stretch = EASE.get(kind, 0) * min(1, max(0, ahead) / 30), STRETCH.get(kind, 1.0)
+    n, b, middle = len(codes), sum(sorted(listed)[:5]), SKEW * math.log(2)
+    out, wins, gains, runs = {c: [] for c in me}, dict.fromkeys(me, 0.0), dict.fromkeys(me, 0.0), 0
     for _ in range(sims):
-        day = sorted((level[i] + gauss(0, sig[i]), i) for i in range(n) if rnd.random() >= fails[i])
+        day = sorted((level[i] + sig[i] * (gauss(0, 1) + SKEW * expo(1) - middle), i) for i in range(n) if chance() >= fails[i])
         if len(day) < 5:
             continue
+        runs += 1
         best = day[0][0]
         top = sorted((listed[i], x) for x, i in day[:10])[:5]
         pen = max((sum(t[0] for t in top) + b - sum(x - best for _, x in top)) / 10, floor) + adder
         left = dict(who)
         for k, (x, i) in enumerate(day):
             if i in left:
-                out[left.pop(i)].append((k + 1, x - best + pen, pen))
+                c = left.pop(i)
+                points = max(0.0, x - ease - best) * stretch + pen
+                out[c].append((k + 1, points, pen))
+        if runs % 5 == 0:  # exact odds given how everyone else did, so races can be ranked without noise
+            for i, c in who.items():
+                others = day[1][0] if day[0][1] == i else best
+                room = (me[c][0] - pen) / stretch
+                if room > 0:
+                    lo, hi = [(others + ease + r - level[i]) / sig[i] + middle for r in (0, room)]
+                    wins[c] += (1 - fails[i]) * below(hi)[0]
+                    gains[c] += (1 - fails[i]) * stretch * sig[i] * (below(hi)[1] - below(lo)[1])
         for c in left.values():
             out[c].append((None, None, pen))
-    return out
+    looks = max(1, runs // 5)
+    return out, {c: (wins[c] / looks, gains[c] / looks) for c in me}
 
 
 def pct(values, q):
@@ -67,7 +94,7 @@ def pct(values, q):
     return v[min(len(v) - 1, int(q * len(v)))]
 
 
-def summary(sim, disc, official):
+def summary(sim, odds, disc, official):
     done = [s for s in sim if s[0]]
     places, pts, pens = [s[0] for s in done], [s[1] for s in done], [s[2] for s in sim]
     pen = pct(pens, .5)
@@ -80,7 +107,9 @@ def summary(sim, disc, official):
             "place": [pct(places, q) for q in (.1, .5, .9)],
             "points": [round(pct(pts, q), 1) for q in (.1, .5, .9)],
             "penalty": round(pen, 1),
-            "beat": round(sum(p < official for p in pts) / len(sim), 3),
+            "beat": round(odds[0], 4),
+            # Points below the list figure this start is worth on average, counting starts that don't get there as 0.
+            "worth": round(odds[1], 3),
             # How far behind the winner still scores better than the current list figure, as a share of the winner's time.
             "gap": round(max(0.0, (official - pen) / F[disc]), 5),
             "groups": groups}

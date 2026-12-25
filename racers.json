@@ -29,5 +29,11 @@
  {"slug": "emile-prouvost", "name": "Emile Prouvost", "code": "6191629", "id": "265848", "sex": "M", "born": 2005, "team": "", "carnivals": true},
  {"slug": "aidan-robin", "name": "Aidan Robin", "code": "6533251", "id": "238789", "sex": "M", "born": 2003, "team": "Saint Michael's College", "carnivals": true},
  {"slug": "william-roy", "name": "William Roy", "code": "6534051", "id": "269319", "sex": "M", "born": 2006, "team": "Carrabassett Valley Academy", "carnivals": false},
- {"slug": "tucker-thayer", "name": "Tucker Thayer", "code": "6534059", "id": "269603", "sex": "M", "born": 2006, "team": "Saint Michael's College", "carnivals": true}
+ {"slug": "tucker-thayer", "name": "Tucker Thayer", "code": "6534059", "id": "269603", "sex": "M", "born": 2006, "team": "Saint Michael's College", "carnivals": true},
+ {"slug": "charles-howe", "name": "Charles Howe", "code": "6534107", "id": "271043", "sex": "M", "born": 2006, "team": "Plymouth State University", "carnivals": true, "benchmark": "2026-12-25"},
+ {"slug": "espen-hunt", "name": "Espen Hunt", "code": "6533543", "id": "253521", "sex": "M", "born": 2004, "team": "Colby College", "carnivals": true, "benchmark": "2026-12-25"},
+ {"slug": "aidan-williamson", "name": "Aidan Williamson", "code": "6534393", "id": "278952", "sex": "M", "born": 2007, "team": "", "carnivals": false, "benchmark": "2026-12-25"},
+ {"slug": "winthrop-flaggert", "name": "Winthrop Flaggert", "code": "6533737", "id": "260614", "sex": "M", "born": 2005, "team": "Colby College", "carnivals": true, "benchmark": "2026-12-25"},
+ {"slug": "curtis-zanni", "name": "Curtis Zanni", "code": "6534086", "id": "270691", "sex": "M", "born": 2006, "team": "Colby College", "carnivals": true, "benchmark": "2026-12-25"},
+ {"slug": "colin-kagan", "name": "Colin Kagan", "code": "6533629", "id": "254434", "sex": "M", "born": 2004, "team": "Saint Lawrence University", "carnivals": true, "benchmark": "2026-12-25"}
 ]

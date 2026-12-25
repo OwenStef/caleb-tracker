@@ -1,11 +1,12 @@
 {
- "updated": "2026-12-25T22:52:13+00:00",
+ "updated": "2026-12-25T23:28:11+00:00",
  "list": "26th FIS points list 2026/27",
  "racers": [
   {
    "slug": "stanley-andrie",
    "name": "Stanley Andrie",
    "sex": "M",
+   "born": 2004,
    "team": "Bates College",
    "fis_id": "252290",
    "points": {
@@ -42,6 +43,7 @@
    "slug": "maggie-blanding",
    "name": "Maggie Blanding",
    "sex": "W",
+   "born": 2004,
    "team": "Bates College",
    "fis_id": "254168",
    "points": {
@@ -78,6 +80,7 @@
    "slug": "zac-bower",
    "name": "Zac Bower",
    "sex": "M",
+   "born": 2003,
    "team": "Bates College",
    "fis_id": "240455",
    "points": {
@@ -114,6 +117,7 @@
    "slug": "meadow-brunelli",
    "name": "Meadow Brunelli",
    "sex": "W",
+   "born": 2007,
    "team": "Bates College",
    "fis_id": "277173",
    "points": {
@@ -150,6 +154,7 @@
    "slug": "mia-bruno",
    "name": "Mia Bruno",
    "sex": "W",
+   "born": 2007,
    "team": "Bates College",
    "fis_id": "279172",
    "points": {
@@ -186,6 +191,7 @@
    "slug": "riley-christopher",
    "name": "Riley Christopher",
    "sex": "W",
+   "born": 2008,
    "team": "Bates College",
    "fis_id": "285990",
    "points": {
@@ -222,6 +228,7 @@
    "slug": "regan-clute",
    "name": "Regan Clute",
    "sex": "W",
+   "born": 2006,
    "team": "Bates College",
    "fis_id": "270876",
    "points": {
@@ -258,6 +265,7 @@
    "slug": "evan-gramas",
    "name": "Evan Gramas",
    "sex": "M",
+   "born": 2005,
    "team": "Bates College",
    "fis_id": "260579",
    "points": {
@@ -294,6 +302,7 @@
    "slug": "brett-haber",
    "name": "Brett Haber",
    "sex": "M",
+   "born": 2003,
    "team": "Bates College",
    "fis_id": "238858",
    "points": {},
@@ -316,6 +325,7 @@
    "slug": "juliette-hoder",
    "name": "Juliette Hoder",
    "sex": "W",
+   "born": 2004,
    "team": "Bates College",
    "fis_id": "254391",
    "points": {
@@ -352,6 +362,7 @@
    "slug": "william-hostetter",
    "name": "William Hostetter",
    "sex": "M",
+   "born": 2006,
    "team": "Bates College",
    "fis_id": "270672",
    "points": {
@@ -388,6 +399,7 @@
    "slug": "helena-jankovic",
    "name": "Helena Jankovic",
    "sex": "W",
+   "born": 2006,
    "team": "Bates College",
    "fis_id": "269168",
    "points": {
@@ -424,6 +436,7 @@
    "slug": "caroline-johnson",
    "name": "Caroline Johnson",
    "sex": "W",
+   "born": 2006,
    "team": "Bates College",
    "fis_id": "269705",
    "points": {
@@ -457,6 +470,7 @@
    "slug": "sydney-kuder",
    "name": "Sydney Kuder",
    "sex": "W",
+   "born": 2007,
    "team": "Bates College",
    "fis_id": "277135",
    "points": {
@@ -493,6 +507,7 @@
    "slug": "kyle-robin",
    "name": "Kyle Robin",
    "sex": "M",
+   "born": 2005,
    "team": "Bates College",
    "fis_id": "262364",
    "points": {
@@ -528,6 +543,7 @@
    "slug": "alex-roguet",
    "name": "Alex Roguet",
    "sex": "M",
+   "born": 2006,
    "team": "Bates College",
    "fis_id": "270368",
    "points": {
@@ -564,6 +580,7 @@
    "slug": "caleb-stefanakos",
    "name": "Caleb Stefanakos",
    "sex": "M",
+   "born": 2005,
    "team": "Bates College",
    "fis_id": "263517",
    "points": {
@@ -600,6 +617,7 @@
    "slug": "griffin-walters",
    "name": "Griffin Walters",
    "sex": "M",
+   "born": 2006,
    "team": "Bates College",
    "fis_id": "270851",
    "points": {
@@ -636,6 +654,7 @@
    "slug": "henry-andrie",
    "name": "Henry Andrie",
    "sex": "M",
+   "born": 2006,
    "team": "Boston College",
    "fis_id": "269329",
    "points": {
@@ -672,6 +691,7 @@
    "slug": "jayden-buckrell",
    "name": "Jayden Buckrell",
    "sex": "M",
+   "born": 2004,
    "team": "",
    "fis_id": "253530",
    "points": {
@@ -705,6 +725,7 @@
    "slug": "alex-krupka",
    "name": "Alex Krupka",
    "sex": "M",
+   "born": 2006,
    "team": "",
    "fis_id": "269177",
    "points": {
@@ -741,6 +762,7 @@
    "slug": "jimmy-krupka",
    "name": "Jimmy Krupka",
    "sex": "M",
+   "born": 1998,
    "team": "",
    "fis_id": "195007",
    "points": {
@@ -774,6 +796,7 @@
    "slug": "rocco-lazzaro",
    "name": "Rocco Lazzaro",
    "sex": "M",
+   "born": 2008,
    "team": "Carrabassett Valley Academy",
    "fis_id": "285904",
    "points": {
@@ -810,6 +833,7 @@
    "slug": "lucia-littlefield",
    "name": "Lucia Littlefield",
    "sex": "W",
+   "born": 2008,
    "team": "Carrabassett Valley Academy",
    "fis_id": "285556",
    "points": {
@@ -846,6 +870,7 @@
    "slug": "javier-lorrain-beaucage",
    "name": "Javier Lorrain-Beaucage",
    "sex": "M",
+   "born": 2005,
    "team": "",
    "fis_id": "265459",
    "points": {
@@ -882,6 +907,7 @@
    "slug": "brady-malboeuf",
    "name": "Brady Malboeuf",
    "sex": "M",
+   "born": 2005,
    "team": "Colby College",
    "fis_id": "263997",
    "points": {
@@ -918,6 +944,7 @@
    "slug": "althea-noyes",
    "name": "Althea Noyes",
    "sex": "W",
+   "born": 2005,
    "team": "Colby College",
    "fis_id": "262312",
    "points": {
@@ -954,6 +981,7 @@
    "slug": "emile-prouvost",
    "name": "Emile Prouvost",
    "sex": "M",
+   "born": 2005,
    "team": "",
    "fis_id": "265848",
    "points": {
@@ -990,6 +1018,7 @@
    "slug": "aidan-robin",
    "name": "Aidan Robin",
    "sex": "M",
+   "born": 2003,
    "team": "Saint Michael's College",
    "fis_id": "238789",
    "points": {
@@ -1026,6 +1055,7 @@
    "slug": "william-roy",
    "name": "William Roy",
    "sex": "M",
+   "born": 2006,
    "team": "Carrabassett Valley Academy",
    "fis_id": "269319",
    "points": {
@@ -1062,6 +1092,7 @@
    "slug": "tucker-thayer",
    "name": "Tucker Thayer",
    "sex": "M",
+   "born": 2006,
    "team": "Saint Michael's College",
    "fis_id": "269603",
    "points": {
@@ -1091,6 +1122,216 @@
    "season": {
     "starts": 6,
     "finished": 4
+   },
+   "live": false
+  },
+  {
+   "slug": "charles-howe",
+   "name": "Charles Howe",
+   "sex": "M",
+   "born": 2006,
+   "team": "Plymouth State University",
+   "fis_id": "271043",
+   "benchmark": "2026-12-25",
+   "points": {
+    "SL": {
+     "official": 51.94,
+     "rank": 789,
+     "projected": 51.94
+    },
+    "GS": {
+     "official": 51.41,
+     "rank": 810,
+     "projected": 51.41
+    }
+   },
+   "last": {
+    "date": "2026-12-22",
+    "place": "Sunday River Resort",
+    "disc": "SL",
+    "pos": "44",
+    "of": 67,
+    "points": 79.73
+   },
+   "college": {},
+   "season": {
+    "starts": 6,
+    "finished": 3
+   },
+   "live": false
+  },
+  {
+   "slug": "espen-hunt",
+   "name": "Espen Hunt",
+   "sex": "M",
+   "born": 2004,
+   "team": "Colby College",
+   "fis_id": "253521",
+   "benchmark": "2026-12-25",
+   "points": {
+    "SL": {
+     "official": 47.95,
+     "rank": 671,
+     "projected": 47.95
+    },
+    "GS": {
+     "official": 50.24,
+     "rank": 768,
+     "projected": 50.24
+    }
+   },
+   "last": {
+    "date": "2026-12-22",
+    "place": "Sunday River Resort",
+    "disc": "SL",
+    "pos": "33",
+    "of": 67,
+    "points": 71.85
+   },
+   "college": {},
+   "season": {
+    "starts": 16,
+    "finished": 10
+   },
+   "live": false
+  },
+  {
+   "slug": "aidan-williamson",
+   "name": "Aidan Williamson",
+   "sex": "M",
+   "born": 2007,
+   "team": "",
+   "fis_id": "278952",
+   "benchmark": "2026-12-25",
+   "points": {
+    "SL": {
+     "official": 60.53,
+     "rank": 1066,
+     "projected": 60.53
+    },
+    "GS": {
+     "official": 44.97,
+     "rank": 577,
+     "projected": 44.97
+    }
+   },
+   "last": {
+    "date": "2026-12-22",
+    "place": "Sunday River Resort",
+    "disc": "SL",
+    "pos": "DNF1",
+    "of": 67,
+    "points": null
+   },
+   "college": {},
+   "season": {
+    "starts": 9,
+    "finished": 4
+   },
+   "live": false
+  },
+  {
+   "slug": "winthrop-flaggert",
+   "name": "Winthrop Flaggert",
+   "sex": "M",
+   "born": 2005,
+   "team": "Colby College",
+   "fis_id": "260614",
+   "benchmark": "2026-12-25",
+   "points": {
+    "SL": {
+     "official": 45.71,
+     "rank": 604,
+     "projected": 45.71
+    },
+    "GS": {
+     "official": 49.29,
+     "rank": 733,
+     "projected": 49.29
+    }
+   },
+   "last": {
+    "date": "2026-12-22",
+    "place": "Sunday River Resort",
+    "disc": "SL",
+    "pos": "19",
+    "of": 67,
+    "points": 58.33
+   },
+   "college": {},
+   "season": {
+    "starts": 5,
+    "finished": 5
+   },
+   "live": false
+  },
+  {
+   "slug": "curtis-zanni",
+   "name": "Curtis Zanni",
+   "sex": "M",
+   "born": 2006,
+   "team": "Colby College",
+   "fis_id": "270691",
+   "benchmark": "2026-12-25",
+   "points": {
+    "SL": {
+     "official": 45.78,
+     "rank": 606,
+     "projected": 45.78
+    },
+    "GS": {
+     "official": 47.4,
+     "rank": 664,
+     "projected": 47.4
+    }
+   },
+   "last": {
+    "date": "2026-12-22",
+    "place": "Sunday River Resort",
+    "disc": "SL",
+    "pos": "11",
+    "of": 67,
+    "points": 50.79
+   },
+   "college": {},
+   "season": {
+    "starts": 6,
+    "finished": 5
+   },
+   "live": false
+  },
+  {
+   "slug": "colin-kagan",
+   "name": "Colin Kagan",
+   "sex": "M",
+   "born": 2004,
+   "team": "Saint Lawrence University",
+   "fis_id": "254434",
+   "benchmark": "2026-12-25",
+   "points": {
+    "SL": {
+     "official": 49.56,
+     "rank": 718,
+     "projected": 49.56
+    },
+    "GS": {
+     "official": 48.5,
+     "rank": 702,
+     "projected": 48.5
+    }
+   },
+   "last": {
+    "date": "2026-12-22",
+    "place": "Steamboat Ski and Resort / Howelsen Hill",
+    "disc": "SL",
+    "pos": "DNF1",
+    "of": 38,
+    "points": null
+   },
+   "college": {},
+   "season": {
+    "starts": 4,
+    "finished": 3
    },
    "live": false
   }

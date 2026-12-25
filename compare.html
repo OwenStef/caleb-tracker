@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare two ski racers</title>
+<meta name="description" content="Any two racers side by side: FIS points, development by season and age, trends, head-to-head results and forecasts.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<div class="top"><label>First racer<select id="a"></select></label><label>Second racer<select id="b"></select></label><a id="back" href="./">Back to the tracker</a></div>
+<h1 id="title">Compare two racers</h1>
+<ul class="find" id="sum" aria-live="polite"><li>Loading…</li></ul>
+</header>
+<main id="main" class="pair" hidden>
+<h2>Now</h2>
+<div class="scroll"><table><thead class="names"></thead><tbody id="now"></tbody></table></div>
+<p class="small">Bold marks the better figure. Lower FIS points are better.</p>
+
+<h2>Head to head</h2>
+<p id="h2h"></p>
+<div class="scroll" id="metwrap"><table><thead class="names" data-first="Race"></thead><tbody id="met"></tbody></table></div>
+<button class="btn plain" id="metmore" hidden></button>
+
+<h2>Development</h2>
+<div class="panel"><label style="display:block;max-width:14rem">Event<select id="ev"><option value="SL">Slalom</option><option value="GS">Giant slalom</option></select></label>
+<div class="key" id="key" style="margin-top:.8rem"></div><div class="chart" id="chart"></div><p id="few" hidden>There are too few scored results in this event to draw.</p></div>
+<h3 id="devhead">Best three average, season by season</h3>
+<div class="scroll"><table><thead class="names" data-first="Season"></thead><tbody id="dev"></tbody></table></div>
+<div id="agewrap"><h3>At the same age</h3>
+<div class="scroll"><table><thead class="names" data-first="Age that winter"></thead><tbody id="age"></tbody></table></div></div>
+<div id="colwrap"><h3>Against similar college racers</h3>
+<div class="scroll"><table><thead class="names" data-first=""></thead><tbody id="col"></tbody></table></div>
+<p class="small">The share of past college racers, starting from about the same points, that each one has gained more than. <a href="./#study">How college racers develop</a></p></div>
+<p class="small">Points leave out the 8 that FIS has added to college and FIS races since 2025/26, so seasons can be compared.</p>
+
+<h2>Trends</h2>
+<div class="scroll"><table><thead class="names" data-first="Pattern"></thead><tbody id="eff"></tbody></table></div>
+<p class="small">Bold patterns would rarely appear by luck: "clear" is under 1 time in 100, "possible" up to 1 in 20. The rest are too close to call.</p>
+<div id="hillwrap"><h3>Hills both have raced often</h3>
+<div class="scroll"><table><thead class="names" data-first="Hill"></thead><tbody id="hill"></tbody></table></div>
+<p class="small">Points against that racer's own season median, then finishes out of starts.</p></div>
+
+<div id="fcwrap"><h2>Coming up</h2>
+<div class="scroll"><table><thead class="names" data-first="Race"></thead><tbody id="fc"></tbody></table></div>
+<p class="small">Likely place and points if they finish, and the chance of beating their own list figure. Entries outside the carnivals aren't confirmed until the start list is out.</p></div>
+</main>
+<footer class="small"><p id="upd"></p><p>Unofficial. Source: <a href="https://www.fis-ski.com/">FIS</a>.</p></footer>
+<script src="common.js"></script>
+<script>
+const q=new URLSearchParams(location.search),both=['SL','GS'],num=(x,n=1)=>x==null?'–':x.toFixed(n);
+let ix,at=0;
+get('index.json').then(i=>{ix=i;const has=s=>s&&ix.racers.some(r=>r.slug===s);
+ const a=has(q.get('a'))?q.get('a'):'caleb-stefanakos',me=ix.racers.find(r=>r.slug===a);
+ const near=(ix.racers.find(r=>r.benchmark&&r.slug!==a&&r.sex===me.sex)||ix.racers.find(r=>r.slug!==a&&r.sex===me.sex)).slug,b=has(q.get('b'))&&q.get('b')!==a?q.get('b'):near;
+ picker($('a'),ix.racers,a);picker($('b'),ix.racers,b);$('a').onchange=$('b').onchange=go;
+ $('upd').textContent='Last updated '+new Date(ix.updated).toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short'})+'.';return go()}).catch(fail);
+function fail(e){console.error(e);$('main').hidden=true;$('sum').replaceChildren(el('li',"The race data didn't load. Refresh to try again."))}
+function go(){const a=$('a').value,b=$('b').value,n=++at;$('back').href='./?racer='+a;
+ if(a===b){$('main').hidden=true;$('title').textContent='Compare two racers';$('sum').replaceChildren(el('li','Choose two different racers.'));return}
+ history.replaceState(null,'','?a='+a+'&b='+b);
+ return Promise.all([a,b].map(s=>get('racers/'+s+'.json'))).then(d=>{if(n===at)show(d)}).catch(fail)}
+
+// One row: a label and a cell per racer. The better value is bold, when better says which way is better.
+function line(label,cells,values,lower=true){const t=row(label,...cells);if(values&&values.every(v=>v!=null)&&values[0]!==values[1])t.children[1+((values[0]<values[1])===lower?0:1)].className='better';return t}
+const cell=(main,sub)=>{const t=el('td',main);if(sub)t.append(el('div',sub,'small'));return t};
+
+function show(d){
+ const R=d.map(x=>x.racer),n=R.map(r=>r.name.split(' ')[0]),[A,B]=n[0]===n[1]?R.map(r=>r.name):n,same=R[0].sex===R[1].sex,S=[];
+ document.title=R[0].name+' and '+R[1].name;$('title').textContent=R[0].name+' and '+R[1].name;$('main').hidden=false;
+ for(const h of document.querySelectorAll('.names'))h.replaceChildren(row(el('th',h.dataset.first??''),el('th',R[0].name),el('th',R[1].name)));
+ for(const i of ['now','met','dev','age','col','eff','hill','fc','key'])$(i).replaceChildren();
+ const two=f=>d.map(f);
+ // Now
+ for(const k of both){const p=two(x=>x.points[k]);if(!p[0]&&!p[1])continue;
+  $('now').append(line(N[k]+' FIS points',p.map(x=>x?cell(x.official.toFixed(2),(x.rank?'World rank '+x.rank:'')+(x.projected<x.official-.005?', next list about '+x.projected.toFixed(2):'')):'–'),p.map(x=>x&&x.official)));
+  if(p[0]&&p[1]&&same){const g=p[0].official-p[1].official;S.push(Math.abs(g)<.5?'They are level in '+N[k].toLowerCase()+', at '+p[0].official.toFixed(2)+' and '+p[1].official.toFixed(2)+'.':(g<0?A:B)+' is '+Math.abs(g).toFixed(1)+' points better in '+N[k].toLowerCase()+' on the current list.')}}
+ for(const k of both){const f=two(x=>x.points[k]&&x.points[k].form);if(f.some(x=>x&&x.starts))$('now').append(line(N[k]+' finishes, past year',f.map(x=>x&&x.starts?pc(x.scored/x.starts)+' ('+x.scored+' of '+x.starts+')':'–'),f.map(x=>x&&x.starts?x.scored/x.starts:null),false))}
+ for(const k of both){const f=two(x=>x.points[k]&&x.points[k].outlook);if(f.some(x=>x&&x.races))$('now').append(line(N[k]+': chance the list figure improves in the carnivals',f.map(x=>x&&x.races?pc(x.chance):'–'),f.map(x=>x&&x.races?x.chance:null),false))}
+ // Head to head
+ const theirs=new Map(d[1].results.map(r=>[r.id,r])),met=d[0].results.filter(r=>theirs.has(r.id)&&both.includes(r.disc)&&!r.pos.startsWith('DNS')&&!theirs.get(r.id).pos.startsWith('DNS')).map(r=>[r,theirs.get(r.id)]);
+ const fin=met.filter(p=>p.every(r=>/^\d+$/.test(r.pos))),wins=ps=>ps.filter(p=>+p[0].pos<+p[1].pos).length;
+ $('metwrap').hidden=!met.length;$('metmore').hidden=true;
+ if(!met.length)$('h2h').textContent=same?"They haven't started the same slalom or giant slalom yet.":"They race in separate men's and women's fields, so there are no shared races, and their points aren't on the same scale. Compare how each has developed instead.";
+ else{const by=both.map(k=>{const f=fin.filter(p=>p[0].disc===k);return f.length?wins(f)+' of '+f.length+' in '+N[k].toLowerCase():null}).filter(Boolean),lately=fin.filter(p=>+day(today)-day(p[0].date)<365*864e5);
+  $('h2h').textContent='They have started '+met.length+' of the same races and both finished '+fin.length+'.'+(fin.length?' '+A+' was ahead '+(by.length>1?wins(fin)+' times: '+list(by):by[0])+'.':'')+(lately.length&&lately.length<fin.length?' In the past year it was '+wins(lately)+' of '+lately.length+'.':'');
+  if(fin.length){const w=wins(fin),l=fin.length-w;S.push(w===l?'Head to head they are even, '+w+' each.':(w>l?A:B)+' leads head to head, '+Math.max(w,l)+' to '+Math.min(w,l)+', when both finish.')}
+  const add=ps=>ps.forEach(p=>{const m=el('td'),a=el('a',p[0].place+', '+N[p[0].disc].toLowerCase());a.href='https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid='+p[0].id;m.append(a,el('div',fmt(p[0].date,{month:'short',day:'numeric',year:'numeric'}),'small'));
+   const v=p.map(r=>/^\d+$/.test(r.pos)?+r.pos:null),t=line('',p.map(r=>cell(place(r),r.points!=null?r.points.toFixed(2)+' points':'')),v);t.firstChild.replaceWith(m);$('met').append(t)});
+  add(met.slice(0,8));if(met.length>8){$('metmore').hidden=false;$('metmore').textContent='Show all '+met.length+' races';$('metmore').onclick=()=>{add(met.slice(8));$('metmore').hidden=true}}}
+ // Development
+ const col=['var(--sl)','var(--gs)'],ser={a:[col[0],R[0].name],b:[col[1],R[1].name]};
+ for(const k in ser){const s=el('span'),i=el('i');i.style.background=ser[k][0];s.append(i,ser[k][1]);$('key').append(s)}
+ $('key').append(el('span',"Higher on the chart is better. Lines show each season's median.",'small'));
+ const draw=()=>{const k=$('ev').value,raw=d.flatMap((x,i)=>x.trends.scores.filter(s=>s[1]===k).map(s=>[s[0],'ab'[i],...s.slice(2)]));$('few').hidden=raw.length>1;$('chart').hidden=raw.length<2;if(raw.length>1)chart(raw,$('chart'),ser);
+  $('devhead').textContent=N[k]+': best three average, season by season';$('dev').replaceChildren();$('age').replaceChildren();
+  const m=two(x=>new Map(x.trends.seasons.filter(s=>s.disc===k).map(s=>[s.season,s]))),yr=s=>+s.slice(0,4)+1;
+  const show=s=>s?cell(s.best3!=null?s.best3.toFixed(1):s.median!=null?s.median.toFixed(1)+' median':'–',s.finished+' of '+s.starts+' finished'):'–',best=s=>s&&s.best3!=null?s.best3:null;
+  for(const s of [...new Set([...m[0].keys(),...m[1].keys()])].sort().reverse()){const p=m.map(x=>x.get(s));$('dev').append(line(s,p.map(show),same?p.map(best):null))}
+  const ages=m.map((x,i)=>new Map([...x.values()].map(s=>[yr(s.season)-R[i].born,s]))),shared=[...ages[0].keys()].filter(g=>ages[1].has(g)).sort((x,y)=>y-x);
+  $('agewrap').hidden=!shared.length||R[0].born===R[1].born;for(const g of shared){const p=ages.map(x=>x.get(g));$('age').append(line(String(g),p.map(show),same?p.map(best):null))}
+  if(!$('dev').children.length)$('dev').append(row('–','No starts','No starts'))};
+ $('ev').onchange=draw;draw();
+ for(const k of both){const h=two(x=>{const s=x.trends.seasons.filter(s=>s.disc===k&&s.best3!=null);return s.length>1?[s[0],s[1]]:null});if(!h[0]||!h[1]||h[0][0].season!==h[1][0].season||h[0][1].season!==h[1][1].season)continue;const g=h.map(([x,y])=>y.best3-x.best3);
+  if(Math.abs(g[0]-g[1])>=2)S.push((g[0]>g[1]?A:B)+' has moved more in '+N[k].toLowerCase()+' since '+h[0][1].season+': '+g.map((x,i)=>[A,B][i]+' is '+Math.abs(x).toFixed(1)+(x>=0?' better':' worse')).join(', ')+' on the best three average.')}
+ let any=false;for(const [key,name] of [['last','up to last season'],['so_far','so far this season']])for(const k of both){const p=two(x=>x.college&&x.college[key][k]);if(!p.some(x=>x&&x.better_than!=null))continue;any=true;
+  $('col').append(line(N[k]+', '+name,p.map(x=>x&&x.better_than!=null?cell(x.better_than+'%',Math.abs(x.gain).toFixed(1)+(x.gain>=0?' better':' worse')+', typical '+(x.typical>=0?x.typical.toFixed(1)+' better':(-x.typical).toFixed(1)+' worse')):'–'),p.map(x=>x&&x.better_than!=null?x.better_than:null),false))}
+ $('colwrap').hidden=!any;
+ // Trends
+ const e=two(x=>new Map(x.trends.effects.map(f=>[f.name+f.kind,f]))),say=f=>{if(!f)return cell('Too few races');const v=f.kind==='finish'?pc(f.with)+' against '+pc(f.without):f.kind==='runs'?'Better in '+f.up+', worse in '+f.down:Math.abs(f.diff).toFixed(1)+(f.diff>0?' worse':' better'),c=cell(v,{clear:'Clear',possible:'Possible',none:'No pattern'}[f.strength]);if(f.strength!=='none')c.className='better';return c};
+ for(const [k,f] of new Map([...e[0],...e[1]]))$('eff').append(row(f.name+{points:': points',finish:': finishing',runs:''}[f.kind],say(e[0].get(k)),say(e[1].get(k))));
+ if(!$('eff').children.length)$('eff').append(row('–','Too few races','Too few races'));
+ const v=two(x=>new Map(x.trends.venues.map(h=>[h.place,h]))),hills=[...v[0].keys()].filter(h=>v[1].has(h));$('hillwrap').hidden=!hills.length;
+ for(const h of hills){const p=v.map(x=>x.get(h));$('hill').append(line(h,p.map(x=>cell(x.against==null?'Too few scores':Math.abs(x.against).toFixed(1)+(x.against>0?' worse':' better'),x.finished+' of '+x.starts+' finished')),p.map(x=>x.against)))}
+ // Coming up: races both have a forecast for
+ const f=two(x=>new Map(x.schedule.concat(x.extras).filter(r=>r.forecast&&r.date>=today).map(r=>[(r.codex||r.event)+r.date+r.disc,r]))),up=[...f[0].keys()].filter(k=>f[1].has(k)).sort((x,y)=>f[0].get(x).date<f[0].get(y).date?-1:1).slice(0,15);
+ $('fcwrap').hidden=!up.length;for(const k of up){const p=f.map(x=>x.get(k)),m=el('td',p[0].event+', '+N[p[0].disc].toLowerCase());m.append(el('div',fmt(p[0].date)+(p[0].level?', '+LEVEL[p[0].level]:''),'small'));
+  const t=line('',p.map(r=>cell('Place '+r.forecast.place[1]+', '+r.forecast.points[1].toFixed(0)+' points',pc(r.forecast.beat)+' to beat their list figure')),p.map(r=>r.forecast.points[1]));t.firstChild.replaceWith(m);$('fc').append(t)}
+ $('sum').replaceChildren(...(S.length?S:[same?'Not enough results yet to sum up in a line.':'A man and a woman race separate fields, so compare their development, not their points.']).map(x=>el('li',x)))}
+</script>
+</body>
+</html>

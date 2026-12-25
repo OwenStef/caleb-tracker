@@ -4,10 +4,10 @@ racers.json says who is followed. Each racer gets racers/<slug>.json and racers/
 them all, and season.json keeps the shared race schedule. If a source fails or looks wrong, the last good
 data is kept and the run exits 1.
 """
-import concurrent.futures, csv, datetime as dt, html, io, json, pathlib, re, statistics, sys, time, urllib.error, urllib.request
+import concurrent.futures, csv, datetime as dt, html, io, json, pathlib, re, statistics, sys, time, unicodedata, urllib.error, urllib.request
 import zoneinfo
 
-import college, forecast, livefeed, trends
+import benchmarks, college, forecast, livefeed, trends
 
 HERE = pathlib.Path(__file__).parent
 RACERS = json.loads((HERE / "racers.json").read_text())
@@ -138,14 +138,23 @@ def parse_race(page, points, disc, codes):
     return out
 
 
-def starters(page):
-    """FIS codes of everyone on a results page, in page order."""
-    codes = []
-    for row in rows(page):
-        code = next((x for x in cells(row) if re.fullmatch(r"\d{5,8}", x)), None)
-        if "competitorid=" in row and code and code not in codes:
-            codes.append(code)
-    return codes
+def entrants(page):
+    """Everyone who started, in page order: {code: (place or None, name, competitor id, birth year)}.
+    Racers who skipped the first run are listed on the page too, and are left out."""
+    out = {}
+    page = re.sub(r"(?s)<!--.*?-->", "", page)
+    for part in re.split(r"(?=Did not \w+(?: for)? (?:1st|2nd) run|Did not (?:start|finish)|Disqualified)", page):
+        if re.match(r"Did not start(?! 2nd)", part):
+            continue
+        for row in rows(part):
+            c = cells(row)
+            k = next((k for k, x in enumerate(c) if re.fullmatch(r"\d{5,8}", x)), None)
+            who = re.search(r"competitorid=(\d+)", row)
+            if who and k is not None and c[k] not in out:
+                year = next((int(x) for x in c[k + 2:] if re.fullmatch(r"(19|20)\d\d", x)), None)
+                ranked = not part.startswith("Di") and c[0].isdigit() and k > 0
+                out[c[k]] = (int(c[0]) if ranked else None, c[k + 1] if len(c) > k + 1 else "", who[1], year)
+    return out
 
 
 def clock(hhmm):
@@ -185,6 +194,12 @@ def parse_calendar(page):
     return out
 
 
+def points_file(list_id):
+    raw = get("https://www.fis-ski.com/DB/fis_athletes/ajax/fispointslistfunctions/export_fispointslist.html"
+              f"?export_csv=true&sectorcode=AL&seasoncode=2027&listid={list_id}")
+    return list(csv.DictReader(io.StringIO(raw.lstrip("\ufeff"))))
+
+
 def load_points(name, list_id):
     """The official list, downloaded once per FIS list: everyone's slalom and giant slalom points by sex, and
     all the figures and ranks of the racers followed here."""
@@ -193,10 +208,8 @@ def load_points(name, list_id):
     codes = {r["code"] for r in RACERS}
     if old.get("list") == name and set(old.get("followed", [])) == codes:
         return old
-    raw = get(f"https://www.fis-ski.com/DB/fis_athletes/ajax/fispointslistfunctions/export_fispointslist.html"
-              f"?export_csv=true&sectorcode=AL&seasoncode=2027&listid={list_id}")
     out = {"list": name, "followed": sorted(codes), "racers": {}, "M": {}, "W": {}}
-    for row in csv.DictReader(io.StringIO(raw.lstrip("\ufeff"))):
+    for row in points_file(list_id):
         if row["Gender"] in out and (row["SLpoints"] or row["GSpoints"]):
             out[row["Gender"]][row["Fiscode"]] = {
                 "name": f"{row['Firstname']} {row['Lastname'].title()}",
@@ -399,6 +412,47 @@ def fill_details(pages, lists):
     return bad
 
 
+def measure(racers, results, lists, today):
+    """Look for racers Caleb should measure himself against, and add or retire them in racers.json for the next run.
+    Returns what his page says about each one, including favorites who would qualify."""
+    meets = load("meets.json") or {"races": {}, "people": {}, "lists": {}}
+    caleb = next(r for r in racers if r["slug"] == benchmarks.WHO)
+    since = str(today - dt.timedelta(400))
+    todo = [r for r in results if r["date"] >= since and r["disc"] in BEST_OF and not r["pos"].startswith("DNS")
+            and (r["id"] not in meets["races"] or (today - dt.date.fromisoformat(r["date"])).days < 3)]
+    with concurrent.futures.ThreadPoolExecutor(4) as pool:
+        for r, found in zip(todo, pool.map(lambda r: entrants(get(RACE + r["id"])), todo)):
+            if caleb["code"] not in found:
+                continue
+            meets["races"][r["id"]] = {"date": r["date"], "disc": r["disc"], "cat": r["cat"], "starts": list(found),
+                                       "places": {c: x[0] for c, x in found.items() if x[0]}}
+            meets["people"].update({c: [benchmarks.tidy(x[1]), x[2], x[3]] for c, x in found.items()})
+    meets["races"] = {k: v for k, v in meets["races"].items() if v["date"] >= since}
+    met = {c for r in meets["races"].values() for c in r["starts"]}
+    meets["people"] = {c: v for c, v in meets["people"].items() if c in met}
+    points = lists[caleb["sex"]]
+    benchmarks.remember(meets, points, str(today))
+    (HERE / "meets.json").write_text(json.dumps(meets, ensure_ascii=False, separators=(",", ":")) + "\n")
+
+    ranked = benchmarks.rank(meets, points, caleb["code"], caleb["born"], str(today))
+    add, drop = benchmarks.choose(ranked, racers, str(today))
+    if add or drop:
+        clubs = {r["Fiscode"]: r["Skiclub"] for r in points_file(current_list()[1])}
+        keep = [r for r in racers if r["slug"] not in drop]
+        for x in add:
+            slug = re.sub(r"[^a-z]+", "-", unicodedata.normalize("NFKD", x["name"]).encode("ascii", "ignore").decode().lower()).strip("-")
+            if any(r["slug"] == slug for r in keep):
+                slug += "-" + x["code"]
+            keep.append({"slug": slug, "name": x["name"], "code": x["code"], "id": x["id"], "sex": caleb["sex"], "born": x["born"],
+                         "team": benchmarks.team(clubs.get(x["code"])), "carnivals": x["college"] > 5, "benchmark": str(today)})
+        (HERE / "racers.json").write_text("[\n" + ",\n".join(" " + json.dumps(r, ensure_ascii=False) for r in keep) + "\n]\n")
+        print("benchmarks added:", [x["name"] for x in add], "retired:", drop)
+    slugs = {r["code"]: r for r in racers}
+    return [{"slug": slugs[x["code"]]["slug"], "name": slugs[x["code"]]["name"], "team": slugs[x["code"]]["team"], "added": slugs[x["code"]].get("benchmark"),
+             **{k: x[k] for k in ("met", "ahead", "gaps", "then", "climbed", "both", "beat")}}
+            for x in ranked if x["code"] in slugs and (slugs[x["code"]].get("benchmark") or x["score"] >= benchmarks.ENOUGH - 1)]
+
+
 def main():
     now = dt.datetime.now(dt.timezone.utc)
     today = now.astimezone(EASTERN).date()
@@ -544,15 +598,30 @@ def main():
         counted = res + [{"date": e["date"], "disc": e["disc"], "points": e["points"], "penalty": e["penalty"]}
                          for e in live if e.get("points")]
         project(pts, counted)
-        data[racer["slug"]] = {"racer": {k: racer[k] for k in ("slug", "name", "sex", "team")} | {"fis_id": racer["id"]},
+        data[racer["slug"]] = {"racer": {k: racer[k] for k in ("slug", "name", "sex", "born", "team")} | {"fis_id": racer["id"]}
+                               | ({"benchmark": racer["benchmark"]} if racer.get("benchmark") else {}),
                                "points": pts, "live": live, "races": mine, "results": res, "_counted": counted}
 
     fields = load("fields.json")
 
+    # Races these racers have been in, latest first: the best guide to who turns up at the same hill again.
+    held = {}
+    for racer in RACERS:
+        for r in results[racer["slug"]]:
+            hill = HILLS.search(r["place"])
+            if hill and r["date"] >= str(today - dt.timedelta(800)) and (r.get("of") or 0) >= 30:
+                held[r["id"]] = (r["date"], r["id"], racer["sex"], r["disc"], r["cat"], hill.group())
+
     def stand_in(r):
-        key = STAND_IN[r["sex"]].get((host(r) if "level" not in r else {"NAC": "NAC"}.get(r["level"], "FIS"), r["disc"]))
+        """Who raced last time: the same carnival, or the same hill, event and level, or else a typical field."""
+        if "level" in r:
+            hill = HILLS.search(r["place"])
+            same = max((h for h in held.values() if hill and h[2:] == (r["sex"], r["disc"], r["level"], hill.group())), default=None)
+            key = same[1] if same else STAND_IN[r["sex"]].get(("NAC" if r["level"] == "NAC" else "FIS", r["disc"]))
+        else:
+            key = STAND_IN[r["sex"]].get((host(r), r["disc"]))
         if key and key not in fields:
-            fields[key] = starters(get(RACE + key))
+            fields[key] = list(entrants(get(RACE + key)))
             (HERE / "fields.json").write_text(json.dumps(fields) + "\n")
         return fields.get(key)
 
@@ -576,14 +645,16 @@ def main():
             me = {}
             for code, (slug, _, off) in entries.items():
                 fail, shift = form(results[slug], d, off, r["sex"])
-                if "level" not in r:  # the average of their own rate and the carnival rate at their level predicted best
-                    fail = (fail + forecast.fail_rate(d, off, r["sex"], True)) / 2
                 me[code] = (off, fail, shift)
             field = {c: table.get(c, {}).get(d) for c in [*codes, *(c for c in entries if c not in codes)]}
-            runs = forecast.race(d, field, me, *rule(r), sex=r["sex"], carnival="level" not in r, seed=int(r["date"].replace("-", "")) + (d == "GS"))
+            kind = r.get("level", "UNI")
+            kind = kind if kind in ("UNI", "NAC") else "FIS"
+            runs, odds = forecast.race(d, field, me, *rule(r), sex=r["sex"], kind=kind,
+                                       ahead=(dt.date.fromisoformat(r["date"]) - today).days,
+                                       seed=int(r["date"].replace("-", "")) + (d == "GS"))
             best = sorted((table[c][d], table[c]["name"]) for c in codes if d in table.get(c, {}))[:5]
             for code, (slug, m, off) in entries.items():
-                m["forecast"] = forecast.summary(runs[code], d, off)
+                m["forecast"] = forecast.summary(runs[code], odds[code], d, off)
                 m["field"] = {"real": real, "size": len(field), "seed": 1 + sum(o is not None and o < off for o in field.values())}
                 if real:
                     m["favorites"] = [{"name": n, "points": p} for p, n in best]
@@ -607,9 +678,16 @@ def main():
 
     attempt("forecast", forecasts, True)
 
-    group = trends.group({s: x["results"] for s, x in data.items()})
+    data[benchmarks.WHO]["benchmarks"] = attempt(
+        "benchmarks", lambda: measure(RACERS, results[benchmarks.WHO], lists, today), old[benchmarks.WHO].get("benchmarks", []))
+
+    chosen = {r["slug"] for r in RACERS if not r.get("benchmark")}
+    group = trends.group({s: x["results"] for s, x in data.items() if s in chosen})
     changed, stamp, limit = [], now.strftime("%Y%m%dT%H%M%SZ"), str(today + dt.timedelta(SOON))
     (HERE / "racers").mkdir(exist_ok=True)
+    for path in (HERE / "racers").iterdir():  # retired benchmarks
+        if path.stem not in old:
+            path.unlink()
     for racer in RACERS:
         slug, x = racer["slug"], data[racer["slug"]]
         for r in x["races"]:
