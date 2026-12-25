@@ -1,16 +1,18 @@
 """Refresh every racer's data and calendar from the FIS and Bates sites. Standard library only.
 
 racers.json says who is followed. Each racer gets racers/<slug>.json and racers/<slug>.ics, index.json lists
-them all, and season.json keeps the shared race schedule. If a source fails or looks wrong, the last good
+them all, and season.json keeps the shared race schedule. Predictions, comparisons and benchmark racers go to
+locked/, encrypted by vault.py, and never into the public files or the log. If a source fails or looks wrong, the last good
 data is kept and the run exits 1.
 """
 import concurrent.futures, csv, datetime as dt, html, io, json, pathlib, re, statistics, sys, time, unicodedata, urllib.error, urllib.request
 import zoneinfo
 
-import benchmarks, college, forecast, livefeed, trends, watch
+import benchmarks, college, forecast, livefeed, trends, vault, watch
 
 HERE = pathlib.Path(__file__).parent
-RACERS = json.loads((HERE / "racers.json").read_text())
+RACERS = json.loads((HERE / "racers.json").read_text())   # main() adds the benchmark racers, whose list is locked
+VAULT = None
 FIS = "https://www.fis-ski.com/DB/general/"
 BIO = FIS + "athlete-biography.html?sectorcode=AL&competitorid={}&type="
 RACE = FIS + "results.html?sectorcode=AL&raceid="
@@ -203,8 +205,7 @@ def points_file(list_id):
 def load_points(name, list_id):
     """The official list, downloaded once per FIS list: everyone's slalom and giant slalom points by sex, and
     all the figures and ranks of the racers followed here."""
-    path = HERE / "points.json"
-    old = json.loads(path.read_text()) if path.exists() else {}
+    old = load_locked("points", {})
     codes = {r["code"] for r in RACERS}
     if old.get("list") == name and set(old.get("followed", [])) == codes:
         return old
@@ -220,7 +221,7 @@ def load_points(name, list_id):
                 for d in ("SL", "GS", "SG", "DH") if row[d + "points"]}
     if min(len(out["M"]), len(out["W"])) < 2000:
         raise ValueError(f"only {len(out['M'])} men and {len(out['W'])} women in the points list")
-    path.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n")
+    save_locked("points", out)
     return out
 
 
@@ -375,6 +376,17 @@ def load(name):
     return json.loads(path.read_text()) if path.exists() else {}
 
 
+def load_locked(name, default):
+    """A locked file, or the readable one from before anything was locked."""
+    found = VAULT.load(name)
+    return found if found is not None else load(name + ".json") or default
+
+
+def save_locked(name, value):
+    VAULT.save(name, value)
+    (HERE / (name + ".json")).unlink(missing_ok=True)
+
+
 def fetch_results(racer, old, lists, pages):
     """All of one racer's results, with race details. Details of races over ten days old are fetched once."""
     rs = parse_results(get(BIO.format(racer["id"]) + "result&limit=1000"), racer["id"])
@@ -413,9 +425,9 @@ def fill_details(pages, lists):
 
 
 def measure(racers, results, lists, today):
-    """Look for racers Caleb should measure himself against, and add or retire them in racers.json for the next run.
+    """Look for racers Caleb should measure himself against, and add or retire them for the next run.
     Returns what his page says about each one, including favorites who would qualify."""
-    meets = load("meets.json") or {"races": {}, "people": {}, "lists": {}}
+    meets = load_locked("meets", {"races": {}, "people": {}, "lists": {}})
     caleb = next(r for r in racers if r["slug"] == benchmarks.WHO)
     since = str(today - dt.timedelta(400))
     todo = [r for r in results if r["date"] >= since and r["disc"] in BEST_OF and not r["pos"].startswith("DNS")
@@ -432,7 +444,7 @@ def measure(racers, results, lists, today):
     meets["people"] = {c: v for c, v in meets["people"].items() if c in met}
     points = lists[caleb["sex"]]
     benchmarks.remember(meets, points, str(today))
-    (HERE / "meets.json").write_text(json.dumps(meets, ensure_ascii=False, separators=(",", ":")) + "\n")
+    save_locked("meets", meets)
 
     ranked = benchmarks.rank(meets, points, caleb["code"], caleb["born"], str(today))
     add, drop = benchmarks.choose(ranked, racers, str(today))
@@ -445,8 +457,7 @@ def measure(racers, results, lists, today):
                 slug += "-" + x["code"]
             keep.append({"slug": slug, "name": x["name"], "code": x["code"], "id": x["id"], "sex": caleb["sex"], "born": x["born"],
                          "team": benchmarks.team(clubs.get(x["code"])), "carnivals": x["college"] > 5, "benchmark": str(today)})
-        (HERE / "racers.json").write_text("[\n" + ",\n".join(" " + json.dumps(r, ensure_ascii=False) for r in keep) + "\n]\n")
-        print("benchmarks added:", [x["name"] for x in add], "retired:", drop)
+        VAULT.save("benchmarks", [r for r in keep if r.get("benchmark")])
     slugs = {r["code"]: r for r in racers}
     return [{"slug": slugs[x["code"]]["slug"], "name": slugs[x["code"]]["name"], "team": slugs[x["code"]]["team"], "added": slugs[x["code"]].get("benchmark"),
              **{k: x[k] for k in ("met", "ahead", "gaps", "then", "climbed", "both", "beat")}}
@@ -456,8 +467,26 @@ def measure(racers, results, lists, today):
 def main():
     now = dt.datetime.now(dt.timezone.utc)
     today = now.astimezone(EASTERN).date()
+    global VAULT
+    VAULT = vault.from_environment(HERE / "locked")
+    for name in ("college", "points", "meets"):  # these were readable files before anything was locked
+        if (HERE / (name + ".json")).exists():
+            save_locked(name, load_locked(name, None))
+    college.use(VAULT.load("college"))
+    if VAULT.load("benchmarks") is None:  # they were in racers.json before anything was locked
+        VAULT.save("benchmarks", [r for r in RACERS if r.get("benchmark")])
+    chosen = [r for r in RACERS if not r.get("benchmark")]
+    RACERS[:] = chosen + [r for r in VAULT.load("benchmarks") if r["code"] not in {c["code"] for c in chosen}]
+    if any(r.get("benchmark") for r in load("racers.json")):
+        (HERE / "racers.json").write_text("[\n" + ",\n".join(" " + json.dumps(r, ensure_ascii=False) for r in chosen) + "\n]\n")
+    chosen = {r["slug"] for r in chosen}
+
+    def stored(racer):
+        """The name of a racer's locked file. A benchmark racer's doesn't show who it is."""
+        return racer["slug"] if racer["slug"] in chosen else VAULT.hidden(racer["slug"])
+
     season, index = load("season.json"), load("index.json")
-    old = {r["slug"]: load(f"racers/{r['slug']}.json") for r in RACERS}
+    old = {r["slug"]: (None if r["slug"] in chosen else VAULT.load(stored(r))) or load(f"racers/{r['slug']}.json") for r in RACERS}
     problems = []
 
     def attempt(name, fn, fallback):
@@ -469,12 +498,12 @@ def main():
                 raise
             return fallback
 
-    lists = attempt("points", lambda: load_points(*current_list()), load("points.json") or None)
+    lists = attempt("points", lambda: load_points(*current_list()), load_locked("points", None))
     pages, results = {}, {}
     with concurrent.futures.ThreadPoolExecutor(6) as pool:
         jobs = {r["slug"]: pool.submit(fetch_results, r, old[r["slug"]].get("results", []), lists, pages) for r in RACERS}
         for slug, job in jobs.items():
-            results[slug] = attempt("results of " + slug, job.result, old[slug].get("results", []))
+            results[slug] = attempt("results of " + (slug if slug in chosen else "a benchmark racer"), job.result, old[slug].get("results", []))
     problems += fill_details(pages, lists)
 
     streams = season.get("streams", [])
@@ -687,14 +716,13 @@ def main():
     attempt("forecast", forecasts, True)
 
     data[benchmarks.WHO]["benchmarks"] = attempt(
-        "benchmarks", lambda: measure(RACERS, results[benchmarks.WHO], lists, today), old[benchmarks.WHO].get("benchmarks", []))
+        "benchmarks", lambda: measure(RACERS, results[benchmarks.WHO], lists, today), (VAULT.load(benchmarks.WHO) or {}).get("benchmarks", []))
 
-    chosen = {r["slug"] for r in RACERS if not r.get("benchmark")}
     group = trends.group({s: x["results"] for s, x in data.items() if s in chosen})
-    changed, stamp, limit = [], now.strftime("%Y%m%dT%H%M%SZ"), str(today + dt.timedelta(SOON))
+    changed, stamp, limit = 0, now.strftime("%Y%m%dT%H%M%SZ"), str(today + dt.timedelta(SOON))
     (HERE / "racers").mkdir(exist_ok=True)
-    for path in (HERE / "racers").iterdir():  # retired benchmarks
-        if path.stem not in old:
+    for path in (HERE / "racers").iterdir():
+        if path.stem not in chosen:
             path.unlink()
     for racer in RACERS:
         slug, x = racer["slug"], data[racer["slug"]]
@@ -706,15 +734,24 @@ def main():
         races = x.pop("races")
         x["schedule"], x["extras"] = [r for r in races if "level" not in r], [r for r in races if "level" in r]
         x = json.loads(json.dumps(x))
-        if x == old[slug]:
+        if slug not in chosen:  # locked as a whole, so it can't be told that this racer is followed
+            changed += VAULT.save(stored(racer), x)
             continue
-        changed.append(slug)
-        (HERE / f"racers/{slug}.json").write_text(json.dumps(x, ensure_ascii=False, separators=(",", ":")) + "\n")
+        public, locked = vault.split_racer(x)
+        changed += VAULT.save(slug, locked)
+        if public == old[slug]:
+            continue
+        changed += 1
+        (HERE / f"racers/{slug}.json").write_text(json.dumps(public, ensure_ascii=False, separators=(",", ":")) + "\n")
         feed = ics(x["schedule"] + [e for e in x["extras"] if e.get("entered") or
                                     not e["other"] and e.get("entered") is not False and e["date"] <= limit], racer, stamp)
         (HERE / f"racers/{slug}.ics").write_bytes(feed.encode())
         if slug == "caleb-stefanakos":  # the address people subscribed to first
             (HERE / "caleb.ics").write_bytes(feed.encode())
+    known = {stored(r) for r in RACERS} | {"college", "points", "meets", "benchmarks", "index"}
+    for path in VAULT.folder.glob("*.bin"):  # retired benchmarks
+        if path.stem not in known:
+            path.unlink()
     (HERE / "season.json").write_text(json.dumps({"checked": checked, "bates": raw, "codes": codes, "streams": streams, "extras": extra},
                                                  indent=1, ensure_ascii=False) + "\n")
 
@@ -727,13 +764,16 @@ def main():
                 "college": college.line(racer["code"]),
                 "season": trends.season_line(x["results"], SEASON_START), "live": bool(x["live"])}
 
-    new = {"list": lists["list"], "racers": [line(r) for r in RACERS], "group": group, "college": college.study()}
+    lines = {r["slug"]: vault.split_line(line(r)) for r in RACERS if r["slug"] in chosen}
+    changed += VAULT.save("index", {"racers": {s: x[1] for s, x in lines.items()}, "group": group, "college": college.study(),
+                                    "benchmarks": [{**line(r), "file": stored(r)} for r in RACERS if r["slug"] not in chosen]})
+    new = {"list": lists["list"], "racers": [x[0] for x in lines.values()]}
     # Unchanged data gets a new time stamp once a day, only to show the updater is alive.
     if changed or json.loads(json.dumps(new)) != {k: v for k, v in index.items() if k != "updated"} \
             or (now - dt.datetime.fromisoformat(index["updated"])).total_seconds() > 20 * 3600:
         (HERE / "index.json").write_text(json.dumps({"updated": now.isoformat(timespec="seconds"), **new},
                                                     indent=1, ensure_ascii=False) + "\n")
-    print("changed:", ", ".join(changed) or "nothing")
+    print("files changed:", changed)
     if problems:
         sys.exit("\n".join(problems))
 

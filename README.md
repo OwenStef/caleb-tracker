@@ -2,7 +2,7 @@
 
 A static site for the Bates College alpine team, a list of favorites, and benchmark racers for Caleb Stefanakos.
 `index.html` shows one racer and `compare.html` any two side by side; they share `common.js` and `style.css`. `update.py` refreshes the data
-on a GitHub Actions schedule. Standard library only.
+on a GitHub Actions schedule.
 
 - `racers.json` lists who is followed, matched by FIS code so nobody appears twice. To add someone, add a line with their
   FIS code and competitor id (the `competitorid` in their FIS page address). `carnivals` says whether they race the EISA
@@ -12,13 +12,19 @@ on a GitHub Actions schedule. Standard library only.
 - `update.py` reads FIS (results, points list, calendar) and Bates Athletics (carnivals).
 - `forecast.py` simulates races and the season. `trends.py` looks for patterns in the results. `livefeed.py` reads FIS
   live timing for start lists and unofficial points.
-- `college.py` compares each racer with `college.json`, a finished study of 1,363 past college racers. The study is fixed;
+- `college.py` compares each racer with `locked/college`, a finished study of 1,363 past college racers. The study is fixed;
   each racer's current figure moves with every new result.
-- `benchmarks.py` looks for racers Caleb should measure himself against, from everyone in his races (`meets.json`). It adds
-  them to `racers.json` with a `benchmark` date, two per run and eight at most, and retires one only for a much better
-  candidate. To keep one for good, delete its `benchmark` field. Entries without that field are never touched.
+- `benchmarks.py` looks for racers Caleb should measure himself against, from everyone in his races. It adds two per run and
+  eight at most, and retires one only for a much better candidate. To follow one for good, add them to `racers.json`.
 - `watch.py` lists where to follow each race. Guesses are marked unconfirmed until a school or FIS posts a link.
-- `points.json` and `fields.json` are caches: the current FIS points list and the fields that stand in for missing start lists.
+- `fields.json` is a cache of the fields that stand in for missing start lists.
+- `vault.py` encrypts everything in `locked/`: predictions, comparisons, benchmark racers, the college study, and the caches they
+  rest on. The rest of the files hold only what is listed at the bottom of `vault.py`. The page opens `locked/` with the
+  password (the full stop at the end of the page, or `#more` in the address); `sections.html` has the extra sections.
+
+The updater needs `pip install cryptography` and the password in `TRACKER_PASSWORD`, a GitHub Actions secret of at least 12
+characters. Without it, or with the wrong one, it stops and changes nothing. To change the password, save the old one as
+`TRACKER_OLD_PASSWORD`, set the new `TRACKER_PASSWORD`, run the workflow once, then delete the old one.
 
 The points estimate follows the FIS rule for 2026/27: the average of a season's best three slalom or giant slalom
 results replaces the base figure only when it is lower. Results count with the category adder of 8 (none for NorAm).

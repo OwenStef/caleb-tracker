@@ -1,14 +1,17 @@
 """Compare each racer with similar college racers of the past. Standard library only.
 
-college.json holds a finished study of 1,363 college racers, so its averages stay fixed. A new result changes
+locked/college holds a finished study of 1,363 college racers, so its averages stay fixed. A new result changes
 only the racer's own current figure. Points are on the study's scale: what a world rank was worth in July 2025.
 """
-import json
 import math
-import pathlib
 import statistics
 
-STUDY = json.loads((pathlib.Path(__file__).parent / "college.json").read_text())
+STUDY = {}
+
+
+def use(study):
+    """The study is locked, so update.py hands it over once it is open."""
+    STUDY.update(study)
 
 
 def compare(key, before, now, season, code):

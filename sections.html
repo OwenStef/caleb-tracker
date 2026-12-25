@@ -1,0 +1,63 @@
+<div data-for="a">
+<h2>Race forecast</h2>
+<p id="nofc" hidden></p>
+<div class="panel" id="fpanel"><label>Race<select id="pick"></select></label><p id="fintro"></p>
+<div class="stats" id="fstats"></div>
+<div id="frange"></div>
+<h3>Points by finishing place</h3>
+<div class="scroll"><table><thead><tr><th>Place</th><th>Chance</th><th>Likely points</th><th>Against the list</th></tr></thead><tbody id="fgroups"></tbody></table></div>
+<p id="fgap"></p><div id="ffav"></div>
+<p class="small" id="fsrc"></p></div>
+
+<div id="oppwrap" hidden><h2 id="best">Best opportunities for points</h2>
+<p id="oppintro"></p>
+<div class="scroll"><table><thead><tr><th>Date</th><th>Race</th><th>Chance to beat the list figure</th><th>Points on a very good day</th><th>Likely place</th></tr></thead><tbody id="opp"></tbody></table></div>
+<button class="btn plain" id="oppmore" hidden>Show every race</button>
+<p class="small">Every race left on the calendar with a forecast, best chance first. A very good day is the best 1 finish in 10. Until a start list is out, the field is the one that raced at the same hill or carnival last time, so expect the order to move. It updates with every result and start list.</p>
+<p class="small">In the last four seasons, 2,876 starts by the racers first followed here point the same way: 7% of starts in November and December ended up among a racer's three best scores of the season, against 13% in January, 18% in February, 22% in March and 25% in April. Open FIS races did it more often (19%) than college races (11%) or NorAms (10%).</p></div>
+</div>
+<div data-for="b">
+<div id="takewrap"><h2>What it takes to improve</h2>
+<div class="pts" id="take"></div></div>
+
+<div id="trendwrap"><h2>Trends</h2>
+<div class="panel"><h3 style="margin-top:0">FIS points, race by race</h3>
+<div class="key"><span><i style="background:var(--sl)"></i>Slalom</span><span><i style="background:var(--gs)"></i>Giant slalom</span><span class="small">Higher on the chart is better. Lines show each season's median.</span></div>
+<div class="chart" id="chart"></div></div>
+<p id="arc"></p>
+<h3>Season by season</h3>
+<div class="scroll"><table><thead><tr><th>Season</th><th>Event</th><th>Finished</th><th>Best 3 average</th><th>Median points</th><th>Typical place</th></tr></thead><tbody id="seasons"></tbody></table></div>
+<h3>Patterns</h3>
+<div id="found"></div>
+<details><summary>Everything checked</summary><div class="scroll"><table><thead><tr><th>When</th><th>What</th><th>Difference</th><th>Races</th><th>Evidence</th></tr></thead><tbody id="effects"></tbody></table></div></details>
+<div id="venwrap"><h3>By hill</h3>
+<div class="scroll"><table><thead><tr><th>Hill</th><th>Finished</th><th>Points against own season median</th></tr></thead><tbody id="venues"></tbody></table></div></div>
+<p class="small">These points leave out the 8 that FIS has added to college and FIS races since 2025/26, so seasons can be compared. "Clear" patterns would rarely appear by luck (under 1 time in 100) and "possible" ones up to 1 time in 20. With this many comparisons, expect some of the possible ones to be luck.</p></div>
+
+<div id="colwrap" hidden><h2>Compared with other college racers</h2>
+<p id="colintro"></p>
+<div class="pts" id="col"></div>
+<p class="small">Points here are on the study's own scale: what a world rank was worth in July 2025, without the 8 added since 2025/26. Similar racers started within 15% of the same points. "So far" uses the current estimate, while past racers' figures are from the end of a season, so expect it to move. <a href="#study">How college racers develop</a></p></div>
+
+<div id="benchwrap" hidden><h2 id="benchmarks">Racers to measure against</h2>
+<p>These racers meet Caleb often, are close in age, and score a little better, or were level a year ago and have pulled ahead. The tracker looks for new ones after every result and adds them itself, up to eight at a time.</p>
+<div class="scroll"><table><thead><tr><th>Racer</th><th>Against Caleb's points</th><th>A year ago</th><th>Races together</th><th>Caleb ahead</th></tr></thead><tbody id="bench"></tbody></table></div>
+<p class="small">Points are the average of slalom and giant slalom on the current list. Races together covers the past year. "Caleb ahead" counts races both finished.</p></div>
+</div>
+<div data-for="c">
+<h2 id="study">How college racers develop</h2>
+<p id="method"></p>
+<div class="scroll"><table><thead><tr><th>Season</th><th>Slalom, typical gain</th><th>Improved</th><th>Giant slalom, typical gain</th><th>Improved</th></tr></thead><tbody id="path"></tbody></table></div>
+<p class="small" id="pathnote"></p>
+<h3>What the study found</h3>
+<ul class="find" id="findings"></ul>
+
+<h2>How the forecasts work</h2>
+<p>Each race is simulated 3,000 times. Every starter's day is drawn around their official FIS points, with a chance of not finishing, and the FIS formula turns the result into points. Until the start list is out, the field from the last race at the same hill or carnival stands in for the real one.</p>
+<p>The model was tested on 471 past races, from November 2024 to December 2026, forecasting each one from only what was known that morning. Adjustments were chosen on the 2024/25 races and kept if they also did better on the later ones. On those later races, across everyone who started, the error in finishing chances fell 11% and the error in places fell 10%. For the racers followed here, points forecasts improved 3%, places 2%, and finishing chances stayed about the same.</p>
+<p class="small">On the later races, about 8 in 10 finishers placed inside their forecast range and about 3 in 4 scored inside it. When the model gave a 10% chance, it happened about 1 time in 10. Races more than a few weeks away include a small allowance for racers improving during the season. A racer's chance of finishing is half the model's and half their own record. Every new result updates that racer's trends, points estimate, forecasts and comparison the next time the site checks FIS, about every three hours, and every half hour on winter race afternoons. It doesn't know about injuries, snow, course or training form.</p>
+</div>
+<div data-for="d">
+<div id="groupwrap"><h3>Patterns across the whole group</h3><div id="group"></div>
+<p class="small">Each racer counts once, compared with their own usual level. The patterns overlap, so they don't show causes.</p></div>
+</div>

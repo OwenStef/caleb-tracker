@@ -2,8 +2,8 @@
 
 Everyone who starts the same races is scored on how often they meet, how close their points are, and age. The
 target is someone about 5 points better in both events. Anyone who was level a year ago and has pulled ahead gets
-extra credit. The best few are added to racers.json, marked with the date in "benchmark", so they stay apart from
-the favorites chosen by hand. meets.json holds the shared races and a monthly copy of the points of everyone in them.
+extra credit. The best few join the locked list of benchmarks, with the date in "benchmark", so they stay apart from
+the favorites chosen by hand. locked/meets holds the shared races and a monthly copy of the points of everyone in them.
 """
 import datetime as dt
 import re

@@ -10,6 +10,31 @@ const place=r=>/^\d+$/.test(r.pos)?r.pos+(r.of?' of '+r.of:''):r.pos.replace(/^(
 const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
 const get=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(u);return r.json()});
 const today=new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'});
+// Predictions and comparisons are encrypted files in locked/ (see vault.py). The password never leaves the browser.
+const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const vault={key:null,
+ async open(raw){const k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);try{await vault.plain('lock',bytes(vault.lock.check),k);vault.key=k;return true}catch{return false}},
+ plain:(name,b,k)=>crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:new TextEncoder().encode(name)},k,b.slice(12)),
+ // Opens with the key this device kept, if there is one and it still fits.
+ async start(){let kept;try{kept=localStorage.getItem('tracker')}catch{}
+  if(kept)try{vault.lock=await get('locked/lock.json');if(!await vault.open(bytes(kept)))localStorage.removeItem('tracker')}catch(e){console.error(e)}},
+ async enter(word){vault.lock=vault.lock||await get('locked/lock.json');
+  const p=await crypto.subtle.importKey('raw',new TextEncoder().encode(word.normalize('NFKC').trim()),'PBKDF2',false,['deriveBits']);
+  const raw=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:bytes(vault.lock.salt),iterations:vault.lock.rounds},p,256));
+  if(!await vault.open(raw))return false;localStorage.setItem('tracker',btoa(String.fromCharCode(...raw)));return true},
+ async read(name){const r=await fetch('locked/'+name+'.bin',{cache:'no-cache'});if(!r.ok)throw Error(name);
+  const b=await vault.plain(name,new Uint8Array(await r.arrayBuffer()),vault.key);return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).json()},
+ points(p,q={}){for(const k in q)p[k]={...p[k],...q[k]};return p},
+ join(ix,more){for(const r of ix.racers){const {points,...x}=more.racers[r.slug]||{};Object.assign(r,x);vault.points(r.points,points)}
+  return {...ix,group:more.group,college:more.college,racers:ix.racers.concat(more.benchmarks)}},
+ async racer(r){if(r.file)return vault.read(r.file);const d=await get('racers/'+r.slug+'.json');if(!vault.key)return d;
+  const {racer,points,races,...x}=await vault.read(r.slug);Object.assign(d,x);vault.points(d.points,points);
+  for(const e of d.schedule.concat(d.extras))Object.assign(e,races[[e.date,e.event,e.disc,e.codex||''].join('|')]);return d}};
+// The way in and out: the full stop at the end of the page, or #more in the address.
+function door(){const f=$('door'),i=f.querySelector('input'),say=f.querySelector('[role=status]');
+ if(vault.key){const b=el('button','Lock on this device','btn plain');b.type='button';b.onclick=()=>{localStorage.removeItem('tracker');location.href='./'};f.replaceChildren(b)}
+ const show=()=>{f.hidden=false;f.scrollIntoView({block:'center'});i.focus()};$('dot').onclick=()=>f.hidden?show():f.hidden=true;if(location.hash==='#more'&&!vault.key)show();
+ f.onsubmit=async e=>{e.preventDefault();say.textContent='Checking…';try{if(await vault.enter(i.value)){location.hash==='#more'&&history.replaceState(null,'',location.pathname+location.search);location.reload()}else say.textContent="That didn't match."}catch(x){console.error(x);say.textContent="That didn't load. Try again."}}}
 const GROUPS=[['Bates men',r=>!r.benchmark&&r.team==='Bates College'&&r.sex==='M','BM'],['Bates women',r=>!r.benchmark&&r.team==='Bates College'&&r.sex==='W','BW'],['Favorites',r=>!r.benchmark&&r.team!=='Bates College','F'],['Benchmarks for Caleb',r=>r.benchmark,'B']];
 const picker=(sel,racers,value)=>{for(const [n,t] of GROUPS){const rs=racers.filter(t);if(!rs.length)continue;const g=el('optgroup');g.label=n;for(const r of rs){const o=el('option',r.name);o.value=r.slug;g.append(o)}sel.append(g)}sel.value=value};
 

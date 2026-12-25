@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Compare two ski racers</title>
-<meta name="description" content="Any two racers side by side: FIS points, development by season and age, trends, head-to-head results and forecasts.">
+<title>Ski race tracker</title>
+<meta name="robots" content="noindex">
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
 <div class="top"><label>First racer<select id="a"></select></label><label>Second racer<select id="b"></select></label><a id="back" href="./">Back to the tracker</a></div>
-<h1 id="title">Compare two racers</h1>
+<h1 id="title">Ski race tracker</h1>
 <ul class="find" id="sum" aria-live="polite"><li>Loading…</li></ul>
 </header>
 <main id="main" class="pair" hidden>
@@ -52,7 +52,7 @@
 <script>
 const q=new URLSearchParams(location.search),both=['SL','GS'],num=(x,n=1)=>x==null?'–':x.toFixed(n);
 let ix,at=0;
-get('index.json').then(i=>{ix=i;const has=s=>s&&ix.racers.some(r=>r.slug===s);
+Promise.all([get('index.json'),vault.start()]).then(async([i])=>{if(!vault.key)return location.replace('./');ix=vault.join(i,await vault.read('index'));const has=s=>s&&ix.racers.some(r=>r.slug===s);
  const a=has(q.get('a'))?q.get('a'):'caleb-stefanakos',me=ix.racers.find(r=>r.slug===a);
  const near=(ix.racers.find(r=>r.benchmark&&r.slug!==a&&r.sex===me.sex)||ix.racers.find(r=>r.slug!==a&&r.sex===me.sex)).slug,b=has(q.get('b'))&&q.get('b')!==a?q.get('b'):near;
  picker($('a'),ix.racers,a);picker($('b'),ix.racers,b);$('a').onchange=$('b').onchange=go;
@@ -61,7 +61,7 @@ function fail(e){console.error(e);$('main').hidden=true;$('sum').replaceChildren
 function go(){const a=$('a').value,b=$('b').value,n=++at;$('back').href='./?racer='+a;
  if(a===b){$('main').hidden=true;$('title').textContent='Compare two racers';$('sum').replaceChildren(el('li','Choose two different racers.'));return}
  history.replaceState(null,'','?a='+a+'&b='+b);
- return Promise.all([a,b].map(s=>get('racers/'+s+'.json'))).then(d=>{if(n===at)show(d)}).catch(fail)}
+ return Promise.all([a,b].map(s=>vault.racer(ix.racers.find(r=>r.slug===s)))).then(d=>{if(n===at)show(d)}).catch(fail)}
 
 // One row: a label and a cell per racer. The better value is bold, when better says which way is better.
 function line(label,cells,values,lower=true){const t=row(label,...cells);if(values&&values.every(v=>v!=null)&&values[0]!==values[1])t.children[1+((values[0]<values[1])===lower?0:1)].className='better';return t}
