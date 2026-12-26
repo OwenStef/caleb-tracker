@@ -84,7 +84,7 @@ const slug=new URLSearchParams(location.search).get('racer')||'caleb-stefanakos'
 Promise.all([get('index.json'),vault.start()]).then(async([ix])=>{
  const open=vault.key;
  if(open){ix=vault.join(ix,await vault.read('index'));const t=el('template');t.innerHTML=await fetch('sections.html',{cache:'no-cache'}).then(r=>r.text());for(const p of t.content.querySelectorAll('[data-for]'))document.querySelector('[data-slot='+p.dataset.for+']').append(...p.childNodes);
-  $('pair').hidden=false;$('schedhead').append(el('th','Forecast place'),el('th','Forecast points'));$('schednote').textContent=' Forecasts show the middle outcome if both runs are finished.';$('allnote').textContent='"Gained more than similar racers" is the share of similar past racers each one had out-improved by the end of last season. ';const o=el('option','Benchmarks for Caleb');o.value='B';$('grp').append(o)}
+  $('pair').hidden=false;$('schedhead').append(el('th','Forecast place'),el('th','Forecast points'));$('schednote').textContent=' Forecast place and points are the middle outcome if both runs are finished.';$('allnote').textContent='"Gained more than similar racers" is the share of similar past racers each one had out-improved by the end of last season. ';const o=el('option','Benchmarks for Caleb');o.value='B';$('grp').append(o)}
  const me=ix.racers.find(r=>r.slug===slug)||ix.racers.find(r=>r.slug==='caleb-stefanakos');
  picker($('who'),ix.racers,me.slug);$('who').onchange=()=>location.search='?racer='+$('who').value;
  $('upd').textContent='Last updated '+new Date(ix.updated).toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short'})+'.';
@@ -144,7 +144,7 @@ function more(d,first,has){
  const fc=d.schedule.concat(d.extras).filter(r=>r.forecast&&r.date>=today).sort((a,b)=>a.date<b.date?-1:1);
  const show=nd=>{for(const i of ['fstats','frange','fgroups','ffav'])$(i).replaceChildren();const f=nd.forecast,o=d.points[nd.disc].official,st=(k,v,s)=>{const e=el('div');e.append(el('span',k,'small'),el('b',v),el('span',s||'','small'));return e};
   $('fintro').textContent=(nd.level&&!nd.entered?'Only if '+first+' enters: ':'')+fmt(nd.date,{weekday:'long',month:'long',day:'numeric'})+'. By FIS points, '+first+' ranks '+nd.field.seed+' of '+nd.field.size+(nd.field.real?' on the start list.':' in the stand-in field.');
-  $('fstats').append(st('Likely place',f.place[1],'if '+first+' finishes'),st('Likely points',f.points[1].toFixed(1),'list figure is '+o.toFixed(2)),st('Finishes both runs',pc(f.finish)),st('Scores better than '+o.toFixed(2),pc(f.beat),'in this race'));
+  $('fstats').append(st('Likely place',f.place[1],'if '+first+' finishes'),st('Likely points',f.points[1].toFixed(1),'if '+first+' finishes. List figure: '+o.toFixed(2)),st('Finishes both runs',pc(f.finish)),st('Scores better than '+o.toFixed(2),pc(f.beat),'counting a DNF as no'));
   const m=Math.max(nd.field.size*.65,f.place[2]+3),bar=el('div',null,'bar'),i=el('i'),u=el('u');i.style.left=f.place[0]/m*100+'%';i.style.width=(f.place[2]-f.place[0])/m*100+'%';u.style.left=f.place[1]/m*100+'%';bar.append(i,u);bar.setAttribute('aria-hidden','true');
   $('frange').append(bar,el('p','8 times in 10, a finish lands between '+f.place[0]+' and '+f.place[2]+', worth '+f.points[0].toFixed(0)+' to '+f.points[2].toFixed(0)+' points.','small'));
   for(const g of f.groups){const x=o-g.points;$('fgroups').append(row(g.place,pc(g.chance),g.points.toFixed(1),Math.abs(x).toFixed(1)+(x>0?' better':' worse')))}

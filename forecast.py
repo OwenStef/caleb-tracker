@@ -19,8 +19,10 @@ STRETCH = {"UNI": 1.1, "NAC": 1.25}               # gaps to the winner run large
 EASE = {"FIS": 3.5, "UNI": 1.5}
 # Logistic model of not finishing, including not qualifying for the second run; see fail_rate for the terms.
 MISS = [-1.486, 1.475, -0.561, -0.681, -0.203, -0.551, -0.409, 0.31, 0.364, 0.104, 0.382, 1.721, 0.584, 1.173, -0.321, -0.006]
-# A followed racer's own record counts as much as the model. It is pulled toward OWN_FAIL, with the weight of PRIOR starts.
+# A followed racer's own record is pulled toward OWN_FAIL, with the weight of PRIOR starts, then joined with the model.
 OWN_FAIL, PRIOR = {"M": {"SL": 0.48, "GS": 0.33}, "W": {"SL": 0.29, "GS": 0.25}}, 5
+# How the two are joined, as log odds: constant, own record, model. A plain average gave racers who often miss too good a chance.
+JOIN = (0.229, 0.734, 0.697)
 
 
 def fail_rate(disc, pts, rank, sex="M", kind="FIS"):
@@ -29,6 +31,12 @@ def fail_rate(disc, pts, rank, sex="M", kind="FIS"):
     uni, nac, gs, w = kind == "UNI", kind == "NAC", disc == "GS", sex == "W"
     terms = (1, x, x * x, uni, nac, gs, w, gs * w, uni * gs, uni * w, nac * gs, rank, rank * uni, rank * nac, rank * gs, x * gs)
     return 1 / (1 + math.exp(-sum(a * b for a, b in zip(MISS, terms))))
+
+
+def join(own, model):
+    """Chance of not finishing for a racer with their own record."""
+    odds = [math.log(p / (1 - p)) for p in (min(.95, max(.05, x)) for x in (own, model))]
+    return 1 / (1 + math.exp(-(JOIN[0] + JOIN[1] * odds[0] + JOIN[2] * odds[1])))
 
 
 def below(u):
@@ -57,7 +65,7 @@ def race(disc, field, me, floor=MIN_PENALTY, adder=ADDER, sex="M", kind="FIS", a
     fails = [fail_rate(disc, field[c], order[c], sex, kind) for c in codes]
     who = {i: c for i, c in enumerate(codes) if c in me}
     for i, c in who.items():
-        fails[i] = (fails[i] + me[c][1]) / 2
+        fails[i] = join(me[c][1], fails[i])
     ease, stretch = EASE.get(kind, 0) * min(1, max(0, ahead) / 30), STRETCH.get(kind, 1.0)
     n, b, middle = len(codes), sum(sorted(listed)[:5]), SKEW * math.log(2)
     out, wins, gains, runs = {c: [] for c in me}, dict.fromkeys(me, 0.0), dict.fromkeys(me, 0.0), 0
