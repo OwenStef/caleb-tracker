@@ -1,5 +1,5 @@
 {
- "checked": null,
+ "checked": "2026-12-26T00:01:03+00:00",
  "bates": [
   {
    "date": "2027-01-14",
@@ -886,6 +886,30 @@
   },
   {
    "date": "2027-01-20",
+   "event": "Georgian Peaks",
+   "disc": "GS",
+   "sex": "M",
+   "place": "Georgian Peaks",
+   "nation": "CAN",
+   "near": true,
+   "codex": "1005",
+   "level": "FIS",
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=134278"
+  },
+  {
+   "date": "2027-01-20",
+   "event": "Georgian Peaks",
+   "disc": "GS",
+   "sex": "W",
+   "place": "Georgian Peaks",
+   "nation": "CAN",
+   "near": true,
+   "codex": "5962",
+   "level": "FIS",
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=134277"
+  },
+  {
+   "date": "2027-01-20",
    "event": "Sugarbush",
    "disc": "GS",
    "sex": "W",
@@ -895,6 +919,30 @@
    "codex": "5964",
    "level": "ENL",
    "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133020"
+  },
+  {
+   "date": "2027-01-21",
+   "event": "Georgian Peaks",
+   "disc": "GS",
+   "sex": "M",
+   "place": "Georgian Peaks",
+   "nation": "CAN",
+   "near": true,
+   "codex": "1018",
+   "level": "FIS",
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=134281"
+  },
+  {
+   "date": "2027-01-21",
+   "event": "Georgian Peaks",
+   "disc": "GS",
+   "sex": "W",
+   "place": "Georgian Peaks",
+   "nation": "CAN",
+   "near": true,
+   "codex": "5974",
+   "level": "FIS",
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=134279"
   },
   {
    "date": "2027-01-21",
@@ -1282,6 +1330,18 @@
   },
   {
    "date": "2027-02-03",
+   "event": "Georgian Peaks",
+   "disc": "GS",
+   "sex": "M",
+   "place": "Georgian Peaks",
+   "nation": "CAN",
+   "near": true,
+   "codex": "1254",
+   "level": "CHL",
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=134336"
+  },
+  {
+   "date": "2027-02-03",
    "event": "Sugarloaf",
    "disc": "DH",
    "sex": "W",
@@ -1291,6 +1351,30 @@
    "codex": "6202",
    "level": "FIS",
    "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133467"
+  },
+  {
+   "date": "2027-02-03",
+   "event": "Georgian Peaks",
+   "disc": "GS",
+   "sex": "W",
+   "place": "Georgian Peaks",
+   "nation": "CAN",
+   "near": true,
+   "codex": "6205",
+   "level": "CHL",
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=134335"
+  },
+  {
+   "date": "2027-02-04",
+   "event": "Georgian Peaks",
+   "disc": "GS",
+   "sex": "M",
+   "place": "Georgian Peaks",
+   "nation": "CAN",
+   "near": true,
+   "codex": "1271",
+   "level": "CHL",
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=134338"
   },
   {
    "date": "2027-02-04",
@@ -1303,6 +1387,18 @@
    "codex": "1277",
    "level": "FIS",
    "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133468"
+  },
+  {
+   "date": "2027-02-04",
+   "event": "Georgian Peaks",
+   "disc": "GS",
+   "sex": "W",
+   "place": "Georgian Peaks",
+   "nation": "CAN",
+   "near": true,
+   "codex": "6221",
+   "level": "CHL",
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=134337"
   },
   {
    "date": "2027-02-04",
@@ -1558,6 +1654,18 @@
   },
   {
    "date": "2027-02-11",
+   "event": "Crabbe Mountain",
+   "disc": "GS",
+   "sex": "M",
+   "place": "Crabbe Mountain",
+   "nation": "CAN",
+   "near": true,
+   "codex": "1556",
+   "level": "FIS",
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133933"
+  },
+  {
+   "date": "2027-02-11",
    "event": "Sugarbush",
    "disc": "SL",
    "sex": "W",
@@ -1581,6 +1689,18 @@
    "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=132031"
   },
   {
+   "date": "2027-02-11",
+   "event": "Crabbe Mountain",
+   "disc": "GS",
+   "sex": "W",
+   "place": "Crabbe Mountain",
+   "nation": "CAN",
+   "near": true,
+   "codex": "6499",
+   "level": "FIS",
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133932"
+  },
+  {
    "date": "2027-02-12",
    "event": "Bromont",
    "disc": "GS",
@@ -1594,6 +1714,18 @@
   },
   {
    "date": "2027-02-12",
+   "event": "Crabbe Mountain",
+   "disc": "GS",
+   "sex": "M",
+   "place": "Crabbe Mountain",
+   "nation": "CAN",
+   "near": true,
+   "codex": "1580",
+   "level": "FIS",
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133935"
+  },
+  {
+   "date": "2027-02-12",
    "event": "Bromont",
    "disc": "SL",
    "sex": "W",
@@ -1603,6 +1735,18 @@
    "codex": "6339",
    "level": "NAC",
    "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=132033"
+  },
+  {
+   "date": "2027-02-12",
+   "event": "Crabbe Mountain",
+   "disc": "GS",
+   "sex": "W",
+   "place": "Crabbe Mountain",
+   "nation": "CAN",
+   "near": true,
+   "codex": "6519",
+   "level": "FIS",
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133934"
   },
   {
    "date": "2027-02-13",
@@ -1630,6 +1774,18 @@
   },
   {
    "date": "2027-02-13",
+   "event": "Crabbe Mountain",
+   "disc": "SL",
+   "sex": "M",
+   "place": "Crabbe Mountain",
+   "nation": "CAN",
+   "near": true,
+   "codex": "1607",
+   "level": "FIS",
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133937"
+  },
+  {
+   "date": "2027-02-13",
    "event": "Bromont",
    "disc": "GS",
    "sex": "W",
@@ -1651,6 +1807,18 @@
    "codex": "6354",
    "level": "UNI",
    "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133010"
+  },
+  {
+   "date": "2027-02-13",
+   "event": "Crabbe Mountain",
+   "disc": "SL",
+   "sex": "W",
+   "place": "Crabbe Mountain",
+   "nation": "CAN",
+   "near": true,
+   "codex": "6546",
+   "level": "FIS",
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133936"
   },
   {
    "date": "2027-02-14",
@@ -1678,6 +1846,18 @@
   },
   {
    "date": "2027-02-14",
+   "event": "Crabbe Mountain",
+   "disc": "SL",
+   "sex": "M",
+   "place": "Crabbe Mountain",
+   "nation": "CAN",
+   "near": true,
+   "codex": "1638",
+   "level": "FIS",
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133939"
+  },
+  {
+   "date": "2027-02-14",
    "event": "Bromont",
    "disc": "GS",
    "sex": "W",
@@ -1699,6 +1879,18 @@
    "codex": "6368",
    "level": "UNI",
    "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133012"
+  },
+  {
+   "date": "2027-02-14",
+   "event": "Crabbe Mountain",
+   "disc": "SL",
+   "sex": "W",
+   "place": "Crabbe Mountain",
+   "nation": "CAN",
+   "near": true,
+   "codex": "6580",
+   "level": "FIS",
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133938"
   },
   {
    "date": "2027-02-19",
@@ -2182,6 +2374,30 @@
   },
   {
    "date": "2027-03-11",
+   "event": "Georgian Peaks",
+   "disc": "GS",
+   "sex": "M",
+   "place": "Georgian Peaks",
+   "nation": "CAN",
+   "near": true,
+   "codex": "1775",
+   "level": "FIS",
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=134409"
+  },
+  {
+   "date": "2027-03-11",
+   "event": "Georgian Peaks",
+   "disc": "GS",
+   "sex": "W",
+   "place": "Georgian Peaks",
+   "nation": "CAN",
+   "near": true,
+   "codex": "6717",
+   "level": "FIS",
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=134408"
+  },
+  {
+   "date": "2027-03-11",
    "event": "Killington",
    "disc": "SL",
    "sex": "W",
@@ -2203,6 +2419,18 @@
    "codex": "6727",
    "level": "CHL",
    "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=132607"
+  },
+  {
+   "date": "2027-03-12",
+   "event": "Georgian Peaks",
+   "disc": "GS",
+   "sex": "M",
+   "place": "Georgian Peaks",
+   "nation": "CAN",
+   "near": true,
+   "codex": "1793",
+   "level": "FIS",
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=134411"
   },
   {
    "date": "2027-03-12",
@@ -2239,6 +2467,18 @@
    "codex": "1801",
    "level": "FIS",
    "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133484"
+  },
+  {
+   "date": "2027-03-12",
+   "event": "Georgian Peaks",
+   "disc": "GS",
+   "sex": "W",
+   "place": "Georgian Peaks",
+   "nation": "CAN",
+   "near": true,
+   "codex": "6737",
+   "level": "FIS",
+   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=134410"
   },
   {
    "date": "2027-03-12",
