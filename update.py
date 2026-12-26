@@ -45,7 +45,7 @@ HILLS = re.compile("Proctor|Burke|Waterville|Okemo|Sunday River|Sugarloaf|Stowe|
                    "|Middlebury|Bromley|Mount Snow|Mad River|Cochran|Jiminy|Berkshire East|Wachusett|Whiteface|Gore|West Mountain"
                    "|Camp Fortune|Stoneham|Ste-Marie|Le Relais|Tremblant|Saint-Sauveur|Massif|Sainte-Anne|Val St|Val Saint"
                    "|Owl|Bromont|Orford|Sutton|Garceau|Titcomb|Black Mountain|Shawnee Peak|Pleasant Mountain|Crabbe|Georgian|Mount Abram|Mt\\.? Abram")
-FAR = re.compile("Crabbe|Georgian")   # a long trip, so likely only for someone who has raced at one of them
+FAR = re.compile("Crabbe|Georgian")   # a long trip, so likely only for someone who has raced there lately
 LEVELS = {"FIS": "FIS race", "UNI": "College race", "CHL": "FIS Challenge League", "NAC": "NorAm Cup",
           "ENL": "Entry League", "NJR": "Junior race", "NC": "National Championships"}
 USUAL = ("FIS", "UNI", "CHL")
@@ -630,7 +630,8 @@ def main():
                     likely, why = False, "Same day as the carnival"
                 elif on_plan is False and likely:
                     likely, why = False, "Not on the team's calendar"
-                elif FAR.search(r["event"]) and not any(FAR.search(x["place"]) for x in res):
+                elif FAR.search(r["event"]) and not any(
+                        FAR.search(r["event"]).group() in x["place"] and x["date"] >= str(today - dt.timedelta(730)) for x in res):
                     likely = False
                 if r["date"] + r["disc"] in team["notes"] and "Whiteface" in r["event"]:
                     r["note"] = team["notes"][r["date"] + r["disc"]]
