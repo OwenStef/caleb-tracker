@@ -21,7 +21,7 @@ on a GitHub Actions schedule.
 - `fields.json` is a cache of the fields that stand in for missing start lists.
 - `vault.py` encrypts everything in `locked/`: predictions, comparisons, benchmark racers, the college study, and the caches they
   rest on. The rest of the files hold only what is listed at the bottom of `vault.py`. The page opens `locked/` with the
-  password (the full stop at the end of the page, or `#more` in the address); `sections.html` has the extra sections.
+  password (the "more" button at the end of the page, or `#more` in the address); `sections.html` has the extra sections.
 
 The updater needs `pip install cryptography` and the password in `TRACKER_PASSWORD`, a GitHub Actions secret of at least 12
 characters. Without it, or with the wrong one, it stops and changes nothing. To change the password, save the old one as

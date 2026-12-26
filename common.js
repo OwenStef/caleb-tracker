@@ -30,7 +30,7 @@ const vault={key:null,
  async racer(r){if(r.file)return vault.read(r.file);const d=await get('racers/'+r.slug+'.json');if(!vault.key)return d;
   const {racer,points,races,...x}=await vault.read(r.slug);Object.assign(d,x);vault.points(d.points,points);
   for(const e of d.schedule.concat(d.extras))Object.assign(e,races[[e.date,e.event,e.disc,e.codex||''].join('|')]);return d}};
-// The way in and out: the full stop at the end of the page, or #more in the address.
+// The way in and out: the "more" button at the end of the page, or #more in the address.
 function door(){const f=$('door'),i=f.querySelector('input'),say=f.querySelector('[role=status]');
  if(vault.key){const b=el('button','Lock on this device','btn plain');b.type='button';b.onclick=()=>{localStorage.removeItem('tracker');location.href='./'};f.replaceChildren(b)}
  const show=()=>{f.hidden=false;f.scrollIntoView({block:'center'});i.focus()};$('dot').onclick=()=>f.hidden?show():f.hidden=true;if(location.hash==='#more'&&!vault.key)show();

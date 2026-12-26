@@ -48,7 +48,7 @@
 
 <h2>Results</h2>
 <div class="scroll"><table><thead><tr><th>Date</th><th>Race</th><th>Place</th><th>Behind</th><th>FIS points</th></tr></thead><tbody id="res"></tbody></table></div>
-<button class="btn plain" id="more" hidden >Show every result</button>
+<button class="btn plain" id="allres" hidden >Show every result</button>
 <p class="small">Points include the 8 that FIS adds to college and FIS-level races, because that is the number that counts toward the list.</p>
 
 <div data-slot="c"></div>
@@ -75,7 +75,7 @@
 <div class="scroll"><table><thead><tr id="allhead"></tr></thead><tbody id="all"></tbody></table></div>
 <div data-slot="d"></div>
 </main>
-<footer class="small"><p id="upd"></p><form id="door" hidden><label>Password<input type="password" autocomplete="current-password"></label><p role="status"></p></form><p>Unofficial. Sources: <a id="fisbio" href="https://www.fis-ski.com/">FIS</a>, <a href="https://gobatesbobcats.com/sports/alpine-skiing/schedule/2027">Bates Athletics</a>, <a href="https://eisaskiing.org/">EISA</a><button id="dot" type="button" aria-label="Site options">.</button></p></footer>
+<footer class="small"><p id="upd"></p><p>Unofficial. Sources: <a id="fisbio" href="https://www.fis-ski.com/">FIS</a>, <a href="https://gobatesbobcats.com/sports/alpine-skiing/schedule/2027">Bates Athletics</a>, <a href="https://eisaskiing.org/">EISA</a>.</p><button id="dot" type="button">more</button><form id="door" hidden><label>Password<input type="password" autocomplete="current-password"></label><p role="status"></p></form></footer>
 <script src="common.js"></script>
 <script>
 const slug=new URLSearchParams(location.search).get('racer')||'caleb-stefanakos';
@@ -85,7 +85,6 @@ Promise.all([get('index.json'),vault.start()]).then(async([ix])=>{
  const open=vault.key;
  if(open){ix=vault.join(ix,await vault.read('index'));const t=el('template');t.innerHTML=await fetch('sections.html',{cache:'no-cache'}).then(r=>r.text());for(const p of t.content.querySelectorAll('[data-for]'))document.querySelector('[data-slot='+p.dataset.for+']').append(...p.childNodes);
   $('pair').hidden=false;$('schedhead').append(el('th','Forecast place'),el('th','Forecast points'));$('schednote').textContent=' Forecasts show the middle outcome if both runs are finished.';$('allnote').textContent='"Gained more than similar racers" is the share of similar past racers each one had out-improved by the end of last season. ';const o=el('option','Benchmarks for Caleb');o.value='B';$('grp').append(o)}
- door();
  const me=ix.racers.find(r=>r.slug===slug)||ix.racers.find(r=>r.slug==='caleb-stefanakos');
  picker($('who'),ix.racers,me.slug);$('who').onchange=()=>location.search='?racer='+$('who').value;
  $('upd').textContent='Last updated '+new Date(ix.updated).toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short'})+'.';
@@ -97,7 +96,7 @@ Promise.all([get('index.json'),vault.start()]).then(async([ix])=>{
    const l=r.last,t=row(c,p('SL'),p('GS'),...open?[el('td',['SL','GS'].filter(k=>r.college[k]!=null).map(k=>k+' '+r.college[k]+'%').join(', ')||'–')]:[],r.season.starts?r.season.finished+' of '+r.season.starts:'–',l?fmt(l.date,{month:'short',day:'numeric'})+', '+l.place.replace(/ (Resort|Mountain Resort)$/,'')+' '+N[l.disc].toLowerCase()+': '+place(l).toLowerCase():'–');if(r===me)t.className='cur';return t}))};
  $('grp').onchange=fill;fill();
  if(open){study(ix.college,me.sex);const G=sentences(ix.group,'group');if(G.length){const u=el('ul',null,'find');G.forEach(x=>u.append(el('li',x)));$('group').append(u)}else $('groupwrap').hidden=true}
- page(await vault.racer(me),me,ix,open);
+ page(await vault.racer(me),me,ix,open);door();
 }).catch(e=>{console.error(e);$('nx').textContent="The race data didn't load. Refresh to try again."});
 
 function page(d,me,ix,open){
@@ -131,7 +130,7 @@ function page(d,me,ix,open){
  if(!$('extras').children.length)$('extras').append(row('–','None in the next 45 days','',''));
  if(has)$('ptsnote').textContent='Lower is better. Official figures are from the '+ix.list+'.'+(open?' Estimates are unofficial.':'');
  const results=rs=>rs.forEach(r=>{const m=el('td'),a=el('a',r.place+', '+N[r.disc].toLowerCase());a.href=r.url;m.append(a);$('res').append(row(fmt(r.date,{month:'short',day:'numeric',year:'numeric'}),m,place(r),r.behind||'–',r.points!=null?r.points.toFixed(2):'–'))});
- results(d.results.slice(0,15));if(d.results.length>15){$('more').hidden=false;$('more').textContent='Show all '+d.results.length+' results';$('more').onclick=()=>{results(d.results.slice(15));$('more').hidden=true}}
+ results(d.results.slice(0,15));if(d.results.length>15){$('allres').hidden=false;$('allres').textContent='Show all '+d.results.length+' results';$('allres').onclick=()=>{results(d.results.slice(15));$('allres').hidden=true}}
  const f=$('calc'),go=()=>{const k=f.d.value,w=secs(f.w.value),c=secs(f.c.value),p=parseFloat(f.p.value);
   if(!(w>0&&c>0)||isNaN(p)){$('out').textContent='Fill in both times.';return}
   if(c<w){$('out').textContent=poss+" time can't be faster than the winner's.";return}
