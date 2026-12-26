@@ -147,6 +147,7 @@ function more(d,first,has){
   $('fstats').append(st('Likely place',f.place[1],'if '+first+' finishes'),st('Likely points',f.points[1].toFixed(1),'if '+first+' finishes. List figure: '+o.toFixed(2)),st('Finishes both runs',pc(f.finish)),st('Scores better than '+o.toFixed(2),pc(f.beat),'counting a DNF as no'));
   const m=Math.max(nd.field.size*.65,f.place[2]+3),bar=el('div',null,'bar'),i=el('i'),u=el('u');i.style.left=f.place[0]/m*100+'%';i.style.width=(f.place[2]-f.place[0])/m*100+'%';u.style.left=f.place[1]/m*100+'%';bar.append(i,u);bar.setAttribute('aria-hidden','true');
   $('frange').append(bar,el('p','8 times in 10, a finish lands between '+f.place[0]+' and '+f.place[2]+', worth '+f.points[0].toFixed(0)+' to '+f.points[2].toFixed(0)+' points.','small'));
+  $('fflip').textContent=f.start||f.flip!=null?(f.start?'Likely start: '+from(f.start)+(nd.field.real?'. ':', if the field is like last time. '):'')+(f.flip!=null?'Chance of being in the top 30 after the first run, and so starting the second run early: '+pc(f.flip)+'.':''):'';
   for(const g of f.groups){const x=o-g.points;$('fgroups').append(row(g.place,pc(g.chance),g.points.toFixed(1),Math.abs(x).toFixed(1)+(x>0?' better':' worse')))}
   const w=nd.disc==='SL'?95:120;
   $('fgap').textContent=f.gap>0?'To beat the current list figure, '+first+' needs to finish within about '+(f.gap*w).toFixed(1)+' seconds of the winner, if the winning time is around '+Math.floor(w/60)+':'+String(w%60).padStart(2,'0')+'.':'The expected penalty is too high for this race to beat the current figure.';
@@ -155,7 +156,7 @@ function more(d,first,has){
  fc.forEach((r,i)=>{const o=el('option',fmt(r.date,{month:'short',day:'numeric'})+': '+r.event+', '+N[r.disc].toLowerCase()+(r.level&&!r.entered?' (unconfirmed)':''));o.value=i;$('pick').append(o)});
  if(fc.length){const i=Math.max(0,fc.findIndex(r=>!r.level||r.entered));$('pick').value=i;$('pick').onchange=()=>show(fc[$('pick').value]);show(fc[i])}
  else{$('fpanel').hidden=true;$('nofc').hidden=false;$('nofc').textContent=has?'No upcoming race to forecast yet.':'No forecast, because '+first+" isn't on the current FIS points list."}
- chances(d,first,fc);benches(d.benchmarks);
+ chances(d,first,fc);starts(first,fc);june(d,first);benches(d.benchmarks);
  $('takewrap').hidden=!has;
  for(const k of ['SL','GS']){const p=d.points[k];if(!p)continue;const c=el('div');c.append(el('span',N[k]));const ul=el('ul');
   for(const q of p.needed)ul.append(el('li',q.races===1?'Next result at '+q.average.toFixed(1)+' or better':'Next '+q.races+' results averaging '+q.average.toFixed(1)+' or better'));
@@ -172,6 +173,22 @@ function follow(r){
  const out=[];for(const [k,n] of [['video','Watch'],['timing','Timing']]){const ls=(r.watch||[]).filter(w=>w.kind===k);if(!ls.length)continue;const e=el('div',n+(ls.some(w=>w.confirmed)?': ':', likely: '),'small');
   ls.forEach((w,i)=>{const a=el('a',w.name);a.href=w.url;if(i)e.append(', ');e.append(a);if(!w.confirmed&&ls.some(x=>x.confirmed))e.append(' (likely)')});out.push(e)}
  return out}
+
+const from=s=>s.length>1?'in the first '+s[1]:'about '+s[0]+(s[0]%10===1&&s[0]%100!==11?'st':s[0]%10===2&&s[0]%100!==12?'nd':s[0]%10===3&&s[0]%100!==13?'rd':'th');
+
+function starts(first,fc){
+ const seen=new Set(),rs=fc.filter(r=>{const k=r.date+r.event+r.disc;return(r.forecast.start||r.forecast.flip!=null)&&!seen.has(k)&&seen.add(k)}).sort((a,b)=>!!a.level-!!b.level||(a.date<b.date?-1:1));if(!rs.length)return;$('startwrap').hidden=false;
+ $('startintro').textContent='The top 30 after the first run start the second run in reverse order, so 30th goes first on a fresh course and 31st goes after all of them. In past races, being 30th instead of 31st was worth about 9 FIS points in slalom and 8 in giant slalom. '+(rs.some(r=>!r.level)?'Scheduled races come first, then ones '+first+' might enter.':'These are races '+first+' might enter.');
+ const add=a=>a.forEach(r=>{const f=r.forecast,m=el('td',r.event+', '+N[r.disc].toLowerCase());m.append(el('div',r.level?LEVEL[r.level]+(r.entered?', on the start list':', entry not confirmed'):'College carnival','small'));$('starts30').append(row(fmt(r.date),m,f.start?from(f.start):'–',el('td',f.flip!=null?pc(f.flip):'–','num')))});
+ add(rs.slice(0,12));if(rs.length>12){$('startmore').hidden=false;$('startmore').textContent='Show all '+rs.length+' races';$('startmore').onclick=()=>{add(rs.slice(12));$('startmore').hidden=true}}}
+
+function june(d,first){
+ for(const k of ['SL','GS']){const p=d.points[k],j=p&&p.june;if(!j)continue;$('junewrap').hidden=false;const c=el('div'),n=3-j.scored;c.append(el('span',N[k]));
+  if(j.range)c.append(el('b',j.range[1].toFixed(0)),el('p','likely in June, probably between '+j.range[0].toFixed(0)+' and '+j.range[2].toFixed(0)+'. Current figure: '+p.official.toFixed(2)+'.','small'));
+  c.append(el('p',n>0?first+' needs '+n+' more '+(n===1?'finish':'finishes')+' to avoid the added percentage.':first+' already has the three results it takes.'));
+  if(j.range)c.append(el('p',(n>0?'Chance of getting there: '+pc(j.enough)+'. ':'')+'Assumes '+j.starts+' more '+(j.starts===1?'start':'starts')+', as in the same months last season.','small'));
+  else c.append(el('p','No projection, because '+first+(j.last?' has no upcoming race to simulate.':' made no starts in the same months last season.'),'small'));
+  c.append(el('p',j.now!=null?'If the season ended today: '+j.now.toFixed(1)+'.':'No results yet this season.','small'));$('junes').append(c)}}
 
 function chances(d,first,fc){
  // Two races in the same event on one day count as one line.

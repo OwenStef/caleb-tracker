@@ -291,6 +291,12 @@ def form(results, disc, official, sex):
     return round(fail, 3), round(sum(vs) / (len(vs) + 6), 1)
 
 
+def starts_left(results, disc, today):
+    """How many starts this racer made last season from this date until the June list."""
+    since, until = (str(dt.date(today.year - 1, today.month, min(today.day, 28))), f"{int(SEASON_START[:4])}-06-30")
+    return sum(r["disc"] == disc and since <= r["date"] <= until and not r["pos"].startswith("DNS") for r in results)
+
+
 def suits(racer, results, race):
     """Whether a race outside the carnivals is one this racer plausibly enters: (likely, reason if not)."""
     year = str(dt.date.today() - dt.timedelta(365))
@@ -667,21 +673,32 @@ def main():
             if hill and r["date"] >= str(today - dt.timedelta(800)) and (r.get("of") or 0) >= 30:
                 held[r["id"]] = (r["date"], r["id"], racer["sex"], r["disc"], r["cat"], hill.group())
 
+    # This season's latest carnival in each event. Much the same teams race all of them, so it beats last year's field.
+    carnival = {}
+    for racer in RACERS:
+        for r in results[racer["slug"]]:
+            if racer["carnivals"] and r["cat"] == "UNI" and r["date"] >= SEASON_START and (r.get("of") or 0) >= 20:
+                key = (racer["sex"], r["disc"])
+                if key not in carnival or r["date"] > carnival[key][0]:
+                    carnival[key] = (r["date"], r["id"])
+    carnival = {k: v[1] for k, v in carnival.items()}
+
     def stand_in(r):
-        """Who raced last time: the same carnival, or the same hill, event and level, or else a typical field."""
+        """Who raced last time: this season's latest carnival, or the same one last year, or the same hill, event and
+        level, or else a typical field."""
         if "level" in r:
             hill = HILLS.search(r["place"])
             same = max((h for h in held.values() if hill and h[2:] == (r["sex"], r["disc"], r["level"], hill.group())), default=None)
             key = same[1] if same else STAND_IN[r["sex"]].get(("NAC" if r["level"] == "NAC" else "FIS", r["disc"]))
         else:
-            key = STAND_IN[r["sex"]].get((host(r), r["disc"]))
+            key = carnival.get((r["sex"], r["disc"])) or STAND_IN[r["sex"]].get((host(r), r["disc"]))
         if key and key not in fields:
             fields[key] = list(entrants(get(RACE + key)))
             (HERE / "fields.json").write_text(json.dumps(fields) + "\n")
         return fields.get(key)
 
     def forecasts():
-        sims = {}
+        sims, maybe = {}, {}
         for r in sched + extra:
             if r["disc"] not in BEST_OF or r["date"] < str(today):
                 continue
@@ -704,6 +721,9 @@ def main():
             field = {c: table.get(c, {}).get(d) for c in [*codes, *(c for c in entries if c not in codes)]}
             kind = r.get("level", "UNI")
             kind = kind if kind in ("UNI", "NAC") else "FIS"
+            # Many men in last year's carnival fields have left, and others with similar points start in their place.
+            old = not real and kind == "UNI" and r["sex"] == "M" and (r["sex"], d) not in carnival
+            crowd = forecast.refill(field) if old else field
             runs, odds = forecast.race(d, field, me, *rule(r), sex=r["sex"], kind=kind,
                                        ahead=(dt.date.fromisoformat(r["date"]) - today).days,
                                        seed=int(r["date"].replace("-", "")) + (d == "GS"))
@@ -713,8 +733,12 @@ def main():
                 m["field"] = {"real": real, "size": len(field), "seed": 1 + sum(o is not None and o < off for o in field.values())}
                 if real:
                     m["favorites"] = [{"name": n, "points": p} for p, n in best]
+                m["forecast"]["start"] = forecast.start(crowd, code, kind)
+                m["forecast"]["flip"] = forecast.flip(d, crowd, code, me[code][1], r["sex"], kind)
                 if "level" not in m:
                     sims.setdefault((slug, d), []).append((m, runs[code]))
+                else:
+                    maybe.setdefault((slug, d), []).append(runs[code])
         for slug, x in data.items():
             for d in BEST_OF:
                 p, runs = x["points"].get(d), sims.get((slug, d), [])
@@ -727,6 +751,11 @@ def main():
                 ranks = [v[d] for v in lists[x["racer"]["sex"]].values() if d in v]
                 p["outlook"] = {"final": out["final"], "chance": out["improve"][-1] if runs else 0,
                                 "rank": 1 + sum(v < out["final"][1] for v in ranks), "races": len(runs)}
+                got, planned, others = scores(x["_counted"], d), [s for _, s in runs], maybe.get((slug, d), [])
+                now, rest = forecast.base(got), starts_left(results[slug], d, today)
+                p["june"] = {"now": now and round(now, 1), "scored": len(got), "last": rest}
+                if rest and planned + others:
+                    p["june"].update(forecast.june(p["official"], got, planned, others, rest))
                 for (m, _), c in zip(runs, out["improve"]):
                     m["forecast"]["improved"] = c
         return True

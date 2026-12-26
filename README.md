@@ -30,6 +30,9 @@ characters. Without it, or with the wrong one, it stops and changes nothing. To 
 The points estimate follows the FIS rule for 2026/27: the average of a season's best three slalom or giant slalom
 results replaces the base figure only when it is lower. Results count with the category adder of 8 (none for NorAm).
 
+`forecast.py` also projects each start (`start`), the chance of being in the top 30 after run 1 (`flip`, fitted on 23,620
+starts by men and women) and the June base list (`june`: this season's results only, plus 20% with two and 44% with one).
+
 Each new season, update the constants at the top of `update.py`, and the adder and minimum penalty in `forecast.py`
 (they are on the first page of each FIS points list).
 

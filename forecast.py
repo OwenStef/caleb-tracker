@@ -24,6 +24,11 @@ OWN_FAIL, PRIOR = {"M": {"SL": 0.48, "GS": 0.33}, "W": {"SL": 0.29, "GS": 0.25}}
 # How the two are joined, as log odds: constant, own record, model. A plain average gave racers who often miss too good a chance.
 JOIN = (0.229, 0.734, 0.697)
 
+# Logistic model of being in the top 30 after run 1, which start run 2 in reverse order; see flip for the terms.
+FLIP = (-0.405, -1.663, 0.904, -0.313, -0.554, -0.266, -0.103)
+SHORT = {2: 1.2, 1: 1.44}   # what the June base list multiplies the average by when there are fewer than 3 results
+SWING = 0.11                # how much a racer's level can shift by June, as a share of the list points
+
 
 def fail_rate(disc, pts, rank, sex="M", kind="FIS"):
     """Chance of not finishing. rank: place in the field by points, from 0 (best) to 1. kind: FIS, UNI or NAC."""
@@ -144,6 +149,60 @@ def season(official, scores, sims, seed=2):
         finals.append(now if sims else list_points(official, s))
     return {"improve": [round(b / runs, 3) for b in better],
             "final": [round(pct(finals, q), 1) for q in (.1, .5, .9)]}
+
+
+def refill(field):
+    """The field with everyone who has no points now given the points of a typical racer who has."""
+    listed, gone = sorted(p for p in field.values() if p is not None), [c for c, p in field.items() if p is None]
+    if not listed:
+        return field
+    return {**field, **{c: listed[int((k + .5) / len(gone) * len(listed))] for k, c in enumerate(gone)}}
+
+
+def start(field, code, kind):
+    """Place in the start order: [likeliest] or, for the group that is drawn or seeded by standings, [first, last].
+    None for NorAm races, which are seeded by cup standings."""
+    if kind == "NAC":
+        return None
+    mine, top = field[code], 20 if kind == "UNI" else 15
+    place = 1 + sum(p is not None and p < mine for p in field.values())
+    return [place] if place > top else [1, min(top, len(field))]
+
+
+def flip(disc, field, code, own, sex="M", kind="FIS"):
+    """Chance of being in the top 30 after run 1, counting not finishing as no. None for fields too small to tell."""
+    if len(field) < 40:
+        return None
+    points = sorted(MAX["SL"] if p is None else min(p, MAX[disc]) for p in field.values())
+    mine, line = min(field[code], 200.0), points[37]
+    ahead = sum(p is not None and p < mine for p in field.values())
+    miss = join(own, fail_rate(disc, mine, ahead / len(field), sex, kind))
+    z = (mine - line) / (5 + .19 * line)
+    terms = (1, z, min(0, z), math.log(min(ahead + 1, 150) / 35), math.log(miss / (1 - miss)), disc == "GS", sex == "W")
+    return 1 / (1 + math.exp(-sum(a * b for a, b in zip(FLIP, terms))))
+
+
+def base(scores):
+    """Points on the next June base list, which counts only this season's results. None without any."""
+    s = sorted(scores)[:3]
+    return sum(s) / len(s) * SHORT.get(len(s), 1) if s else None
+
+
+def june(official, scores, planned, others, starts, seed=3):
+    """The June base list after a number of further starts. planned and others: one race() result per race on the
+    schedule, and per race that might be entered. Planned races are used first."""
+    rnd, finals, enough, runs = random.Random(seed), [], 0, 4000
+    for _ in range(runs):
+        races = rnd.sample(planned, min(starts, len(planned)))
+        left = starts - len(races)
+        races += rnd.sample(others, left) if left <= len(others) else rnd.choices(others or planned, k=left)
+        shift = rnd.gauss(0, SWING) * official
+        s = list(scores) + [max(0.0, p + shift) for x in races if (p := rnd.choice(x)[1]) is not None]
+        enough += len(s) >= 3
+        if s:
+            finals.append(base(s))
+    return {"enough": round(enough / runs, 3), "starts": starts,
+            "range": [round(pct(finals, q), 1) for q in (.1, .5, .9)] if finals else None}
 
 
 def needed(official, scores, best_of=3):

@@ -4,6 +4,7 @@
 <div class="panel" id="fpanel"><label>Race<select id="pick"></select></label><p id="fintro"></p>
 <div class="stats" id="fstats"></div>
 <div id="frange"></div>
+<p id="fflip"></p>
 <h3>Points by finishing place</h3>
 <div class="scroll"><table><thead><tr><th>Place</th><th>Chance</th><th>Likely points</th><th>Against the list</th></tr></thead><tbody id="fgroups"></tbody></table></div>
 <p id="fgap"></p><div id="ffav"></div>
@@ -17,6 +18,17 @@
 <p class="small">In the last four seasons, 2,876 starts by the racers first followed here point the same way: 7% of starts in November and December ended up among a racer's three best scores of the season, against 13% in January, 18% in February, 22% in March and 25% in April. Open FIS races did it more often (19%) than college races (11%) or NorAms (10%).</p></div>
 </div>
 <div data-for="b">
+<div id="junewrap" hidden><h2 id="june">The June list</h2>
+<p>In mid-June, last season's points drop out for everyone and only this season's results count. A racer with three or more results gets the average of the best three. With two, 20% is added, and with one, 44%.</p>
+<div class="pts" id="junes"></div>
+<p class="small">The likely figure uses the results so far and simulated races from here on, with as many more starts as the racer made in the same months last season. Tested on the last two seasons, the typical miss was about 5 points, and about 8 in 10 racers landed inside the range. Others will rise in June too, so a higher figure doesn't by itself mean a lower rank. Points protected because of injury aren't covered.</p></div>
+
+<div id="startwrap" hidden><h2 id="starts">Start order and the flip</h2>
+<p id="startintro"></p>
+<div class="scroll"><table><thead><tr><th>Date</th><th>Race</th><th>Likely start</th><th>Makes the flip</th></tr></thead><tbody id="starts30"></tbody></table></div>
+<button class="btn plain" id="startmore" hidden>Show every race</button>
+<p class="small">The chance counts not finishing the first run as a no, and uses the field, the racer's points and how often they finish. On later races it wasn't fitted to, it matched what happened for men, women, college and FIS races: when it gave 50 to 60%, 59% made it. For men starting around 50th to 60th at carnivals it may run a little high. Until a start list is out, the field is last time's, so read the start as a rough guide. The first 15 in FIS races are drawn, and the first 20 or so at carnivals are seeded partly on college standings, so those show a range. NorAm starts depend on cup standings and are left out. A jury can also shorten the flip to 15.</p></div>
+
 <div id="takewrap"><h2>What it takes to improve</h2>
 <div class="pts" id="take"></div></div>
 
