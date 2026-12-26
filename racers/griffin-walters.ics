@@ -22,7 +22,7 @@ END:DAYLIGHT
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:fis-0780-2027-griffin-walters@caleb-tracker
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:⛷️ Griffin: Proctor SL (unconfirmed)
@@ -35,7 +35,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-0824-2027-griffin-walters@caleb-tracker
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270107
 DTEND;VALUE=DATE:20270108
 SUMMARY:⛷️ Griffin: Waterville Valley GS (unconfirmed)
@@ -48,7 +48,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-0838-2027-griffin-walters@caleb-tracker
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:⛷️ Griffin: Waterville Valley GS (unconfirmed)
@@ -60,34 +60,8 @@ DESCRIPTION:FIS Challenge League\, men's giant slalom. It isn't known yet
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:fis-0846-2027-griffin-walters@caleb-tracker
-DTSTAMP:20261225T235650Z
-DTSTART;VALUE=DATE:20270108
-DTEND;VALUE=DATE:20270109
-SUMMARY:⛷️ Griffin: Val Saint Come SL (unconfirmed)
-LOCATION:Val Saint Come
-DESCRIPTION:FIS race\, men's slalom. It isn't known yet whether Griffin i
- s entered.\nFIS page: https://www.fis-ski.com/DB/general/results.html?se
- ctorcode=AL&raceid=133929\nLive timing\, if offered: https://live.fis-sk
- i.com/al/0846
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:fis-0856-2027-griffin-walters@caleb-tracker
-DTSTAMP:20261225T235650Z
-DTSTART;VALUE=DATE:20270109
-DTEND;VALUE=DATE:20270110
-SUMMARY:⛷️ Griffin: Val Saint Come SL (unconfirmed)
-LOCATION:Val Saint Come
-DESCRIPTION:FIS race\, men's slalom. It isn't known yet whether Griffin i
- s entered.\nFIS page: https://www.fis-ski.com/DB/general/results.html?se
- ctorcode=AL&raceid=133931\nLive timing\, if offered: https://live.fis-sk
- i.com/al/0856
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:fis-0874-2027-griffin-walters@caleb-tracker
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
 SUMMARY:⛷️ Griffin: Okemo SL (unconfirmed)
@@ -100,7 +74,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-0881-2027-griffin-walters@caleb-tracker
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270111
 DTEND;VALUE=DATE:20270112
 SUMMARY:⛷️ Griffin: Okemo GS (unconfirmed)
@@ -113,7 +87,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-0900-2027-griffin-walters@caleb-tracker
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270113
 DTEND;VALUE=DATE:20270114
 SUMMARY:⛷️ Griffin: West Mountain GS (unconfirmed)
@@ -126,7 +100,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-0902-2027-griffin-walters@caleb-tracker
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270113
 DTEND;VALUE=DATE:20270114
 SUMMARY:⛷️ Griffin: Sunday River GS (unconfirmed)
@@ -139,7 +113,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:bates-carnival-gs-2027-griffin-walters@caleb-tracker
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270114
 DTEND;VALUE=DATE:20270115
 SUMMARY:⛷️ Griffin: Bates Carnival GS
@@ -150,7 +124,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:bates-carnival-sl-2027-griffin-walters@caleb-tracker
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:⛷️ Griffin: Bates Carnival SL
@@ -161,7 +135,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:saint-michael-s-carnival-gs-2027-griffin-walters@caleb-tracker
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270123
 SUMMARY:⛷️ Griffin: Saint Michael's Carnival GS
@@ -172,7 +146,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:saint-michael-s-carnival-sl-2027-griffin-walters@caleb-tracker
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270123
 DTEND;VALUE=DATE:20270124
 SUMMARY:⛷️ Griffin: Saint Michael's Carnival SL
@@ -183,7 +157,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:dartmouth-carnival-gs-2027-griffin-walters@caleb-tracker
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270129
 DTEND;VALUE=DATE:20270130
 SUMMARY:⛷️ Griffin: Dartmouth Carnival GS
@@ -194,7 +168,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:dartmouth-carnival-sl-2027-griffin-walters@caleb-tracker
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270130
 DTEND;VALUE=DATE:20270131
 SUMMARY:⛷️ Griffin: Dartmouth Carnival SL
@@ -205,7 +179,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:uvm-carnival-gs-2027-griffin-walters@caleb-tracker
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
 SUMMARY:⛷️ Griffin: UVM Carnival GS
@@ -216,7 +190,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:uvm-carnival-sl-2027-griffin-walters@caleb-tracker
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270206
 DTEND;VALUE=DATE:20270207
 SUMMARY:⛷️ Griffin: UVM Carnival SL
@@ -227,34 +201,30 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:middlebury-carnival-sl-2027-griffin-walters@caleb-tracker
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270219
 DTEND;VALUE=DATE:20270220
 SUMMARY:⛷️ Griffin: Middlebury Carnival SL
 LOCATION:Middlebury Snowbowl\, Hancock\, Vt.
 DESCRIPTION:Men's slalom. Live timing: https://bullitttiming.com/live\nGr
- iffin's start is confirmed only when the start list is out.\nUVM's site 
- lists this a day earlier\; Bates\, Middlebury and FIS agree on this date
- .
+ iffin's start is confirmed only when the start list is out.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:middlebury-carnival-gs-2027-griffin-walters@caleb-tracker
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270220
 DTEND;VALUE=DATE:20270221
 SUMMARY:⛷️ Griffin: Middlebury Carnival GS
 LOCATION:Middlebury Snowbowl\, Hancock\, Vt.
 DESCRIPTION:Men's giant slalom. Live timing: https://bullitttiming.com/li
- ve\nGriffin's start is confirmed only when the start list is out.\nUVM's
-  site lists this a day earlier\; Bates\, Middlebury and FIS agree on thi
- s date.
+ ve\nGriffin's start is confirmed only when the start list is out.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:colby-carnival-eisa-championships-gs-2027-griffin-walters@caleb-track
  er
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270228
 DTEND;VALUE=DATE:20270301
 SUMMARY:⛷️ Griffin: Colby Carnival / EISA Championships GS
@@ -266,7 +236,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:colby-carnival-eisa-championships-sl-2027-griffin-walters@caleb-track
  er
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270301
 DTEND;VALUE=DATE:20270302
 SUMMARY:⛷️ Griffin: Colby Carnival / EISA Championships SL

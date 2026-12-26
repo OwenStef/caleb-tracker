@@ -1,4 +1,5 @@
 {
+ "checked": null,
  "bates": [
   {
    "date": "2027-01-14",
@@ -61,24 +62,21 @@
    "event": "Middlebury Carnival",
    "disc": "GS",
    "sexes": "W",
-   "place": "Middlebury Snowbowl, Hancock, Vt.",
-   "note": "UVM's site lists this a day earlier; Bates, Middlebury and FIS agree on this date."
+   "place": "Middlebury Snowbowl, Hancock, Vt."
   },
   {
    "date": "2027-02-19",
    "event": "Middlebury Carnival",
    "disc": "SL",
    "sexes": "MW",
-   "place": "Middlebury Snowbowl, Hancock, Vt.",
-   "note": "UVM's site lists this a day earlier; Bates, Middlebury and FIS agree on this date."
+   "place": "Middlebury Snowbowl, Hancock, Vt."
   },
   {
    "date": "2027-02-20",
    "event": "Middlebury Carnival",
    "disc": "GS",
    "sexes": "M",
-   "place": "Middlebury Snowbowl, Hancock, Vt.",
-   "note": "UVM's site lists this a day earlier; Bates, Middlebury and FIS agree on this date."
+   "place": "Middlebury Snowbowl, Hancock, Vt."
   },
   {
    "date": "2027-02-27",

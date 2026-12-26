@@ -22,7 +22,7 @@ END:DAYLIGHT
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:fis-5748-2027-meadow-brunelli@caleb-tracker
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:⛷️ Meadow: Proctor SL (unconfirmed)
@@ -35,7 +35,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-5838-2027-meadow-brunelli@caleb-tracker
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
 SUMMARY:⛷️ Meadow: Okemo SL (unconfirmed)
@@ -48,7 +48,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-5846-2027-meadow-brunelli@caleb-tracker
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270111
 DTEND;VALUE=DATE:20270112
 SUMMARY:⛷️ Meadow: Okemo GS (unconfirmed)
@@ -61,7 +61,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:bates-carnival-gs-2027-meadow-brunelli@caleb-tracker
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270114
 DTEND;VALUE=DATE:20270115
 SUMMARY:⛷️ Meadow: Bates Carnival GS
@@ -72,7 +72,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:bates-carnival-sl-2027-meadow-brunelli@caleb-tracker
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:⛷️ Meadow: Bates Carnival SL
@@ -83,7 +83,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:saint-michael-s-carnival-gs-2027-meadow-brunelli@caleb-tracker
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270123
 SUMMARY:⛷️ Meadow: Saint Michael's Carnival GS
@@ -94,7 +94,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:saint-michael-s-carnival-sl-2027-meadow-brunelli@caleb-tracker
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270123
 DTEND;VALUE=DATE:20270124
 SUMMARY:⛷️ Meadow: Saint Michael's Carnival SL
@@ -105,7 +105,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:dartmouth-carnival-gs-2027-meadow-brunelli@caleb-tracker
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270129
 DTEND;VALUE=DATE:20270130
 SUMMARY:⛷️ Meadow: Dartmouth Carnival GS
@@ -116,7 +116,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:dartmouth-carnival-sl-2027-meadow-brunelli@caleb-tracker
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270130
 DTEND;VALUE=DATE:20270131
 SUMMARY:⛷️ Meadow: Dartmouth Carnival SL
@@ -127,7 +127,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:uvm-carnival-gs-2027-meadow-brunelli@caleb-tracker
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
 SUMMARY:⛷️ Meadow: UVM Carnival GS
@@ -138,7 +138,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:uvm-carnival-sl-2027-meadow-brunelli@caleb-tracker
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270206
 DTEND;VALUE=DATE:20270207
 SUMMARY:⛷️ Meadow: UVM Carnival SL
@@ -149,34 +149,30 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:middlebury-carnival-gs-2027-meadow-brunelli@caleb-tracker
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270218
 DTEND;VALUE=DATE:20270219
 SUMMARY:⛷️ Meadow: Middlebury Carnival GS
 LOCATION:Middlebury Snowbowl\, Hancock\, Vt.
 DESCRIPTION:Women's giant slalom. Live timing: https://bullitttiming.com/
- live\nMeadow's start is confirmed only when the start list is out.\nUVM'
- s site lists this a day earlier\; Bates\, Middlebury and FIS agree on th
- is date.
+ live\nMeadow's start is confirmed only when the start list is out.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:middlebury-carnival-sl-2027-meadow-brunelli@caleb-tracker
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270219
 DTEND;VALUE=DATE:20270220
 SUMMARY:⛷️ Meadow: Middlebury Carnival SL
 LOCATION:Middlebury Snowbowl\, Hancock\, Vt.
 DESCRIPTION:Women's slalom. Live timing: https://bullitttiming.com/live\n
- Meadow's start is confirmed only when the start list is out.\nUVM's site
-  lists this a day earlier\; Bates\, Middlebury and FIS agree on this dat
- e.
+ Meadow's start is confirmed only when the start list is out.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:colby-carnival-eisa-championships-gs-2027-meadow-brunelli@caleb-track
  er
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270227
 DTEND;VALUE=DATE:20270228
 SUMMARY:⛷️ Meadow: Colby Carnival / EISA Championships GS
@@ -188,7 +184,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:colby-carnival-eisa-championships-sl-2027-meadow-brunelli@caleb-track
  er
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270301
 DTEND;VALUE=DATE:20270302
 SUMMARY:⛷️ Meadow: Colby Carnival / EISA Championships SL

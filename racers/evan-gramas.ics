@@ -22,7 +22,7 @@ END:DAYLIGHT
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:fis-0824-2027-evan-gramas@caleb-tracker
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270107
 DTEND;VALUE=DATE:20270108
 SUMMARY:⛷️ Evan: Waterville Valley GS (unconfirmed)
@@ -35,7 +35,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-0838-2027-evan-gramas@caleb-tracker
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:⛷️ Evan: Waterville Valley GS (unconfirmed)
@@ -47,34 +47,8 @@ DESCRIPTION:FIS Challenge League\, men's giant slalom. It isn't known yet
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:fis-0846-2027-evan-gramas@caleb-tracker
-DTSTAMP:20261225T235650Z
-DTSTART;VALUE=DATE:20270108
-DTEND;VALUE=DATE:20270109
-SUMMARY:⛷️ Evan: Val Saint Come SL (unconfirmed)
-LOCATION:Val Saint Come
-DESCRIPTION:FIS race\, men's slalom. It isn't known yet whether Evan is e
- ntered.\nFIS page: https://www.fis-ski.com/DB/general/results.html?secto
- rcode=AL&raceid=133929\nLive timing\, if offered: https://live.fis-ski.c
- om/al/0846
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:fis-0856-2027-evan-gramas@caleb-tracker
-DTSTAMP:20261225T235650Z
-DTSTART;VALUE=DATE:20270109
-DTEND;VALUE=DATE:20270110
-SUMMARY:⛷️ Evan: Val Saint Come SL (unconfirmed)
-LOCATION:Val Saint Come
-DESCRIPTION:FIS race\, men's slalom. It isn't known yet whether Evan is e
- ntered.\nFIS page: https://www.fis-ski.com/DB/general/results.html?secto
- rcode=AL&raceid=133931\nLive timing\, if offered: https://live.fis-ski.c
- om/al/0856
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:fis-0874-2027-evan-gramas@caleb-tracker
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
 SUMMARY:⛷️ Evan: Okemo SL (unconfirmed)
@@ -87,7 +61,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-0881-2027-evan-gramas@caleb-tracker
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270111
 DTEND;VALUE=DATE:20270112
 SUMMARY:⛷️ Evan: Okemo GS (unconfirmed)
@@ -100,7 +74,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-0900-2027-evan-gramas@caleb-tracker
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270113
 DTEND;VALUE=DATE:20270114
 SUMMARY:⛷️ Evan: West Mountain GS (unconfirmed)
@@ -113,7 +87,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:fis-0902-2027-evan-gramas@caleb-tracker
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270113
 DTEND;VALUE=DATE:20270114
 SUMMARY:⛷️ Evan: Sunday River GS (unconfirmed)
@@ -126,7 +100,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:bates-carnival-gs-2027-evan-gramas@caleb-tracker
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270114
 DTEND;VALUE=DATE:20270115
 SUMMARY:⛷️ Evan: Bates Carnival GS
@@ -137,7 +111,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:bates-carnival-sl-2027-evan-gramas@caleb-tracker
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:⛷️ Evan: Bates Carnival SL
@@ -148,7 +122,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:saint-michael-s-carnival-gs-2027-evan-gramas@caleb-tracker
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270123
 SUMMARY:⛷️ Evan: Saint Michael's Carnival GS
@@ -159,7 +133,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:saint-michael-s-carnival-sl-2027-evan-gramas@caleb-tracker
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270123
 DTEND;VALUE=DATE:20270124
 SUMMARY:⛷️ Evan: Saint Michael's Carnival SL
@@ -170,7 +144,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:dartmouth-carnival-gs-2027-evan-gramas@caleb-tracker
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270129
 DTEND;VALUE=DATE:20270130
 SUMMARY:⛷️ Evan: Dartmouth Carnival GS
@@ -181,7 +155,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:dartmouth-carnival-sl-2027-evan-gramas@caleb-tracker
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270130
 DTEND;VALUE=DATE:20270131
 SUMMARY:⛷️ Evan: Dartmouth Carnival SL
@@ -192,7 +166,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:uvm-carnival-gs-2027-evan-gramas@caleb-tracker
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
 SUMMARY:⛷️ Evan: UVM Carnival GS
@@ -203,7 +177,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:uvm-carnival-sl-2027-evan-gramas@caleb-tracker
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270206
 DTEND;VALUE=DATE:20270207
 SUMMARY:⛷️ Evan: UVM Carnival SL
@@ -214,32 +188,29 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:middlebury-carnival-sl-2027-evan-gramas@caleb-tracker
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270219
 DTEND;VALUE=DATE:20270220
 SUMMARY:⛷️ Evan: Middlebury Carnival SL
 LOCATION:Middlebury Snowbowl\, Hancock\, Vt.
 DESCRIPTION:Men's slalom. Live timing: https://bullitttiming.com/live\nEv
- an's start is confirmed only when the start list is out.\nUVM's site lis
- ts this a day earlier\; Bates\, Middlebury and FIS agree on this date.
+ an's start is confirmed only when the start list is out.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:middlebury-carnival-gs-2027-evan-gramas@caleb-tracker
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270220
 DTEND;VALUE=DATE:20270221
 SUMMARY:⛷️ Evan: Middlebury Carnival GS
 LOCATION:Middlebury Snowbowl\, Hancock\, Vt.
 DESCRIPTION:Men's giant slalom. Live timing: https://bullitttiming.com/li
- ve\nEvan's start is confirmed only when the start list is out.\nUVM's si
- te lists this a day earlier\; Bates\, Middlebury and FIS agree on this d
- ate.
+ ve\nEvan's start is confirmed only when the start list is out.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:colby-carnival-eisa-championships-gs-2027-evan-gramas@caleb-tracker
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270228
 DTEND;VALUE=DATE:20270301
 SUMMARY:⛷️ Evan: Colby Carnival / EISA Championships GS
@@ -250,7 +221,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:colby-carnival-eisa-championships-sl-2027-evan-gramas@caleb-tracker
-DTSTAMP:20261225T235650Z
+DTSTAMP:20261226T000559Z
 DTSTART;VALUE=DATE:20270301
 DTEND;VALUE=DATE:20270302
 SUMMARY:⛷️ Evan: Colby Carnival / EISA Championships SL
