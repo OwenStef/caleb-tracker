@@ -39,12 +39,13 @@ STAND_IN = {
           ("UVM", "GS"): "128619", ("UVM", "SL"): "128621", ("Middlebury", "GS"): "128295",
           ("Middlebury", "SL"): "128293", ("Colby", "GS"): "128295", ("Colby", "SL"): "128293",
           ("FIS", "GS"): "135927", ("FIS", "SL"): "132570"}}
-# Hills in New England, New York and Quebec, as the FIS calendar spells them.
+# Hills in New England, New York, Quebec and nearby that the college teams use, as the FIS calendar spells them.
 HILLS = re.compile("Proctor|Burke|Waterville|Okemo|Sunday River|Sugarloaf|Stowe|Smugg|Sugarbush|Stratton|Killington|Pico"
                    "|Cannon|Cranmore|Attitash|Wildcat|Loon|Gunstock|Sunapee|Pats Peak|Dartmouth|Saskadena|Suicide|Whaleback"
                    "|Middlebury|Bromley|Mount Snow|Mad River|Cochran|Jiminy|Berkshire East|Wachusett|Whiteface|Gore|West Mountain"
                    "|Camp Fortune|Stoneham|Ste-Marie|Le Relais|Tremblant|Saint-Sauveur|Massif|Sainte-Anne|Val St|Val Saint"
-                   "|Owl|Bromont|Orford|Sutton|Garceau|Titcomb|Black Mountain|Shawnee Peak|Pleasant Mountain|Mount Abram|Mt\\.? Abram")
+                   "|Owl|Bromont|Orford|Sutton|Garceau|Titcomb|Black Mountain|Shawnee Peak|Pleasant Mountain|Crabbe|Georgian|Mount Abram|Mt\\.? Abram")
+FAR = re.compile("Crabbe|Georgian")   # a long trip, so likely only for someone who has raced at one of them
 LEVELS = {"FIS": "FIS race", "UNI": "College race", "CHL": "FIS Challenge League", "NAC": "NorAm Cup",
           "ENL": "Entry League", "NJR": "Junior race", "NC": "National Championships"}
 USUAL = ("FIS", "UNI", "CHL")
@@ -247,8 +248,6 @@ def parse_schedule(page):
                     "place": e["location"]["name"].replace(" | ", ", ").strip()}
             if "Regional" in m[4] or "Colby" in m[1]:
                 race["event"] = "Colby Carnival / EISA Championships"
-            if "Middlebury" in m[1]:
-                race["note"] = "UVM's site lists this a day earlier; Bates, Middlebury and FIS agree on this date."
             if time[:5] != "00:00":
                 race["time"] = clock(time[:5])
             out.setdefault((date, m[3], sexes), race)
@@ -598,6 +597,15 @@ def main():
             entry["out"] = True
         return entry if len(entry) > size else None
 
+    team = load("team.json")
+    planned = {tuple(r.split(" ", 2)) for r in team["races"]}
+
+    def on_team_calendar(racer, r):
+        """Whether the racer's team has this race on its calendar, or None for teams whose calendar isn't known."""
+        if (racer["team"], racer["sex"]) != (team["team"], team["sex"]):
+            return None
+        return any((r["date"], r["disc"]) == p[:2] and p[2] in r["event"] for p in planned)
+
     # What each racer's page shows.
     data = {}
     for racer in RACERS:
@@ -615,8 +623,17 @@ def main():
                     continue
             elif not carnival:
                 likely, why = suits(racer, res, r["_race"])
+                on_plan = on_team_calendar(racer, r)
                 if (r["date"], racer["sex"]) in busy and racer["carnivals"] and r["level"] != "NAC":
-                    continue
+                    if not on_plan or r["level"] != "UNI":
+                        continue
+                    likely, why = False, "Same day as the carnival"
+                elif on_plan is False and likely:
+                    likely, why = False, "Not on the team's calendar"
+                elif FAR.search(r["event"]) and not any(FAR.search(x["place"]) for x in res):
+                    likely = False
+                if r["date"] + r["disc"] in team["notes"] and "Whiteface" in r["event"]:
+                    r["note"] = team["notes"][r["date"] + r["disc"]]
                 r["other"] = not likely
                 if why:
                     r["why"] = why

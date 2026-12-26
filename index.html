@@ -42,7 +42,7 @@
 <p class="small">These are the college carnivals. A start is confirmed only when the start list is out. Start times are added when they are posted.<span id="schednote"></span></p></div>
 
 <div id="exwrap" hidden><h2 id="extitle">Possible extra races</h2>
-<p class="small">From the FIS calendar for the next 45 days: races in New England, New York and Quebec, plus NorAm Cup races in the US and Canada. The first list matches the levels and places this racer has raced in the past year. Those join the calendar feed, marked unconfirmed, three weeks ahead.</p>
+<p class="small">From the FIS calendar for the next 45 days: races in New England, New York and eastern Canada, plus NorAm Cup races in the US and Canada. The first list matches the levels and places this racer has raced in the past year. Those join the calendar feed, marked unconfirmed, three weeks ahead.</p>
 <div class="scroll"><table><thead><tr><th>Date</th><th>Race</th><th>Level</th><th>Entry</th></tr></thead><tbody id="extras"></tbody></table></div>
 <details id="lesswrap" hidden><summary>Less likely races</summary><div class="scroll"><table><tbody id="less"></tbody></table></div></details></div>
 
@@ -126,7 +126,7 @@ function page(d,me,ix,open){
  $('schedwrap').hidden=!d.schedule.length;
  for(const r of d.schedule){const m=el('td');m.append(r.event+', '+N[r.disc].toLowerCase());if(r.note)m.append(el('p',r.note,'small'));m.append(...follow(r));const f=r.forecast,t=row(fmt(r.date)+(r.time?', '+r.time:''),m,r.place,...open?[el('td',f?f.place[1]+' ('+f.place[0]+'–'+f.place[2]+')':'–','num'),el('td',f?f.points[1].toFixed(0)+' ('+f.points[0].toFixed(0)+'–'+f.points[2].toFixed(0)+')':'–','num')]:[]);if(r.date<today)t.className='past';$('sched').append(t)}
  if(!d.schedule.length)$('extitle').textContent='Possible races';
- for(const r of d.extras){if(r.date<today||r.done||(day(r.date)-day(today))/864e5>45)continue;$('exwrap').hidden=false;const m=el('td'),a=el('a',r.event+', '+N[r.disc].toLowerCase());a.href=r.fis;m.append(a,...follow(r));
+ for(const r of d.extras){if(r.date<today||r.done||(day(r.date)-day(today))/864e5>45)continue;$('exwrap').hidden=false;const m=el('td'),a=el('a',r.event+', '+N[r.disc].toLowerCase());a.href=r.fis;m.append(a);if(r.note)m.append(el('p',r.note,'small'));m.append(...follow(r));
   if(r.other&&!r.entered)$('lesswrap').hidden=false;$(r.other&&!r.entered?'less':'extras').append(row(fmt(r.date),m,LEVEL[r.level],r.entered===true?'On the start list':r.entered===false?'Not entered':r.why||(r.other?'Unlikely':'Not known yet')))}
  if(!$('extras').children.length)$('extras').append(row('–','None in the next 45 days','',''));
  if(has)$('ptsnote').textContent='Lower is better. Official figures are from the '+ix.list+'.'+(open?' Estimates are unofficial.':'');

@@ -17,6 +17,7 @@ on a GitHub Actions schedule.
 - `benchmarks.py` looks for racers Caleb should measure himself against, from everyone in his races. It adds two per run and
   eight at most, and retires one only for a much better candidate. To follow one for good, add them to `racers.json`.
 - `watch.py` lists where to follow each race. Guesses are marked unconfirmed until a school or FIS posts a link.
+- `team.json` lists the races on the Bates men's calendar besides the carnivals. Others count as unlikely for them.
 - `fields.json` is a cache of the fields that stand in for missing start lists.
 - `vault.py` encrypts everything in `locked/`: predictions, comparisons, benchmark racers, the college study, and the caches they
   rest on. The rest of the files hold only what is listed at the bottom of `vault.py`. The page opens `locked/` with the
