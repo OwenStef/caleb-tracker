@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-28T06:25:40+00:00",
- "list": "26th FIS points list 2026/27",
+ "updated": "2026-12-29T03:42:07+00:00",
+ "list": "27th FIS points list 2026/27",
  "racers": [
   {
    "slug": "stanley-andrie",
@@ -12,11 +12,11 @@
    "points": {
     "SL": {
      "official": 59.2,
-     "rank": 1018
+     "rank": 1021
     },
     "GS": {
      "official": 67.01,
-     "rank": 1351
+     "rank": 1355
     }
    },
    "last": {
@@ -47,7 +47,7 @@
     },
     "GS": {
      "official": 100.91,
-     "rank": 1512
+     "rank": 1513
     }
    },
    "last": {
@@ -74,11 +74,11 @@
    "points": {
     "SL": {
      "official": 50.67,
-     "rank": 754
+     "rank": 757
     },
     "GS": {
      "official": 52.11,
-     "rank": 833
+     "rank": 834
     }
    },
    "last": {
@@ -109,7 +109,7 @@
     },
     "GS": {
      "official": 110.3,
-     "rank": 1649
+     "rank": 1651
     }
    },
    "last": {
@@ -136,11 +136,11 @@
    "points": {
     "SL": {
      "official": 67.91,
-     "rank": 814
+     "rank": 816
     },
     "GS": {
      "official": 89.12,
-     "rank": 1281
+     "rank": 1282
     }
    },
    "last": {
@@ -167,11 +167,11 @@
    "points": {
     "SL": {
      "official": 70.43,
-     "rank": 880
+     "rank": 882
     },
     "GS": {
      "official": 72.67,
-     "rank": 960
+     "rank": 961
     }
    },
    "last": {
@@ -202,7 +202,7 @@
     },
     "GS": {
      "official": 50.35,
-     "rank": 481
+     "rank": 483
     }
    },
    "last": {
@@ -229,11 +229,11 @@
    "points": {
     "SL": {
      "official": 42.12,
-     "rank": 508
+     "rank": 509
     },
     "GS": {
      "official": 50.14,
-     "rank": 763
+     "rank": 764
     }
    },
    "last": {
@@ -286,7 +286,7 @@
     },
     "GS": {
      "official": 47.08,
-     "rank": 410
+     "rank": 413
     }
    },
    "last": {
@@ -312,12 +312,12 @@
    "fis_id": "270672",
    "points": {
     "SL": {
-     "official": 58.41,
-     "rank": 989
+     "official": 56.65,
+     "rank": 933
     },
     "GS": {
      "official": 59.11,
-     "rank": 1076
+     "rank": 1078
     }
    },
    "last": {
@@ -348,7 +348,7 @@
     },
     "GS": {
      "official": 69.99,
-     "rank": 894
+     "rank": 895
     }
    },
    "last": {
@@ -375,11 +375,11 @@
    "points": {
     "SL": {
      "official": 95.17,
-     "rank": 1396
+     "rank": 1405
     },
     "GS": {
      "official": 87.18,
-     "rank": 1249
+     "rank": 1250
     }
    },
    "last": {
@@ -406,11 +406,11 @@
    "points": {
     "SL": {
      "official": 74.25,
-     "rank": 965
+     "rank": 967
     },
     "GS": {
      "official": 55.94,
-     "rank": 611
+     "rank": 612
     }
    },
    "last": {
@@ -437,11 +437,11 @@
    "points": {
     "SL": {
      "official": 64.26,
-     "rank": 1187
+     "rank": 1191
     },
     "GS": {
      "official": 94.8,
-     "rank": 2176
+     "rank": 2183
     }
    },
    "last": {
@@ -468,11 +468,11 @@
    "points": {
     "SL": {
      "official": 77.11,
-     "rank": 1590
+     "rank": 1597
     },
     "GS": {
      "official": 64.33,
-     "rank": 1266
+     "rank": 1270
     }
    },
    "last": {
@@ -499,11 +499,11 @@
    "points": {
     "SL": {
      "official": 55.39,
-     "rank": 890
+     "rank": 892
     },
     "GS": {
      "official": 55.8,
-     "rank": 950
+     "rank": 951
     }
    },
    "last": {
@@ -530,11 +530,11 @@
    "points": {
     "SL": {
      "official": 67.17,
-     "rank": 1273
+     "rank": 1277
     },
     "GS": {
      "official": 55.18,
-     "rank": 937
+     "rank": 938
     }
    },
    "last": {
@@ -561,11 +561,11 @@
    "points": {
     "SL": {
      "official": 42.74,
-     "rank": 526
+     "rank": 528
     },
     "GS": {
      "official": 42.24,
-     "rank": 482
+     "rank": 485
     }
    },
    "last": {
@@ -623,7 +623,7 @@
    "points": {
     "SL": {
      "official": 50.2,
-     "rank": 739
+     "rank": 742
     },
     "GS": {
      "official": 29.58,
@@ -658,7 +658,7 @@
     },
     "GS": {
      "official": 60.55,
-     "rank": 1134
+     "rank": 1135
     }
    },
    "last": {
@@ -685,11 +685,11 @@
    "points": {
     "SL": {
      "official": 51.76,
-     "rank": 783
+     "rank": 785
     },
     "GS": {
      "official": 68.14,
-     "rank": 1391
+     "rank": 1396
     }
    },
    "last": {
@@ -720,7 +720,7 @@
     },
     "GS": {
      "official": 90.56,
-     "rank": 1309
+     "rank": 1310
     }
    },
    "last": {
@@ -747,11 +747,11 @@
    "points": {
     "SL": {
      "official": 57.24,
-     "rank": 951
+     "rank": 954
     },
     "GS": {
      "official": 44.51,
-     "rank": 565
+     "rank": 569
     }
    },
    "last": {
@@ -778,7 +778,7 @@
    "points": {
     "SL": {
      "official": 47.05,
-     "rank": 644
+     "rank": 646
     },
     "GS": {
      "official": 35.95,
@@ -813,7 +813,7 @@
     },
     "GS": {
      "official": 42.27,
-     "rank": 327
+     "rank": 329
     }
    },
    "last": {
@@ -840,11 +840,11 @@
    "points": {
     "SL": {
      "official": 47.27,
-     "rank": 651
+     "rank": 652
     },
     "GS": {
      "official": 41.43,
-     "rank": 451
+     "rank": 454
     }
    },
    "last": {
@@ -875,7 +875,7 @@
     },
     "GS": {
      "official": 38.3,
-     "rank": 369
+     "rank": 370
     }
    },
    "last": {
@@ -902,11 +902,11 @@
    "points": {
     "SL": {
      "official": 56.11,
-     "rank": 913
+     "rank": 914
     },
     "GS": {
      "official": 61.39,
-     "rank": 1163
+     "rank": 1164
     }
    },
    "last": {
@@ -933,11 +933,11 @@
    "points": {
     "SL": {
      "official": 48.91,
-     "rank": 699
+     "rank": 700
     },
     "GS": {
      "official": 57.08,
-     "rank": 1001
+     "rank": 1003
     }
    },
    "last": {
