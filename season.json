@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-31T14:40:03+00:00",
+ "checked": "2027-01-01T21:10:24+00:00",
  "bates": [
   {
    "date": "2027-01-14",
@@ -671,7 +671,7 @@
   {
    "date": "2027-01-11",
    "event": "Okemo",
-   "disc": "GS",
+   "disc": "SL",
    "sex": "M",
    "place": "Okemo Mountain Resort",
    "nation": "USA",
@@ -707,7 +707,7 @@
   {
    "date": "2027-01-11",
    "event": "Okemo",
-   "disc": "GS",
+   "disc": "SL",
    "sex": "W",
    "place": "Okemo Mountain Resort",
    "nation": "USA",
@@ -778,10 +778,10 @@
   },
   {
    "date": "2027-01-14",
-   "event": "Smugglers Notch",
+   "event": "Waterville Valley",
    "disc": "GS",
    "sex": "W",
-   "place": "Smugglers Notch Resort",
+   "place": "Waterville Valley Resort",
    "nation": "USA",
    "near": true,
    "codex": "5871",
@@ -814,10 +814,10 @@
   },
   {
    "date": "2027-01-15",
-   "event": "Smugglers Notch",
+   "event": "Waterville Valley",
    "disc": "GS",
    "sex": "W",
-   "place": "Smugglers Notch Resort",
+   "place": "Waterville Valley Resort",
    "nation": "USA",
    "near": true,
    "codex": "5887",
@@ -959,7 +959,7 @@
   {
    "date": "2027-01-23",
    "event": "Whiteface Mountain",
-   "disc": "GS",
+   "disc": "SL",
    "sex": "M",
    "place": "Whiteface Mountain",
    "nation": "USA",
@@ -1007,7 +1007,7 @@
   {
    "date": "2027-01-23",
    "event": "Whiteface Mountain",
-   "disc": "GS",
+   "disc": "SL",
    "sex": "W",
    "place": "Whiteface Mountain",
    "nation": "USA",
