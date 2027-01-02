@@ -297,30 +297,6 @@
  "streams": [],
  "extras": [
   {
-   "date": "2027-01-01",
-   "event": "Proctor",
-   "disc": "SL",
-   "sex": "M",
-   "place": "Proctor Ski Area",
-   "nation": "USA",
-   "near": true,
-   "codex": "0780",
-   "level": "NJR",
-   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133270"
-  },
-  {
-   "date": "2027-01-01",
-   "event": "Proctor",
-   "disc": "SL",
-   "sex": "W",
-   "place": "Proctor Ski Area",
-   "nation": "USA",
-   "near": true,
-   "codex": "5748",
-   "level": "FIS",
-   "fis": "https://www.fis-ski.com/DB/general/results.html?sectorcode=AL&raceid=133269"
-  },
-  {
    "date": "2027-01-03",
    "event": "Burke Mountain",
    "disc": "GS",
